@@ -184,7 +184,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Data drives every page | Hard-coded cards in `MiamidadeCounty/Properties.jsx`, `Pinecrest/Properties.jsx` and `LandingPage/Projects.jsx`. `Amenities.jsx` ignores its property |
 | One shared component | Copies of the detail page, area hero, cards and carousel (`architecture.md`, "Duplicated components") |
 | One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. Only the home, showcase, contact and exclusive-listing paths are in `router/routes.js`, and many links still type the first three; every other path is typed where it is used. The two contact forms validate separately |
-| Clickable elements | "View home" and "Request information" are buttons that call `navigate()`. The gallery opens only by clicking the photo. Desktop submenus open only on hover. Some icon buttons have no label |
+| Clickable elements | "View home" and "Request information" are buttons that call `navigate()`. The gallery opens only by clicking the photo. Some icon buttons have no label |
 | Sizes on phones | The mobile menu button is 24 px, the carousel arrows and close button 40 px |
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |
 | Back links | No property page has one |

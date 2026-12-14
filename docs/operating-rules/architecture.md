@@ -42,7 +42,8 @@ Notes:
 - A page opened by a link, a typed URL or the logo starts at the top; Back, Forward and a reload return to the old position. The last lines of `router/index.jsx` make that work for full page loads. Check it again after each react-router update.
 - `pt-16` makes room for the fixed 64 px navbar.
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
-- `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Change a link in both.
+- `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Both read the Properties, Services and Our Work links from `components/NavBar/navMenus.js`. Home, Exclusive Listings and Contact are typed in both; change them in both.
+- `components/NavBar/NavDropdown.jsx` is the desktop dropdown, used for every menu in that list. It opens on mouse hover, click, tap, Enter or Space. It closes a moment after the mouse leaves, and on Escape, a press outside, tabbing out, a followed link, Back and Forward. `NavBar` holds which one is open, so two are never open together. The button's `aria-expanded` is also what shows the panel in `index.css`.
 - `components/Footer/Footer.jsx` is not in the layout. Each page imports it. `HomePage`, area, service, detail and contact pages all render it themselves.
 - The footer holds the owner's name, phone, address and legal text. The copyright year is the current year, computed when the footer renders.
 - Phone and address also appear in `ContactPage.jsx`. Change both files together.
@@ -85,7 +86,7 @@ What reads the data, and what does not:
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar`, `Footer`, `ContactForm`, `NotFound` and `HeroVideo`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound` and `HeroVideo`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|
@@ -129,7 +130,7 @@ Shared classes in `index.css`:
 - Buttons: `btn-luxury` (outlined, main call to action), `btn-gold` (solid, form submit).
 - Images: `card-media` (zoom and gold frame on hover), `frame-gold`, `fade-edges`.
 - Forms: `field-luxury`, `field-luxury-error`.
-- Other: `nav-link`, `nav-dropdown`, `nav-dropdown-item`, `service-tile`, `service-icon`.
+- Other: `nav-link`, `nav-dropdown` (position and hover area), `nav-dropdown-panel` (the visible box), `nav-dropdown-item`, `service-tile`, `service-icon`.
 
 Usual container: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
 Usual section heading: `text-4xl md:text-6xl font-light tracking-[...]`, with a `gold-rule` below.

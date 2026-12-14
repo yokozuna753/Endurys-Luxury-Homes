@@ -15,7 +15,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`. To rem
 
 ## Remove it
 
-6. Take out the links first: both menus in `components/NavBar/NavBar.jsx`, the home page, and any button that goes there.
+6. Take out the links first: the navbar (`components/NavBar/navMenus.js`, and both menus in `components/NavBar/NavBar.jsx`), the home page, and any button that goes there.
 7. Take out the route in `router/index.jsx`. An unknown URL shows the "Page not found" page, so an old bookmark or search result lands there. If the page has visitors, redirect its path to the nearest page with `<Navigate to="..." replace />`.
 8. Delete the files, and the imports and classes that only they used. Do not comment code out; git keeps it.
 9. Leave image folders in place unless the owner approved deleting them.

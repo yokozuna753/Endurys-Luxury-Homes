@@ -2,14 +2,14 @@
 
 This page holds only the numbers to compare a change with. The findings that used to be here are GitHub issues now, listed on the pinned checklist, issue #7 "Pending fixes and improvements". A new finding goes to a new issue, never into this file (`github-workflow.md`, "Issues").
 
-## Baseline (2026-12-14, after #35, Node v26.15.0, npm 11.21.3)
+## Baseline (2026-12-14, after #61 and #30, Node v26.15.0, npm 11.21.3)
 
 Run from `frontend/`.
 
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 190 packages added. 1 warning: `esbuild` has an install script |
-| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 898.79 kB (258.62 kB gzip), CSS 52.46 kB (9.36 kB gzip) |
+| `npm run build` | 0 | 2889 modules. 1 warning: a chunk over 500 kB. JS 898.50 kB (259.08 kB gzip), CSS 52.72 kB (9.40 kB gzip) |
 | `npm run lint` | 0 | **0 errors, 0 warnings** |
 | `npm audit` | 0 | **0 vulnerabilities** |
 

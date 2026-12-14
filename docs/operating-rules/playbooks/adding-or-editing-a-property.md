@@ -117,7 +117,7 @@ The target is that every page reads the data (`../patterns.md`, "Property data d
 - **Amenities are the same for every property.** `PropertyDetail/Amenities.jsx` shows a fixed list that does not describe the new property. Say so in your report. Fixing it is its own issue on the checklist, #7.
 - **A regular property in Lee** needs code: `propertiesObj` has no `lee` key, both `ShowcaseProperties.jsx` files list areas by name, `CustomHomes/ShowcaseProperties.jsx` links every other area to Pinecrest, and `Lee/Properties.jsx` reads only exclusives.
 - **West Coast** has no active route. Its detail links show the "Page not found" page. Do not add a property there until the owner asks for that area to be enabled.
-- **A new area** needs a route, a data key, the `validAreas` list in `PropertyDetail.jsx`, navbar links in both menus, and the showcase components.
+- **A new area** needs a route, a data key, the `validAreas` list in `PropertyDetail.jsx`, a navbar link in `components/NavBar/navMenus.js`, and the showcase components.
 
 ## Edit a property
 

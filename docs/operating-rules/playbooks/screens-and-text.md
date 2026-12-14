@@ -45,7 +45,7 @@ Keep it, unless the issue asks for something else.
 1. The issue says what the page is for and gives its text, approved by the owner.
 2. Create `components/<PageName>/<PageName>.jsx`. Use `ShowcaseCustomHomes/ShowcaseCustomHomes.jsx` as the model.
 3. Import it in `router/index.jsx`. Add `{ path, element }` inside the `Layout` route's `children`.
-4. Add the link to **both** menus in `components/NavBar/NavBar.jsx`. In the mobile menu keep `onClick={() => setIsMenuOpen(false)}`.
+4. Add the link to the navbar. Inside Properties, Services or Our Work, add it once, to `components/NavBar/navMenus.js`. As a top-level link, add it to **both** menus in `components/NavBar/NavBar.jsx`, and in the mobile menu keep `onClick={() => setIsMenuOpen(false)}`.
 5. Use one `<h1>`, and render `<Footer />` at the end of the page.
 6. Add the route to the table in `../architecture.md`.
 7. Open the URL directly, not only through the menu. Whether the host serves `index.html` for deep links is set outside this repository, so check it again on the live site after the merge.
@@ -78,7 +78,7 @@ Do not commit screenshots. Hand them to the orchestrator, who keeps them with th
 
 ## Check by hand
 
-- The mobile menu opens, and its submenus open and close.
+- The mobile menu opens, and its submenus open and close. The desktop dropdowns open by mouse and by keyboard, and stay open while the mouse moves slowly to each link.
 - Every link you touched opens the right page. A wrong one opens the "Page not found" page.
 - The Tab key reaches every link, button and field, and the focus is visible.
 - Hover states work at 1024 and 1440 px, and nothing depends on hover alone.
