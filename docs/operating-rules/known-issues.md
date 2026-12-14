@@ -9,9 +9,9 @@ Run from `frontend/`.
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 198 packages added |
-| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 902.22 kB (259.59 kB gzip), CSS 52.54 kB (9.41 kB gzip) (2026-12-14) |
+| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 898.62 kB (258.55 kB gzip), CSS 52.46 kB (9.36 kB gzip) (2026-12-14) |
 | `npm run lint` | 0 | **0 errors, 0 warnings** (2026-12-14) |
-| Advisories, as `npm ci` reports them | | 16 vulnerabilities: 2 critical, 11 high, 2 moderate, 1 low (2026-12-14, after the validator update) |
+| Advisories, as `npm ci` reports them | | 15 vulnerabilities: 2 critical, 10 high, 2 moderate, 1 low (2026-12-14, after the Vite update) |
 
 There are no tests and no type check to run. Rule, not yet enforced; `patterns.md`, "Targets not met yet".
 
