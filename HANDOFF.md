@@ -18,7 +18,7 @@ Keep this section short and true today. Replace old lines, do not add to them.
 
 **In progress**
 
-- Open batch: batch 1, `batch/2026-12-14-home-and-quick-fixes`. All 11 issues are done and reviewed. Next: the orchestrator's final check, the owner's look at a local preview, then push, pull request and merge.
+- Open batch: batch 1, `batch/2026-12-14-home-and-quick-fixes`. All 13 issues are done and reviewed, the last two (#61, #30) added after the owner's first look at the preview. Next: the orchestrator's final check, the owner's OK on the preview, then the pull request and merge.
 - After the merge, check on the live site what could not be checked locally: that the maps show, and that the contact form still works (a real send needs the owner's yes).
 - The pending list is on GitHub: pinned issue #7, "Pending fixes and improvements".
 
@@ -44,7 +44,7 @@ Template:
 
 ### 2026-12-14: batch 1, home page slideshow and quick fixes
 - Branch: batch/2026-12-14-home-and-quick-fixes
-- Issues: #49, #23, #48, #14, #11, #17, #19, #21, #37, #36, #35
+- Issues: #49, #23, #48, #14, #11, #17, #19, #21, #37, #36, #35, #61, #30
 - Changed:
   - #49, #23: the home page photo strip loops without a jump or a gap (`LandingPage/Slideshow.jsx`, `index.css`), and its photos are sized for where they show. Home page images went from about 53 MB to 2.4 MB. The owner approved the recompression; the originals stay in git history.
   - #48: with reduced motion the carousels, gallery and hero videos stand still (`reducedMotion.js`, `HeroVideo/HeroVideo.jsx`).
@@ -53,8 +53,9 @@ Template:
   - #19: after the contact form is sent, the footer and contact details stay.
   - #37, #36: unused files and code removed; lint is clean.
   - #35: `create-cloudflare` and `dotenv` removed; react-router, validator, Vite and Tailwind updated within their major versions. The router update needed a small scroll fix, the last lines of `router/index.jsx`.
-- Checked: on the final code, `npm ci`, build, lint and `npm audit` exit 0. Every issue had a separate review with 0 blocking findings. 12 routes at 390, 320, 1024 and 1440 px compared with the old site: no console errors, no sideways scroll, only the intended differences. Chromium only: Safari, Firefox, real phones and screen readers were not tested. Maps were not checked, because the local build has no key. The contact form was tested with a stubbed send only; no email was sent.
-- Open: new findings are issues #50 to #58. Five photos of 8223 Estero Blvd (`main`, `beachAccess`, `dock`, `lot`, `pool`) stay in the repository unused: the owner decided they do not go on the site.
+  - #61, #30: the desktop dropdowns stay open while the mouse moves down to them, and also open by click, tap and keyboard. One component, `NavBar/NavDropdown.jsx`, for all three; both menus read their links from `NavBar/navMenus.js`.
+- Checked: on the final code, `npm ci`, build, lint and `npm audit` exit 0. Every issue had a separate review with 0 blocking findings. 12 routes at 390, 320, 1024 and 1440 px compared with the old site: no console errors, no sideways scroll, only the intended differences. Chromium only: Safari, Firefox, real phones and screen readers were not tested. Maps were not checked, because the local build has no key. The contact form was tested with a stubbed send only; no email was sent. The dropdowns were tested with slow mouse paths, keyboard and emulated touch at 790 (where the desktop navbar starts), 1024 and 1440 px.
+- Open: new findings are issues #50 to #58, #62 and #63, and the mobile menu buttons without `aria-expanded`. A very slow diagonal from a link's right edge to the empty right end of its dropdown can still close it. Five photos of 8223 Estero Blvd (`main`, `beachAccess`, `dock`, `lot`, `pool`) stay in the repository unused: the owner decided they do not go on the site.
 
 ### 2026-12-14: the CRM's working rules adopted
 - Branch: docs/agent-setup
