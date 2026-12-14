@@ -75,8 +75,9 @@ What reads the data, and what does not:
 
 ## Detail page
 
-`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
+`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading or address, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
 
+- `Properties/propertyHeading.js` owns the rule for the heading: the property's `heading`, or its full `address` when there is none. Both `Description.jsx` copies call it.
 - `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
 - `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image.
 

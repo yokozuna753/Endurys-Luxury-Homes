@@ -139,7 +139,7 @@ A lot of code was prepared for future work and never finished. The owner decided
 - the West Coast area: `components/Properties/WestCoast/`, its commented-out routes and its menu link;
 - the empty exclusive-listing areas, `miami-dade` and `westcoast`, in `exclusiveListings.js`, and the `ExclusiveListings.jsx` of Miami-Dade and Pinecrest, which no page renders;
 - the fixed amenities list in both `Amenities.jsx` files;
-- placeholder headings, and description text copied from another house.
+- description text copied from another house.
 
 Never delete it and never ship it as it is. Each piece needs an issue that decides "finish" or "remove". Until then leave it alone, and never treat its text as fact. Some of it is already visible to visitors. That is a reason to raise its issue, not to fill it with a guess.
 

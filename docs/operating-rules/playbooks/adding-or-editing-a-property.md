@@ -98,7 +98,7 @@ These are dummy values. Every field:
 | `location` | string | Must equal the area key the entry sits under. It builds the link and shows as the area name |
 | `status` | string | Required, upper case. Shown on the hero, the detail page and showcase cards. A missing value crashes the showcase page |
 | `images` | array | At least one. The first is the hero and the card photo. The rest appear in this order in the carousel |
-| `heading` | string | Gold heading on the detail page. `""` is allowed and shows nothing |
+| `heading` | string | Gold heading on the detail page. With `""` the page shows the full `address` instead |
 | `description` | string | One paragraph. Line breaks are not kept |
 | `sellPrice` | string | Formatted with `$` and commas. Rentals use a form like `"$35,000/mo"` |
 | `beds`, `baths` | number | Displayed as is |

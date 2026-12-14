@@ -10,14 +10,14 @@ Run from `frontend/`.
 |---|---|---|
 | `npm ci` | 0 | 200 packages added |
 | `npm run build` | 0 | 2889 modules. 1 warning: a chunk over 500 kB. JS 883.52 kB (254.16 kB gzip), CSS 51.75 kB (9.25 kB gzip) |
-| `npm run lint` | 1 | **37 errors, 0 warnings**, in 20 files (2026-12-14, after #49) |
+| `npm run lint` | 1 | **33 errors, 0 warnings**, in 18 files (2026-12-14, after #11) |
 | Advisories, as `npm ci` reports them | | 19 vulnerabilities: 2 critical, 14 high, 2 moderate, 1 low |
 
 There are no tests and no type check to run. Rule, not yet enforced; `patterns.md`, "Targets not met yet".
 
 ## Reading the numbers
 
-- All 37 lint errors are `no-unused-vars`. Most are leftover imports.
+- All 33 lint errors are `no-unused-vars`. Most are leftover imports.
 - 5 of the errors are false alarms: `motion` is used as `<motion.img>`, but the ESLint config does not count JSX use. The files are both `Pictures.jsx` and the `ExclusiveListings.jsx` of Lee, Miami-Dade and Pinecrest. A new file that uses `motion` adds one more. Say so in the report.
 - Node prints a `DEP0205` deprecation warning during the build. It comes from a tool, not from this code.
 - The advisory count can change without any change here, because new advisories are published. A change in `package-lock.json` is what to look for.
