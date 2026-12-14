@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import img1 from "../../assets/images/one.webp";
 import img2 from "../../assets/images/two.webp";
 import img3 from "../../assets/images/three.webp";
 import img4 from "../../assets/images/four.webp";
 import img5 from "../../assets/images/five.webp";
+import { usePrefersReducedMotion } from "../../reducedMotion";
 
 const slides = [
   {
@@ -63,7 +63,7 @@ export default function Slideshow() {
   const trackRef = useRef(null);
   const groupRef = useRef(null);
   const [copyCount, setCopyCount] = useState(1);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const strip = stripRef.current;

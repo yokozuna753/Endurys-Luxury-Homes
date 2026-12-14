@@ -154,7 +154,7 @@ With `prefers-reduced-motion` nothing moves by itself:
 - `reducedMotion.js` stops framer-motion for the whole app; `main.jsx` starts it. Photos still change, without sliding. The file also has the hook `usePrefersReducedMotion`.
 - `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
 
-All three follow a change of the setting while the page is open, except the image strip's keyboard focus, which follows after a reload.
+All three follow a change of the setting while the page is open.
 
 ## Maps
 
