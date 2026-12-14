@@ -11,7 +11,6 @@ import MiamiDade from "../components/Properties/MiamidadeCounty/MiamiDade";
 import Pinecrest from "../components/Properties/Pinecrest/Pinecrest";
 import PropertyDetail from "../components/Properties/PropertyDetail/PropertyDetail";
 import ShowcaseCustomHomes from "../components/ShowcaseCustomHomes/ShowcaseCustomHomes";
-import { giveHistoryEntryItsOwnKey } from "./historyEntryKey";
 import Layout from "./Layout";
 import {
   ALL_EXCLUSIVE_LISTINGS_PATH,
@@ -19,9 +18,6 @@ import {
   HOME_PATH,
   SHOWCASE_PATH,
 } from "./routes";
-
-// The router reads the key when it is created.
-giveHistoryEntryItsOwnKey();
 
 export const router = createBrowserRouter([
   {
@@ -91,3 +87,12 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
+
+// react-router saves the scroll position of every fully loaded page under one
+// shared key, so a newly opened page would start where the last one was left.
+// Navigating to the same address gives this page a key of its own.
+const [pageLoad] = performance.getEntriesByType("navigation");
+const isNewVisit = pageLoad?.type === "navigate";
+if (isNewVisit) {
+  router.navigate(router.state.location, { replace: true });
+}

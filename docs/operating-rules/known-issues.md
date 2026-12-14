@@ -9,7 +9,7 @@ Run from `frontend/`.
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 190 packages added. 1 warning: `esbuild` has an install script |
-| `npm run build` | 0 | 2888 modules. 1 warning: a chunk over 500 kB. JS 898.88 kB (258.67 kB gzip), CSS 52.46 kB (9.36 kB gzip) |
+| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 898.79 kB (258.62 kB gzip), CSS 52.46 kB (9.36 kB gzip) |
 | `npm run lint` | 0 | **0 errors, 0 warnings** |
 | `npm audit` | 0 | **0 vulnerabilities** |
 
