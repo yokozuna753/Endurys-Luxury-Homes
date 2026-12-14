@@ -1,9 +1,6 @@
-import { Navigate, useParams } from "react-router-dom";
-import { propertiesObj } from "../../PropertiesArray/properties";
-import TopMedia from "./TopMedia";
 import { CheckIcon } from "@heroicons/react/24/solid";
 
-export default function Amenities({ property }) {
+export default function Amenities() {
   const amenities = [
     "Contemporary Style",
     "Media Room & Office",

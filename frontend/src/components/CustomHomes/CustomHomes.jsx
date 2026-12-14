@@ -1,5 +1,3 @@
-import { Navigate, useParams } from "react-router-dom";
-import { propertiesObj } from "../Properties/PropertiesArray/properties.js";
 import TopMedia from "./TopMedia.jsx";
 import Description from "./Description.jsx";
 import ContactForm from "../ContactForm/ContactForm.jsx";

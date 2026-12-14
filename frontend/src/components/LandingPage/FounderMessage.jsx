@@ -1,4 +1,3 @@
-import React from "react";
 import sixImage from "../../assets/images/six.webp";
 
 const FounderMessage = () => {

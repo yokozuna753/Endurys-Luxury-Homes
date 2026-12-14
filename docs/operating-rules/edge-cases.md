@@ -20,8 +20,6 @@ Things on this site that can go wrong, or surprise you. Each says how to avoid i
 
 **A new image goes into normal Git history instead of LFS.** LFS tracks only lower-case `.png`, `.webp`, `.jpg` and `.jpeg` inside `frontend/`. Avoid: run `git check-attr filter -- <path>`, which must say `lfs`. Recover: before the commit, unstage and rename the file. After a push, ask the owner, because removing it means rewriting history.
 
-**Lint fails before you change anything.** The baseline has errors, so exit status 1 alone says nothing. Avoid: compare the counts with `known-issues.md`.
-
 **Testing the contact form sends a real email.** There is no test mode. Avoid: never submit valid values without the owner's yes. Recover: an email cannot be called back; tell the owner.
 
 ## Working process

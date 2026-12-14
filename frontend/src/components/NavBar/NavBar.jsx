@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom"; // assuming you're using react-router-dom
 import logo from "../../assets/images/logo.webp";
 import { ALL_EXCLUSIVE_LISTINGS_PATH } from "../../router/routes";

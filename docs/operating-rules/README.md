@@ -34,7 +34,7 @@ Then read the pages for the work in front of you:
 The live site:
 
 - Never push to `main` directly, and never force-push it. A change to `main` goes live at once. Only the orchestrator moves it, by merging a checked pull request (`github-workflow.md`).
-- Never merge with a failing build, a new lint error, an open blocking finding or missing screenshots.
+- Never merge with a failing build, a lint error or warning, an open blocking finding or missing screenshots.
 - Never change anything in Cloudflare, Google Cloud or EmailJS without the owner's yes. Those settings are not in this repository, so nobody can review or revert them here.
 - Never submit the contact form, locally or live, without the owner's yes. It sends a real email to the business.
 

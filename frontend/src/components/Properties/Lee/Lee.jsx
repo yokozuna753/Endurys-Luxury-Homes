@@ -1,4 +1,3 @@
-import React from "react";
 import Footer from "../../Footer/Footer";
 import ExclusiveListings from "./ExclusiveListings";
 import Properties from "./Properties";

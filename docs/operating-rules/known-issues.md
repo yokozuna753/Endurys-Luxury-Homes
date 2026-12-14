@@ -9,22 +9,21 @@ Run from `frontend/`.
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 200 packages added |
-| `npm run build` | 0 | 2889 modules. 1 warning: a chunk over 500 kB. JS 883.52 kB (254.16 kB gzip), CSS 51.75 kB (9.25 kB gzip) |
-| `npm run lint` | 1 | **28 errors, 0 warnings**, in 17 files (2026-12-14, after #37) |
+| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 884.85 kB (254.08 kB gzip), CSS 52.54 kB (9.41 kB gzip) (2026-12-14, after #36) |
+| `npm run lint` | 0 | **0 errors, 0 warnings** (2026-12-14, after #36) |
 | Advisories, as `npm ci` reports them | | 19 vulnerabilities: 2 critical, 14 high, 2 moderate, 1 low |
 
 There are no tests and no type check to run. Rule, not yet enforced; `patterns.md`, "Targets not met yet".
 
 ## Reading the numbers
 
-- All 28 lint errors are `no-unused-vars`. Most are leftover imports.
-- 5 of the errors are false alarms: `motion` is used as `<motion.img>`, but the ESLint config does not count JSX use. The files are both `Pictures.jsx` and the `ExclusiveListings.jsx` of Lee, Miami-Dade and Pinecrest. A new file that uses `motion` adds one more. Say so in the report.
+- Lint is clean, so any error or warning comes from your change. A component counts as used when it appears as a JSX tag, `<Footer />` or `<motion.img>`. The small `jsx-uses-variables` rule in `frontend/eslint.config.js` does that, for every component.
 - Node prints a `DEP0205` deprecation warning during the build. It comes from a tool, not from this code.
 - The advisory count can change without any change here, because new advisories are published. A change in `package-lock.json` is what to look for.
 
 ## Using and changing the baseline
 
-- A change may not add a lint error or warning, or a build warning, apart from the `motion` false alarm. Compare the messages as well as the totals, because one fixed and one new error add up to the same number.
+- A change may not add a lint error or warning, or a build warning. Fix the cause; do not switch a rule off with `eslint-disable` or loosen it in the config.
 - A change that lowers a number updates this page in the same commit, so the improvement cannot slip back.
 - Never raise a number to make a change pass. Fix the change, or explain the exception in the pull request.
 - Update the date, commit and Node version whenever you measure again.

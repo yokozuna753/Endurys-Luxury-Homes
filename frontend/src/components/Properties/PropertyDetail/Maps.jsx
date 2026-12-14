@@ -1,8 +1,3 @@
-import { Navigate, useParams } from "react-router-dom";
-import { propertiesObj } from "../PropertiesArray/properties";
-import TopMedia from "./TopMedia";
-import { CheckIcon } from "@heroicons/react/24/solid";
-
 export default function Maps({ property }) {
   const propertyAddress = encodeURIComponent(property?.address?.trim()); // safer than encodeURI
 
@@ -11,7 +6,6 @@ export default function Maps({ property }) {
   const googleMapsURL = apiKey
     ? `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${propertyAddress}`
     : "";
-    //
 
   return (
     <section className="">

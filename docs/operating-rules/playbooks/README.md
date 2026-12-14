@@ -16,7 +16,7 @@ Step-by-step checklists for each kind of change. Pick the one that matches, read
 Every playbook ends with these, written once here:
 
 1. From `frontend/`, run `npm run build`. It must exit 0.
-2. Run `npm run lint` and compare the result with `../known-issues.md`. Nothing new.
+2. Run `npm run lint`. It must exit 0 with no warnings.
 3. Compare every affected page before and after, as `screens-and-text.md`, "Before and after screenshots", says. Docs-only changes skip this.
 4. Update the rule pages the change made wrong, and `HANDOFF.md` at the repository root (`../maintaining.md`).
 5. Stop the servers you started, and delete temporary files.

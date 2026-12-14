@@ -1,6 +1,5 @@
 import TopMedia from './TopMedia';
 import Properties from './Properties';
-import ExclusiveListings from './ExclusiveListings';
 import Footer from '../../Footer/Footer';
 import ContactForm from '../../ContactForm/ContactForm';
 

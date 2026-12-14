@@ -160,7 +160,7 @@ Do not only change the status inside `exclusiveListings.js`. The exclusive listi
    ```
 2. After `git add`, `git lfs status` lists the new images as LFS objects.
 3. `npm run build` exits 0. A wrong file name or export fails here.
-4. `npm run lint` shows no new errors.
+4. `npm run lint` exits 0 with no warnings.
 5. Open these pages at 390, 320, 1024 and 1440 px:
    - The detail URL. It must not show the "Page not found" page. Check title, price, stats, text, every photo, the modal and the map pin.
    - `/our-work/showcase-custom-homes`
