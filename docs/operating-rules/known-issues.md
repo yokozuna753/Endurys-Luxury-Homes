@@ -2,16 +2,16 @@
 
 This page holds only the numbers to compare a change with. The findings that used to be here are GitHub issues now, listed on the pinned checklist, issue #7 "Pending fixes and improvements". A new finding goes to a new issue, never into this file (`github-workflow.md`, "Issues").
 
-## Baseline (2026-12-14, commit `a815a2a`, Node v26.15.0)
+## Baseline (2026-12-14, after #35, Node v26.15.0, npm 11.21.3)
 
 Run from `frontend/`.
 
 | Command | Exit | Result |
 |---|---|---|
-| `npm ci` | 0 | 189 packages added |
-| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 898.62 kB (258.55 kB gzip), CSS 52.46 kB (9.36 kB gzip) (2026-12-14) |
-| `npm run lint` | 0 | **0 errors, 0 warnings** (2026-12-14) |
-| Advisories, as `npm ci` reports them | | 14 vulnerabilities: 1 critical, 10 high, 2 moderate, 1 low (2026-12-14, after the Tailwind update) |
+| `npm ci` | 0 | 190 packages added. 1 warning: `esbuild` has an install script |
+| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 898.66 kB (258.55 kB gzip), CSS 52.46 kB (9.36 kB gzip) |
+| `npm run lint` | 0 | **0 errors, 0 warnings** |
+| `npm audit` | 0 | **0 vulnerabilities** |
 
 There are no tests and no type check to run. Rule, not yet enforced; `patterns.md`, "Targets not met yet".
 
@@ -19,11 +19,11 @@ There are no tests and no type check to run. Rule, not yet enforced; `patterns.m
 
 - Lint is clean, so any error or warning comes from your change. A component counts as used when it appears as a JSX tag, `<Footer />` or `<motion.img>`. The small `jsx-uses-variables` rule in `frontend/eslint.config.js` does that, for every component.
 - Node prints a `DEP0205` deprecation warning during the build. It comes from a tool, not from this code.
-- The advisory count can change without any change here, because new advisories are published. A change in `package-lock.json` is what to look for.
+- The advisory count can rise without any change here, because new advisories are published. If `package-lock.json` did not change, the advisory is new: file an issue and follow `playbooks/dependencies.md`.
 
 ## Using and changing the baseline
 
 - A change may not add a lint error or warning, or a build warning. Fix the cause; do not switch a rule off with `eslint-disable` or loosen it in the config.
 - A change that lowers a number updates this page in the same commit, so the improvement cannot slip back.
 - Never raise a number to make a change pass. Fix the change, or explain the exception in the pull request.
-- Update the date, commit and Node version whenever you measure again.
+- Update the date, the issue, and the Node and npm versions in the heading whenever you measure again.
