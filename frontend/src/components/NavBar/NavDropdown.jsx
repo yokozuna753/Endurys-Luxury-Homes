@@ -66,7 +66,7 @@ export default function NavDropdown({
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => {
       const keyboardFocus = wrapperRef.current.querySelector(":focus-visible");
-      if (!keyboardFocus) close();
+      if (openedByHover.current || !keyboardFocus) close();
     }, CLOSE_DELAY_MS);
   };
 
@@ -83,6 +83,11 @@ export default function NavDropdown({
     else open();
   };
 
+  // Once the keyboard is used in it, the menu no longer closes with the mouse.
+  const handleKeyDown = () => {
+    openedByHover.current = false;
+  };
+
   const handleBlur = (event) => {
     const newFocus = event.relatedTarget;
     if (newFocus && !wrapperRef.current.contains(newFocus)) close();
@@ -94,6 +99,7 @@ export default function NavDropdown({
       className="relative"
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
+      onKeyDown={handleKeyDown}
       onBlur={handleBlur}
     >
       <button

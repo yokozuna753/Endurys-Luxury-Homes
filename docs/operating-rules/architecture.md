@@ -43,7 +43,7 @@ Notes:
 - `pt-16` makes room for the fixed 64 px navbar.
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
 - `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Both read the Properties, Services and Our Work links from `components/NavBar/navMenus.js`. Home, Exclusive Listings and Contact are typed in both; change them in both.
-- `components/NavBar/NavDropdown.jsx` is the desktop dropdown, used for every menu in that list. It opens on mouse hover, click, tap, Enter or Space. It closes a moment after the mouse leaves, and on Escape, a press outside, tabbing out, a followed link, Back and Forward. `NavBar` holds which one is open, so two are never open together. The button's `aria-expanded` is also what shows the panel in `index.css`.
+- `components/NavBar/NavDropdown.jsx` is the desktop dropdown, used for every menu in that list. It opens on mouse hover, click, tap, Enter or Space. It closes a moment after the mouse leaves, unless the keyboard is being used in it, and on Escape, a press outside, tabbing out, a followed link, Back and Forward. `NavBar` holds which one is open, so two are never open together. The button's `aria-expanded` is also what shows the panel in `index.css`.
 - `components/Footer/Footer.jsx` is not in the layout. Each page imports it. `HomePage`, area, service, detail and contact pages all render it themselves.
 - The footer holds the owner's name, phone, address and legal text. The copyright year is the current year, computed when the footer renders.
 - Phone and address also appear in `ContactPage.jsx`. Change both files together.
