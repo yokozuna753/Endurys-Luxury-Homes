@@ -32,7 +32,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 - A list page shows cards by mapping over the data. Do not add hard-coded cards. Which properties are featured, and in which order, also belongs in the data.
 - A link to a property is built from its `location` and `id` by one rule.
 - Every property-specific fact on the detail page comes from the `property` prop. When a property has no value, leave the part out. Never fill it with a general list or another property's text.
-- A screen survives a missing value. Leave out an empty price, heading or status instead of crashing or printing an empty label.
+- A screen survives a missing value. Leave out an empty price or status instead of crashing or printing an empty label. An empty heading shows the address; `Properties/propertyHeading.js` owns that rule.
 
 ## One shared component per kind of UI
 

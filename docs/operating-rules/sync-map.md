@@ -21,6 +21,7 @@ Search: `grep -rn "livingArea" frontend/src`.
 
 - Every entry in both data files.
 - The detail pages: `Properties/PropertyDetail/` and `Properties/ExclusiveProperties/ExclusiveProperty/`.
+- The heading rule in `Properties/propertyHeading.js`, for `heading` and `address`.
 - The list pages: `components/CustomHomes/ShowcaseProperties.jsx`, `components/ShowcaseCustomHomes/ShowcaseProperties.jsx`, `Properties/ExclusiveProperties/ExclusiveListingsAll/ExclusiveListingsAll.jsx`, and `Properties.jsx` and `ExclusiveListings.jsx` in `Properties/Lee/`.
 - The field table in `playbooks/adding-or-editing-a-property.md`.
 
