@@ -133,16 +133,20 @@ Usual section heading: `text-4xl md:text-6xl font-light tracking-[...]`, with a 
 
 ## Animation
 
-There are three systems. Use the first unless you need dragging or exit animations.
+There are two systems and one special case. Use the first unless you need dragging or exit animations.
 
 1. **CSS classes** in `index.css`: `animate-fade-in-up`, `-left`, `-right`, `animate-track-in` (hero titles), `animate-rule-grow`, `animate-kenburns` (hero images), `animate-float`.
    - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
    - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
    - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
 2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe.
-3. **requestAnimationFrame**: `LandingPage/Slideshow.jsx`, the endless image strip. It renders its slides three times to loop and slows down on hover.
+3. **Image strip**: `LandingPage/Slideshow.jsx`, with the `image-strip*` classes and the `stripLoop` keyframes in `index.css`.
+   - The strip moves by exactly one group of slides and starts again. Copies of the group, hidden from screen readers, fill the rest. The component renders as many copies as the window width needs.
+   - The loop time follows from the number of slides, so adding a slide does not change the speed. A change to the tile width or gap does; adjust `SECONDS_PER_SLIDE` with it.
+   - Hover or touch slows the running animation through its playback rate.
+   - With reduced motion the strip stands still, the copies are hidden, and the visitor scrolls it by hand or with the arrow keys.
 
-`prefers-reduced-motion` turns off the CSS animations only.
+`prefers-reduced-motion` turns off the CSS animations, the image strip included. framer-motion and the hero videos still move.
 
 ## Maps
 

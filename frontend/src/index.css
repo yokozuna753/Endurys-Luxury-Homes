@@ -500,6 +500,13 @@ h3 {
   }
 }
 
+/* Moves the image strip by exactly one of its identical groups */
+@keyframes stripLoop {
+  to {
+    transform: translateX(calc(-100% / var(--strip-group-count)));
+  }
+}
+
 /* Animation utility classes */
 .animate-fade-in-up {
   animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -536,6 +543,16 @@ h3 {
 
 .animate-float {
   animation: floatY 2.6s ease-in-out infinite;
+}
+
+.image-strip {
+  overflow: clip;
+}
+
+.image-strip-track {
+  display: flex;
+  width: max-content;
+  animation: stripLoop var(--strip-loop-time) linear infinite;
 }
 
 /* Initial hidden state */
@@ -580,5 +597,22 @@ h3 {
   }
   .scroll-animate {
     opacity: 1;
+  }
+  /* The still strip is scrolled by hand instead */
+  .image-strip {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .image-strip:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: -2px;
+  }
+  .image-strip-track {
+    animation: none;
+    margin-inline: auto;
+  }
+  .image-strip-copy {
+    display: none;
   }
 }
