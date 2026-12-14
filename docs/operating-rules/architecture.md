@@ -8,7 +8,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
 2. `main.jsx` wraps the whole app in `<LoadScript>` (Google Maps, `places` library), then renders the router.
 3. `LoadScript` shows "Loading..." until the Maps script has loaded. No page renders before that.
-4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the exclusive-listing paths that routes and links share. It imports no components, so any component can import it without a cycle.
+4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
 
 ## Routes
 
@@ -26,13 +26,14 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 | `/services/custom-homes` | `components/CustomHomes/CustomHomes.jsx` | Service text and all regular properties |
 | `/our-work/showcase-custom-homes` | `components/ShowcaseCustomHomes/ShowcaseCustomHomes.jsx` | All regular properties plus all exclusive listings |
 | `/contact` | `components/ContactPage/ContactPage.jsx` | Contact details, office map, form |
-| `*` | `<Navigate to="/" />` | Any unknown URL goes to the home page. There is no 404 page |
+| `*` | `components/NotFound/NotFound.jsx` | Any unknown URL: a "Page not found" message with links to Home, Properties (the showcase page) and Contact |
 
 Notes:
 
 - The normal detail URL repeats the area: `/properties/pinecrest/pinecrest/4`.
-- `PropertyDetail` reads only `:area` and `:id`. An unknown area or id redirects to `/`.
+- `PropertyDetail` reads only `:area` and `:id`. `PropertyDetail` and `ExclusiveProperty` render `NotFound` for an unknown area or id.
 - `/properties/:county/exclusive-listings/:id` and `/properties/<area>/:area/:id` score equally in react-router. The first one listed wins, so keep the exclusive route above the others.
+- `NotFound` keeps the visited URL in the address bar. The host answers 200 for every path, so the component renders its own `noindex` tag and page title. React removes both when the visitor moves on.
 - The `westcoast` routes are commented out in `router/index.jsx`.
 
 ## Layout, navbar, footer

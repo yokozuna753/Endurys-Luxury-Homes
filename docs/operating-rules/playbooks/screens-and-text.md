@@ -79,7 +79,7 @@ Do not commit screenshots. Hand them to the orchestrator, who keeps them with th
 ## Check by hand
 
 - The mobile menu opens, and its submenus open and close.
-- Every link you touched opens the right page. A wrong one opens the home page without a message.
+- Every link you touched opens the right page. A wrong one opens the "Page not found" page.
 - The Tab key reaches every link, button and field, and the focus is visible.
 - Hover states work at 1024 and 1440 px, and nothing depends on hover alone.
 - With reduced motion turned on in the system or browser, everything is still visible.

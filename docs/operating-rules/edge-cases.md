@@ -8,7 +8,7 @@ Things on this site that can go wrong, or surprise you. Each says how to avoid i
 
 **The West Coast footer holds another company's legal text.** `Properties/WestCoast/Footer.jsx` names an agent, a brokerage and a marketing company that are not this business. The folder has no route, so visitors do not see it. Avoid: never enable the West Coast area, or copy from it, as it is. Use `components/Footer/Footer.jsx`. Recover: if it ever reaches the live site, take it down with `playbooks/hotfix.md` and tell the owner.
 
-**A wrong address shows the home page, not an error.** An unknown URL, area or property id redirects to `/`. A broken link therefore looks like a working one. Avoid: after changing a link, click it and check which page opened. Recover: correct the link.
+**A wrong address shows the "Page not found" page, but the host still answers 200.** An unknown URL, area or property id renders `components/NotFound/NotFound.jsx`. A link checker that reads only the status code therefore reports a broken link as working. Avoid: after changing a link, click it and check which page opened. Recover: correct the link.
 
 **Content is cut off without a scrollbar.** `router/Layout.jsx` hides sideways overflow, so a title that is too wide is clipped silently. Avoid: look at the text itself at 320 px, not only for sideways scrolling. Recover: let the text wrap or shrink; do not hide more.
 

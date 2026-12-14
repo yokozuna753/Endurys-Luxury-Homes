@@ -1,6 +1,7 @@
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ContactForm from "../../ContactForm/ContactForm";
 import Footer from "../../Footer/Footer";
+import NotFound from "../../NotFound/NotFound";
 import { exclusiveProperties } from "../PropertiesArray/exclusiveListings";
 import { propertiesObj } from "../PropertiesArray/properties";
 import Amenities from "./Amenities";
@@ -29,9 +30,8 @@ export default function PropertyDetail() {
     }
   }
 
-  //   ✅ If invalid, route to your NotFound ("*") page
   if (!isValidArea || !property) {
-    return <Navigate to="/" replace />;
+    return <NotFound />;
   }
 
   return (

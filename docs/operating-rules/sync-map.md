@@ -37,12 +37,12 @@ Search: `grep -rn "pinecrest" frontend/src --include=*.jsx --include=*.js`.
 
 ## A route or page
 
-- `router/routes.js`, which owns the path of the all-exclusive-listings page and of one exclusive listing's page. Links import from it; do not type those paths again. The other paths are still typed where they are used.
+- `router/routes.js`, which owns the paths of the home, showcase, contact and all-exclusive-listings pages, and of one exclusive listing's page. New links import from it. Many older links still type the home, showcase and contact paths, so search for the path too. The other paths are typed where they are used.
 - `router/index.jsx`. Its `/properties/:county/exclusive-listings/:id` pattern must match `exclusiveListingPath` in `router/routes.js`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
 - Both menus in `components/NavBar/NavBar.jsx`: desktop and mobile.
 - Links in the page text and the footer. `components/Footer/Footer.jsx` has no links today; check it when that changes.
 - `<Footer />` on the page itself, because the layout does not render it.
-- Every link to a path you renamed or removed. An unknown URL goes to the home page without a message, so a broken link is easy to miss.
+- Every link to a path you renamed or removed. An unknown URL shows the "Page not found" page. `components/NotFound/NotFound.jsx` itself links to the home, showcase and contact pages.
 - The route table in `architecture.md`.
 
 ## A shared component or class

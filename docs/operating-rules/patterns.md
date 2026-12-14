@@ -68,7 +68,7 @@ Do not add another copy. Merge existing copies only under an issue, with every a
 - A link to another website, a document or a map opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and tells screen readers "(opens in a new tab)". The visitor keeps their place on the site.
 - A link inside the site stays in the same tab and goes through the router. `<a href="/...">` reloads the whole site, the Maps script included.
 - A phone number is a `tel:` link and an email address a `mailto:` link, in the same tab. On a phone, calling is the main thing a visitor wants to do.
-- Never link to a page that does not exist. An unknown URL goes to the home page without a message.
+- Never link to a page that does not exist. An unknown URL shows the "Page not found" page (`components/NotFound/NotFound.jsx`), which is a dead end for someone who followed our own link.
 
 ## Back links
 
@@ -180,16 +180,16 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | --- | --- |
 | Data drives every page | Hard-coded cards in `MiamidadeCounty/Properties.jsx`, `Pinecrest/Properties.jsx` and `LandingPage/Projects.jsx`. `Amenities.jsx` ignores its property |
 | One shared component | Copies of the detail page, area hero, cards and carousel (`architecture.md`, "Duplicated components") |
-| One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. Only the exclusive-listing paths are in `router/routes.js`; every other path is typed where it is used. The two contact forms validate separately |
+| One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. Only the home, showcase, contact and exclusive-listing paths are in `router/routes.js`, and many links still type the first three; every other path is typed where it is used. The two contact forms validate separately |
 | Clickable elements | "View home" and "Request information" are buttons that call `navigate()`. The gallery opens only by clicking the photo. Desktop submenus open only on hover. Some icon buttons have no label |
 | Sizes on phones | The mobile menu button is 24 px, the carousel arrows and close button 40 px |
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |
 | Back links | No property page has one |
 | Dialogs | The photo gallery does not close with Escape and does not hold the focus |
-| Errors | Both contact forms use `alert`. Every page waits for the Maps script. There is no page for an unknown URL or a failed page |
+| Errors | Both contact forms use `alert`. Every page waits for the Maps script. A page that fails to draw shows no message |
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
-| Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page has the same title |
+| Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
 | Images | Very large originals in some galleries. Only the founder photo is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
 | Motion | framer-motion and the hero videos ignore `prefers-reduced-motion` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |

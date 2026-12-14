@@ -1,7 +1,8 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import ContactPage from "../components/ContactPage/ContactPage";
 import CustomHomes from "../components/CustomHomes/CustomHomes";
 import HomePage from "../components/LandingPage/HomePage";
+import NotFound from "../components/NotFound/NotFound";
 
 import ExclusiveListingsAll from "../components/Properties/ExclusiveProperties/ExclusiveListingsAll/ExclusiveListingsAll";
 import ExclusiveProperty from "../components/Properties/ExclusiveProperties/ExclusiveProperty/ExclusiveProperty";
@@ -11,14 +12,19 @@ import Pinecrest from "../components/Properties/Pinecrest/Pinecrest";
 import PropertyDetail from "../components/Properties/PropertyDetail/PropertyDetail";
 import ShowcaseCustomHomes from "../components/ShowcaseCustomHomes/ShowcaseCustomHomes";
 import Layout from "./Layout";
-import { ALL_EXCLUSIVE_LISTINGS_PATH } from "./routes";
+import {
+  ALL_EXCLUSIVE_LISTINGS_PATH,
+  CONTACT_PATH,
+  HOME_PATH,
+  SHOWCASE_PATH,
+} from "./routes";
 
 export const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       {
-        path: "/",
+        path: HOME_PATH,
         element: <HomePage />,
       },
       {
@@ -67,17 +73,17 @@ export const router = createBrowserRouter([
         element: <CustomHomes />,
       },
       {
-        path: "/our-work/showcase-custom-homes",
+        path: SHOWCASE_PATH,
         element: <ShowcaseCustomHomes />,
       },
       {
-        path: "/contact",
+        path: CONTACT_PATH,
         element: <ContactPage />,
       },
+      {
+        path: "*",
+        element: <NotFound />,
+      },
     ],
-  },
-  {
-    path: "*",
-    element: <Navigate to="/" />,
   },
 ]);
