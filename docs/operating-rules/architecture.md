@@ -42,7 +42,7 @@ Notes:
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
 - `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Change a link in both.
 - `components/Footer/Footer.jsx` is not in the layout. Each page imports it. `HomePage`, area, service, detail and contact pages all render it themselves.
-- The footer holds the owner's name, phone, address, legal text and a hard-coded copyright year.
+- The footer holds the owner's name, phone, address and legal text. The copyright year is the current year, computed when the footer renders.
 - Phone and address also appear in `ContactPage.jsx`. Change both files together.
 
 ## Property data flow

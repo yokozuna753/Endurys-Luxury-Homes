@@ -63,7 +63,7 @@ Search for the old value before changing it, in every way it can be written.
 
 - Phone and address: `components/Footer/Footer.jsx` and `components/ContactPage/ContactPage.jsx`. The phone number is written in a different format in each.
 - Years in business: `components/LandingPage/About.jsx`, `components/LandingPage/HomePage.jsx` and `components/CustomHomes/Description.jsx`.
-- Legal text and the copyright year: `components/Footer/Footer.jsx`.
+- Legal text: `components/Footer/Footer.jsx`.
 
 ## Colours, fonts, breakpoints and shared classes
 

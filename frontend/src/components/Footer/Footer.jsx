@@ -1,6 +1,8 @@
 import logo from "../../assets/images/logo.webp";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <>
       <footer className="bg-black section-spacing border-t border-white/5 pt-20 pb-10">
@@ -37,7 +39,7 @@ const Footer = () => {
 
             <div className="flex flex-col md:flex-row gap-3 justify-between items-center">
               <div className="text-xs text-gray-500 tracking-[0.15em]">
-                © 2025 All Rights Reserved
+                © {currentYear} All Rights Reserved
               </div>
               <div className="text-xs tracking-[0.12em]">
                 <span className="text-[#c6a15b]">Endurys Luxury Homes </span>
