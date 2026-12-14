@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom"; // assuming you're using react-router-dom
+import { NavLink, useLocation } from "react-router-dom"; // assuming you're using react-router-dom
 import logo from "../../assets/images/logo.webp";
 import { ALL_EXCLUSIVE_LISTINGS_PATH } from "../../router/routes";
 import NavDropdown from "./NavDropdown";
@@ -11,6 +11,11 @@ const NavBar = () => {
   const [openMobileGroup, setOpenMobileGroup] = useState(null);
   const menuRef = useRef();
   const buttonRef = useRef();
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpenDropdown(null);
+  }, [location]);
 
   const toggleMobileGroup = (label) => {
     setOpenMobileGroup((current) => (current === label ? null : label));

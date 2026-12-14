@@ -13,7 +13,6 @@ export default function NavDropdown({
   const panelId = useId();
   const wrapperRef = useRef(null);
   const buttonRef = useRef(null);
-  const panelRef = useRef(null);
   const closeTimer = useRef(null);
   const openedByHover = useRef(false);
 
@@ -34,7 +33,7 @@ export default function NavDropdown({
 
     const closeOnEscape = (event) => {
       if (event.key !== "Escape") return;
-      if (panelRef.current.contains(document.activeElement)) {
+      if (wrapperRef.current.contains(document.activeElement)) {
         buttonRef.current.focus();
       }
       close();
@@ -44,13 +43,11 @@ export default function NavDropdown({
     document.addEventListener("keydown", closeOnEscape);
     // A press inside an embedded map reaches this page only as a window blur.
     window.addEventListener("blur", close);
-    window.addEventListener("popstate", close);
 
     return () => {
       document.removeEventListener("pointerdown", closeOnOutsidePress);
       document.removeEventListener("keydown", closeOnEscape);
       window.removeEventListener("blur", close);
-      window.removeEventListener("popstate", close);
       clearTimeout(closeTimer.current);
     };
   }, [isOpen, close]);
@@ -68,10 +65,8 @@ export default function NavDropdown({
     if (event.pointerType !== "mouse") return;
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => {
-      const isUsedByKeyboard = panelRef.current.contains(
-        document.activeElement,
-      );
-      if (!isUsedByKeyboard) close();
+      const keyboardFocus = wrapperRef.current.querySelector(":focus-visible");
+      if (!keyboardFocus) close();
     }, CLOSE_DELAY_MS);
   };
 
@@ -112,13 +107,12 @@ export default function NavDropdown({
         {label}
       </button>
 
-      <div ref={panelRef} id={panelId} className="nav-dropdown">
+      <div id={panelId} className="nav-dropdown" inert={!isOpen}>
         <div className="nav-dropdown-panel">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
-              onClick={close}
               className="nav-dropdown-item hover:cursor-pointer"
             >
               {link.label}

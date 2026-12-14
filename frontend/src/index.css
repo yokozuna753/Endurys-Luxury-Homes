@@ -218,11 +218,7 @@ h3 {
      area, and stays still while the panel moves, so the mouse can cross it.
      The button's aria-expanded is what opens it. */
   .nav-dropdown {
-    @apply absolute left-0 top-full pt-4 w-56 z-50 pointer-events-none;
-  }
-
-  [aria-expanded="true"] + .nav-dropdown {
-    @apply pointer-events-auto;
+    @apply absolute left-0 top-full pt-4 w-56 z-50;
   }
 
   .nav-dropdown-panel {
