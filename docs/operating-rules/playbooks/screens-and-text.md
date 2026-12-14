@@ -70,7 +70,7 @@ Things that spoil screenshots:
 - Without a valid Maps key, map areas show an error or stay empty. That is not a regression.
 - Hero titles fade in. Wait about 2 seconds after load.
 - The home page About section is invisible until it scrolls into view. Scroll through the page before a full-page screenshot.
-- The home page loads about 50 MB of images. Wait for them to finish.
+- Photos below the first screen may load only when they come near the screen. Scroll through the page and wait for them to finish.
 
 Look for clipped or overlapping text, not only for a scrollbar: `router/Layout.jsx` hides sideways overflow.
 

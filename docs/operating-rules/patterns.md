@@ -116,6 +116,8 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 ## Images and video
 
 - `.webp` only, at most 1920 px on the long side, and under about 400 KB. The largest place an image appears is a full-width hero, so anything bigger only costs the visitor data.
+- Size a photo for the largest place it is displayed, at any window width, times 2 for sharp screens, and never above the limit in the first rule. Count a hover zoom as part of the display size. With `object-cover` the photo must cover both the width and the height of its box, whether it is portrait or landscape; with `object-contain` it only has to fill the side that limits it. A photo used in several places is sized for the largest one.
+- The command for that, with ImageMagick: `magick original.webp -resize "<2 x width>x<2 x height>^" -strip -quality 90 -define webp:method=6 -define webp:use-sharp-yuv=1 photo.webp`. The `^` makes the photo cover the box; leave it out for `object-contain`. Example: a 250 x 200 px tile that zooms to 1.1 needs `550x440^`. `-strip` also removes the colour profile, so first convert a photo whose profile is not sRGB (`magick identify -verbose` shows it). Compare the result with the original at display size before replacing it.
 - `loading="lazy"` on every image below the first screen. Never on the hero.
 - Set `width` and `height`, or give the container a fixed height or an aspect ratio, so that the page does not jump.
 - `alt` says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration. A photo that is the only content of a link says where the link goes.
@@ -188,7 +190,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page has the same title |
-| Images | Very large originals on the home page and in some galleries. No `<img>` is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
+| Images | Very large originals in some galleries. Only the founder photo is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
 | Motion | framer-motion and the home page image strip ignore `prefers-reduced-motion` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
