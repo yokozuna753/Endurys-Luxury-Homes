@@ -1,0 +1,163 @@
+# Architecture and site map
+
+Paths are relative to `frontend/src/` unless they start with `frontend/`.
+`Properties/` is short for `components/Properties/`.
+
+## Startup
+
+1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
+2. `main.jsx` wraps the whole app in `<LoadScript>` (Google Maps, `places` library), then renders the router.
+3. `LoadScript` shows "Loading..." until the Maps script has loaded. No page renders before that.
+4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all.
+
+## Routes
+
+| Path | Component | Shows |
+|---|---|---|
+| `/` | `components/LandingPage/HomePage.jsx` | Hero, About, founder message, moving image strip, 3 featured projects, services, contact form |
+| `/properties/miami-dade` | `Properties/MiamidadeCounty/MiamiDade.jsx` | Video hero, 3 hard-coded property cards, contact form |
+| `/properties/pinecrest` | `Properties/Pinecrest/Pinecrest.jsx` | Video hero, 2 hard-coded property cards, contact form |
+| `/properties/lee` | `Properties/Lee/Lee.jsx` | Cards and carousel for Lee exclusive listings. Not linked from the navbar |
+| `/properties/exclusive-listings/all` | `Properties/ExclusiveProperties/ExclusiveListingsAll/ExclusiveListingsAll.jsx` | Every exclusive listing, all areas |
+| `/properties/miami-dade/:area/:id` | `Properties/PropertyDetail/PropertyDetail.jsx` | One property |
+| `/properties/pinecrest/:area/:id` | same | One property |
+| `/properties/lee/:area/:id` | same | One property |
+| `/properties/:county/exclusive-listings/:id` | `Properties/ExclusiveProperties/ExclusiveProperty/ExclusiveProperty.jsx` | One exclusive listing, older copy of the detail page |
+| `/services/custom-homes` | `components/CustomHomes/CustomHomes.jsx` | Service text and all regular properties |
+| `/our-work/showcase-custom-homes` | `components/ShowcaseCustomHomes/ShowcaseCustomHomes.jsx` | All regular properties plus all exclusive listings |
+| `/contact` | `components/ContactPage/ContactPage.jsx` | Contact details, office map, form |
+| `*` | `<Navigate to="/" />` | Any unknown URL goes to the home page. There is no 404 page |
+
+Notes:
+
+- The normal detail URL repeats the area: `/properties/pinecrest/pinecrest/4`.
+- `PropertyDetail` reads only `:area` and `:id`. An unknown area or id redirects to `/`.
+- `/properties/:county/exclusive-listings/:id` and `/properties/<area>/:area/:id` score equally in react-router. The first one listed wins, so keep the exclusive route above the others.
+- The `westcoast` routes are commented out in `router/index.jsx`.
+
+## Layout, navbar, footer
+
+- `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`.
+- `pt-16` makes room for the fixed 64 px navbar.
+- `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
+- `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Change a link in both.
+- `components/Footer/Footer.jsx` is not in the layout. Each page imports it. `HomePage`, area, service, detail and contact pages all render it themselves.
+- The footer holds the owner's name, phone, address, legal text and a hard-coded copyright year.
+- Phone and address also appear in `ContactPage.jsx`. Change both files together.
+
+## Property data flow
+
+```
+assets/<Area>/<address>-images/*.webp
+  -> index.js in the same folder   (imports each file, exports named variables)
+  -> Properties/PropertiesArray/properties.js          (propertiesObj: regular)
+     Properties/PropertiesArray/exclusiveListings.js   (exclusiveProperties: exclusive)
+  -> list pages and detail pages
+```
+
+- Both data objects are keyed by area. Each value is an array of property objects.
+- `propertiesObj` has `miami-dade` and `pinecrest`.
+- `exclusiveProperties` has `lee`, `miami-dade` (empty), `pinecrest` and `westcoast` (empty).
+- Field meanings are in `playbooks/adding-or-editing-a-property.md`.
+
+What reads the data, and what does not:
+
+| Place | Source |
+|---|---|
+| `CustomHomes/ShowcaseProperties.jsx` | `propertiesObj`: miami-dade and pinecrest only |
+| `ShowcaseCustomHomes/ShowcaseProperties.jsx` | `propertiesObj` (same two areas) plus all of `exclusiveProperties` |
+| `ExclusiveListingsAll.jsx` | all of `exclusiveProperties` |
+| `Properties/Lee/Properties.jsx`, `Lee/ExclusiveListings.jsx` | `exclusiveProperties.lee` |
+| `PropertyDetail.jsx` | `propertiesObj[area]` first, then `exclusiveProperties[area]` |
+| `ExclusiveProperty.jsx` | `exclusiveProperties` only |
+| `MiamidadeCounty/Properties.jsx`, `Pinecrest/Properties.jsx` | **Hard-coded** cards: image, address and id typed in the JSX |
+| `LandingPage/Projects.jsx` | **Hard-coded** cards linking to ids 4, 15 and 1, with typed bed/bath text |
+
+## Detail page
+
+`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
+
+- `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
+- `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image.
+
+## Duplicated components
+
+Nothing here is shared, except `NavBar`, `Footer` and `ContactForm`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+
+| Component | Copies | Canonical |
+|---|---|---|
+| Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`, `Maps`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there |
+| Area `TopMedia` (video hero) | `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Pinecrest/TopMedia.jsx`. `MiamidadeCounty/` is equivalent; `WestCoast/` is an old draft |
+| Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx`. The other one has a leftover `console.log` |
+| Area `Properties` (cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/Properties.jsx`. It is the only one that reads the data |
+| Area `ExclusiveListings` (carousel cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/ExclusiveListings.jsx`. It handles the empty case and is the only one rendered |
+| `ShowcaseProperties` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/ShowcaseProperties.jsx`. It covers all areas and exclusives |
+| `Description` | `CustomHomes/`, detail pages | Unrelated despite the name |
+| `Footer` | `components/Footer/`, `Properties/WestCoast/` | `components/Footer/Footer.jsx` |
+| Contact form | `ContactForm/ContactForm.jsx`, inside `ContactPage/ContactPage.jsx` | `ContactForm.jsx`. It has autocomplete. Apply field or validation changes to both |
+
+`Properties/WestCoast/` is not routed. It holds placeholder content and another company's legal text. It is unfinished scaffolding: do not enable it as it is, and do not delete it without an issue that decides so.
+
+## Styling
+
+- Tailwind 4 runs through the `@tailwindcss/vite` plugin. There is no `tailwind.config.js`. Theme tokens are in `@theme` in `index.css`.
+- `index.css` is the only stylesheet. It also holds the shared component classes and animations.
+
+Breakpoints: `md` is changed to **790 px** (Tailwind's default is 768). `sm` 640, `lg` 1024 and `xl` 1280 are defaults. Custom ones: `xxxxxxs` 308, `xxxxxs` 385, `xxxxs` 440, `xxxs` 500, `xxs` 600, `xs` 680, `s` 755, `md-l` 990.
+
+Colours:
+
+| Token | Value | Use |
+|---|---|---|
+| `gold` | `#c6a15b` | Accent: headings, rules, hover |
+| `gold-dark` | `#b28f4f` | Scrollbar hover |
+| `gold-light` | `#dfc08a` | Hero highlight, gold button hover |
+| `ink` | `#0a0a0a` | Body background |
+| `surface` | `#131313` | Image placeholders |
+
+Sections use `bg-black`. Body text uses `text-gray-300` or `text-gray-400`. Most existing JSX writes the hex value (`text-[#c6a15b]`) instead of the token class (`text-gold`). They give the same colour.
+
+Fonts: `font-display` is Cormorant Garamond, `font-sans` is Jost. Both load from Google Fonts in `frontend/index.html`. `h1`, `h2` and `h3` always use the display font. That rule is outside any CSS layer, so a `font-sans` class on them has no effect.
+
+Shared classes in `index.css`:
+
+- Spacing: `section-spacing` (large top margin between sections), `inner-spacing`.
+- Text: `eyebrow`, `gold-rule`, `gold-rule-left`, `hero-chip`.
+- Buttons: `btn-luxury` (outlined, main call to action), `btn-gold` (solid, form submit).
+- Images: `card-media` (zoom and gold frame on hover), `frame-gold`, `fade-edges`.
+- Forms: `field-luxury`, `field-luxury-error`.
+- Other: `nav-link`, `nav-dropdown`, `nav-dropdown-item`, `service-tile`, `service-icon`.
+
+Usual container: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
+Usual section heading: `text-4xl md:text-6xl font-light tracking-[...]`, with a `gold-rule` below.
+
+## Animation
+
+There are three systems. Use the first unless you need dragging or exit animations.
+
+1. **CSS classes** in `index.css`: `animate-fade-in-up`, `-left`, `-right`, `animate-track-in` (hero titles), `animate-rule-grow`, `animate-kenburns` (hero images), `animate-float`.
+   - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
+   - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
+   - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
+2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe.
+3. **requestAnimationFrame**: `LandingPage/Slideshow.jsx`, the endless image strip. It renders its slides three times to loop and slows down on hover.
+
+`prefers-reduced-motion` turns off the CSS animations only.
+
+## Maps
+
+- Key: `import.meta.env.VITE_GOOGLE_MAPS_API_KEY`, from `frontend/.env` locally. It is public in the built bundle, so it must be restricted in Google Cloud (not verified).
+- Read in `main.jsx`, `ContactPage.jsx` and both `Maps.jsx` files.
+- Property and contact maps are iframes using the Google Maps Embed API. The address is the search text.
+- Address autocomplete uses the Places library and exists only in `ContactForm.jsx`.
+
+## Contact form
+
+1. The visitor fills in `first_name`, `last_name`, `user_email`, `phone`, `street`, `city`, `state`, `zip` and `message`. All are required.
+2. `validateForm()` checks them with `validator`, `libphonenumber-js` and `postcode-validator`.
+3. `emailjs.send()` sends the data from the browser. There is no server code.
+4. On success the form is replaced by a thank-you message. On failure an `alert` appears.
+
+- The EmailJS service id, template id and public key are **hard-coded** in `components/ContactForm/ContactForm.jsx` and `components/ContactPage/ContactPage.jsx`, in `handleSubmit`. They are not environment variables. Change both files together.
+- The field names must match the EmailJS template. Do not rename them without changing the template.
+- A test submission sends a real email. Do not submit the form unless the owner agrees.
