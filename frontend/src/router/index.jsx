@@ -11,6 +11,7 @@ import Pinecrest from "../components/Properties/Pinecrest/Pinecrest";
 import PropertyDetail from "../components/Properties/PropertyDetail/PropertyDetail";
 import ShowcaseCustomHomes from "../components/ShowcaseCustomHomes/ShowcaseCustomHomes";
 import Layout from "./Layout";
+import { ALL_EXCLUSIVE_LISTINGS_PATH } from "./routes";
 
 export const router = createBrowserRouter([
   {
@@ -21,7 +22,7 @@ export const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
-        path: "/properties/exclusive-listings/all",
+        path: ALL_EXCLUSIVE_LISTINGS_PATH,
         element: <ExclusiveListingsAll />,
       },
 

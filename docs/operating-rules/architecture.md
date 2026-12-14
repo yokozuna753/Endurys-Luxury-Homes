@@ -8,7 +8,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
 2. `main.jsx` wraps the whole app in `<LoadScript>` (Google Maps, `places` library), then renders the router.
 3. `LoadScript` shows "Loading..." until the Maps script has loaded. No page renders before that.
-4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all.
+4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the exclusive-listing paths that routes and links share. It imports no components, so any component can import it without a cycle.
 
 ## Routes
 

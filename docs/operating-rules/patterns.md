@@ -14,7 +14,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 
 **Reuse before you write.** Search first: `grep -rn "<what it does>" frontend/src`. Extend the component or helper that exists, or call it. Never copy one and change it slightly, because every later fix then has to be made twice.
 
-**One owner per rule.** A rule, a format or a list lives in one shared place, and every caller uses it. Examples are how a property's link is built, how an area's name is shown, and how a price is printed. When two files need the same rule, move it to a shared module first.
+**One owner per rule.** A rule, a format or a list lives in one shared place, and every caller uses it. Examples are how a property's link is built, how an area's name is shown, and how a price is printed. When two files need the same rule, move it to a shared module first. The paths of the exclusive-listing pages, for example, live in `router/routes.js`.
 
 **No magic numbers and no special cases per caller.** Give a number a name that says what it means. Do not write `if (id === 15)`, or a condition for one page inside a shared component. Put the difference in the property data or in a prop.
 
@@ -178,7 +178,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | --- | --- |
 | Data drives every page | Hard-coded cards in `MiamidadeCounty/Properties.jsx`, `Pinecrest/Properties.jsx` and `LandingPage/Projects.jsx`. `Amenities.jsx` ignores its property |
 | One shared component | Copies of the detail page, area hero, cards and carousel (`architecture.md`, "Duplicated components") |
-| One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. The two contact forms validate separately |
+| One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. Only the exclusive-listing paths are in `router/routes.js`; every other path is typed where it is used. The two contact forms validate separately |
 | Clickable elements | "View home" and "Request information" are buttons that call `navigate()`. The gallery opens only by clicking the photo. Desktop submenus open only on hover. Some icon buttons have no label |
 | Sizes on phones | The mobile menu button is 24 px, the carousel arrows and close button 40 px |
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |

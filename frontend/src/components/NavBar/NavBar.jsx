@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom"; // assuming you're using react-router-dom
 import logo from "../../assets/images/logo.webp";
+import { ALL_EXCLUSIVE_LISTINGS_PATH } from "../../router/routes";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -116,7 +117,7 @@ const NavBar = () => {
             </div>
 
             <NavLink
-              to="/properties/exclusive-listings/all"
+              to={ALL_EXCLUSIVE_LISTINGS_PATH}
               className="nav-link"
             >
               EXCLUSIVE LISTINGS
@@ -259,7 +260,7 @@ const NavBar = () => {
           </div>
 
           <NavLink
-            to="/properties/exclusive-listings/all"
+            to={ALL_EXCLUSIVE_LISTINGS_PATH}
             onClick={() => setIsMenuOpen(false)}
             className="block text-white text-sm tracking-[0.2em] hover:text-[#C6A15B] transition-colors duration-300"
           >

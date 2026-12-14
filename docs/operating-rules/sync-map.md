@@ -29,7 +29,7 @@ Search: `grep -rn "livingArea" frontend/src`.
 Search: `grep -rn "pinecrest" frontend/src --include=*.jsx --include=*.js`.
 
 - The area key in the data files, and the same value in each entry's `location`.
-- The area page and detail routes in `router/index.jsx`.
+- The area page and detail routes in `router/index.jsx`. `router/routes.js` needs no change: it takes the area as a parameter.
 - `validAreas` in `Properties/PropertyDetail/PropertyDetail.jsx`.
 - Both menus in `components/NavBar/NavBar.jsx`.
 - The area lists and link rules in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`.
@@ -37,7 +37,8 @@ Search: `grep -rn "pinecrest" frontend/src --include=*.jsx --include=*.js`.
 
 ## A route or page
 
-- `router/index.jsx`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
+- `router/routes.js`, which owns the path of the all-exclusive-listings page and of one exclusive listing's page. Links import from it; do not type those paths again. The other paths are still typed where they are used.
+- `router/index.jsx`. Its `/properties/:county/exclusive-listings/:id` pattern must match `exclusiveListingPath` in `router/routes.js`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
 - Both menus in `components/NavBar/NavBar.jsx`: desktop and mobile.
 - Links in the page text and the footer. `components/Footer/Footer.jsx` has no links today; check it when that changes.
 - `<Footer />` on the page itself, because the layout does not render it.
