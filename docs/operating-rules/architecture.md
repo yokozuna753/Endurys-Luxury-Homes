@@ -39,6 +39,7 @@ Notes:
 ## Layout, navbar, footer
 
 - `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`.
+- A page opened by a link, a typed URL or the logo starts at the top; Back, Forward and a reload return to the old position. `router/historyEntryKey.js` makes that work for full page loads: it gives each one its own history key before the router is created.
 - `pt-16` makes room for the fixed 64 px navbar.
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
 - `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Change a link in both.

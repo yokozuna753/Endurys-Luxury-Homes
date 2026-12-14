@@ -11,6 +11,7 @@ import MiamiDade from "../components/Properties/MiamidadeCounty/MiamiDade";
 import Pinecrest from "../components/Properties/Pinecrest/Pinecrest";
 import PropertyDetail from "../components/Properties/PropertyDetail/PropertyDetail";
 import ShowcaseCustomHomes from "../components/ShowcaseCustomHomes/ShowcaseCustomHomes";
+import { giveHistoryEntryItsOwnKey } from "./historyEntryKey";
 import Layout from "./Layout";
 import {
   ALL_EXCLUSIVE_LISTINGS_PATH,
@@ -18,6 +19,9 @@ import {
   HOME_PATH,
   SHOWCASE_PATH,
 } from "./routes";
+
+// The router reads the key when it is created.
+giveHistoryEntryItsOwnKey();
 
 export const router = createBrowserRouter([
   {
