@@ -84,7 +84,7 @@ What reads the data, and what does not:
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar`, `Footer`, `ContactForm` and `NotFound`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+Nothing here is shared, except `NavBar`, `Footer`, `ContactForm`, `NotFound` and `HeroVideo`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|

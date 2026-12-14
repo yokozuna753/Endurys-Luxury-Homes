@@ -129,7 +129,7 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 ## Motion
 
 - Prefer the CSS classes in `index.css`. They already stop for `prefers-reduced-motion`.
-- framer-motion stops too, through `reducedMotion.js`. New framer-motion code needs nothing extra.
+- framer-motion stops too, through `reducedMotion.js`, so its animations need nothing extra. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
 - `requestAnimationFrame` and other JavaScript movement do not stop by themselves. Check `usePrefersReducedMotion` from `reducedMotion.js` before starting a loop. framer-motion's own `useReducedMotion` misses a change made while the page is open.
 - Play a hero video with `HeroVideo`, and choose a `stillFrameSeconds` that shows a clear picture.
 - With reduced motion everything is still visible and usable; only the movement goes. Autoplaying video counts as motion.
