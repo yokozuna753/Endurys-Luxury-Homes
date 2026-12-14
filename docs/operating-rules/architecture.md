@@ -90,7 +90,7 @@ Nothing here is shared, except `NavBar`, `Footer`, `ContactForm` and `NotFound`.
 |---|---|---|
 | Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`, `Maps`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there |
 | Area `TopMedia` (video hero) | `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Pinecrest/TopMedia.jsx`. `MiamidadeCounty/` is equivalent; `WestCoast/` is an old draft |
-| Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx`. The other one has a leftover `console.log` |
+| Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx` |
 | Area `Properties` (cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/Properties.jsx`. It is the only one that reads the data |
 | Area `ExclusiveListings` (carousel cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/ExclusiveListings.jsx`. It handles the empty case and is the only one rendered |
 | `ShowcaseProperties` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/ShowcaseProperties.jsx`. It covers all areas and exclusives |

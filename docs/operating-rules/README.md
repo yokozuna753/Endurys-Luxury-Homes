@@ -58,7 +58,7 @@ Git and files:
 - Never run `git clean -x` or `-X`. It deletes ignored files such as `frontend/.env`, and git cannot bring them back.
 - Never rewrite shared history (`git filter-repo`, `git lfs migrate`, rebasing a pushed branch) without the owner's approval.
 - Never commit an image that LFS does not track, or an uncompressed multi-MB original. It stays in the history for good.
-- Never create `.env` or run `npm install` at the repository root. Only `frontend/` has a `.gitignore`, so the root would offer them for commit.
+- Never create `.env` or run `npm install` at the repository root. The app is in `frontend/` and uses neither from the root, and npm would leave stray package files there that git offers for commit.
 
 Dependencies and tools:
 

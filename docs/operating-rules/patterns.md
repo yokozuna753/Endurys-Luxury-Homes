@@ -173,7 +173,7 @@ Never delete it and never ship it as it is. Each piece needs an issue that decid
 ## Git and images
 
 - LFS tracks `*.png`, `*.webp`, `*.jpg` and `*.jpeg` inside `frontend/`, lower-case extensions only. Other formats, such as `.avif`, `.gif` and `.mp4`, go into normal Git history. Do not add them without the owner's agreement.
-- Read `git status` before every commit. There is no `.gitignore` at the repository root.
+- Read `git status` before every commit. The two `.gitignore` files cover `.env` files, `node_modules`, `dist` and `.DS_Store`, not a stray screenshot or note.
 
 ## Where the code does not follow this yet
 

@@ -1,12 +1,7 @@
 import {
-  beachAccess8223Estero,
   back18223Estero,
   front8223Estero,
   front28223Estero,
-  dock8223Estero,
-  lot8223Estero,
-  main8223Estero,
-  pool8223Estero,
 } from "../../../assets/Lee/8223-Estero-Blvd-Images/index";
 import { backPool6700, main6700 } from "../../../assets/Pinecrest/6700-images";
 
