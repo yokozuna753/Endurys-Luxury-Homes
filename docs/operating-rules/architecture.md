@@ -148,7 +148,13 @@ There are two systems and one special case. Use the first unless you need draggi
    - Hover or touch slows the running animation through its playback rate.
    - With reduced motion the strip stands still, the copies are hidden, and the visitor scrolls it by hand or with the arrow keys.
 
-`prefers-reduced-motion` turns off the CSS animations, the image strip included. framer-motion and the hero videos still move.
+With `prefers-reduced-motion` nothing moves by itself:
+
+- The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling.
+- `reducedMotion.js` stops framer-motion for the whole app; `main.jsx` starts it. Photos still change, without sliding. The file also has the hook `usePrefersReducedMotion`.
+- `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
+
+All three follow a change of the setting while the page is open, except the image strip's keyboard focus, which follows after a reload.
 
 ## Maps
 

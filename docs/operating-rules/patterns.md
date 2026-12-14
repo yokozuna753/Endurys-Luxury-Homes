@@ -129,7 +129,9 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 ## Motion
 
 - Prefer the CSS classes in `index.css`. They already stop for `prefers-reduced-motion`.
-- framer-motion and `requestAnimationFrame` do not stop by themselves. Use framer-motion's `useReducedMotion` or `MotionConfig reducedMotion="user"`, and check the media query before starting a loop.
+- framer-motion stops too, through `reducedMotion.js`. New framer-motion code needs nothing extra.
+- `requestAnimationFrame` and other JavaScript movement do not stop by themselves. Check `usePrefersReducedMotion` from `reducedMotion.js` before starting a loop. framer-motion's own `useReducedMotion` misses a change made while the page is open.
+- Play a hero video with `HeroVideo`, and choose a `stillFrameSeconds` that shows a clear picture.
 - With reduced motion everything is still visible and usable; only the movement goes. Autoplaying video counts as motion.
 - Motion never delays content the visitor came for.
 
@@ -192,7 +194,6 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
 | Images | Very large originals in some galleries. Only the founder photo is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
-| Motion | framer-motion and the hero videos ignore `prefers-reduced-motion` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
 ## Targets not met yet
