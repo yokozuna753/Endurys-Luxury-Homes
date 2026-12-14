@@ -10,14 +10,14 @@ Run from `frontend/`.
 |---|---|---|
 | `npm ci` | 0 | 200 packages added |
 | `npm run build` | 0 | 2889 modules. 1 warning: a chunk over 500 kB. JS 883.52 kB (254.16 kB gzip), CSS 51.75 kB (9.25 kB gzip) |
-| `npm run lint` | 1 | **39 errors, 1 warning**, in 22 files |
+| `npm run lint` | 1 | **38 errors, 1 warning**, in 21 files (2026-12-14, after #19) |
 | Advisories, as `npm ci` reports them | | 19 vulnerabilities: 2 critical, 14 high, 2 moderate, 1 low |
 
 There are no tests and no type check to run. Rule, not yet enforced; `patterns.md`, "Targets not met yet".
 
 ## Reading the numbers
 
-- All 39 lint errors are `no-unused-vars`. Most are leftover imports.
+- All 38 lint errors are `no-unused-vars`. Most are leftover imports.
 - The warning is `react-hooks/exhaustive-deps` in `frontend/src/components/LandingPage/Slideshow.jsx`.
 - 5 of the errors are false alarms: `motion` is used as `<motion.img>`, but the ESLint config does not count JSX use. The files are both `Pictures.jsx` and the `ExclusiveListings.jsx` of Lee, Miami-Dade and Pinecrest. A new file that uses `motion` adds one more. Say so in the report.
 - Node prints a `DEP0205` deprecation warning during the build. It comes from a tool, not from this code.

@@ -156,7 +156,7 @@ There are three systems. Use the first unless you need dragging or exit animatio
 1. The visitor fills in `first_name`, `last_name`, `user_email`, `phone`, `street`, `city`, `state`, `zip` and `message`. All are required.
 2. `validateForm()` checks them with `validator`, `libphonenumber-js` and `postcode-validator`.
 3. `emailjs.send()` sends the data from the browser. There is no server code.
-4. On success the form is replaced by a thank-you message. On failure an `alert` appears.
+4. On success a thank-you message replaces the form, and the rest of the page stays. On `/contact` the message also takes the focus and scrolls into view. On failure an `alert` appears, and the form keeps what was typed.
 
 - The EmailJS service id, template id and public key are **hard-coded** in `components/ContactForm/ContactForm.jsx` and `components/ContactPage/ContactPage.jsx`, in `handleSubmit`. They are not environment variables. Change both files together.
 - The field names must match the EmailJS template. Do not rename them without changing the template.
