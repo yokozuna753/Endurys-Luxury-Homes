@@ -58,7 +58,7 @@ assets/<Area>/<address>-images/*.webp
 - Both data objects are keyed by area. Each value is an array of property objects.
 - `propertiesObj` has `miami-dade` and `pinecrest`.
 - `exclusiveProperties` has `lee`, `miami-dade` (empty), `pinecrest` and `westcoast` (empty).
-- Field meanings are in `playbook-property.md`.
+- Field meanings are in `playbooks/adding-or-editing-a-property.md`.
 
 What reads the data, and what does not:
 
@@ -77,12 +77,12 @@ What reads the data, and what does not:
 
 `PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
 
-- `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. See `known-issues.md`.
+- `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
 - `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image.
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar`, `Footer` and `ContactForm`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task.
+Nothing here is shared, except `NavBar`, `Footer` and `ContactForm`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|
@@ -96,7 +96,7 @@ Nothing here is shared, except `NavBar`, `Footer` and `ContactForm`. Use the can
 | `Footer` | `components/Footer/`, `Properties/WestCoast/` | `components/Footer/Footer.jsx` |
 | Contact form | `ContactForm/ContactForm.jsx`, inside `ContactPage/ContactPage.jsx` | `ContactForm.jsx`. It has autocomplete. Apply field or validation changes to both |
 
-`Properties/WestCoast/` is not routed. It holds placeholder content and another company's legal text. Do not enable it as it is.
+`Properties/WestCoast/` is not routed. It holds placeholder content and another company's legal text. It is unfinished scaffolding: do not enable it as it is, and do not delete it without an issue that decides so.
 
 ## Styling
 

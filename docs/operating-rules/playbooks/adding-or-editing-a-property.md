@@ -5,7 +5,7 @@ Data files: `components/Properties/PropertiesArray/properties.js` and `exclusive
 
 ## Before you start
 
-Get these from the owner. Do not guess any of them:
+Get these from the owner, on the issue. Do not guess any of them, and do not copy any from another property:
 
 - Full address, area, price and status.
 - Beds, baths and living area.
@@ -106,13 +106,15 @@ These are dummy values. Every field:
 
 ### 5. Add it to the hard-coded pages
 
+The target is that every page reads the data (`../patterns.md`, "Property data drives every page"). Until the issue for that is done, these pages are changed by hand. Copying a card here is the one accepted exception.
+
 - **Miami-Dade or Pinecrest area page:** the cards are typed by hand. Copy an existing card in `components/Properties/MiamidadeCounty/Properties.jsx` or `Pinecrest/Properties.jsx`. Change the image import, the two link ids, the address and the `alt` text. Exclusive listings are currently left off both pages, so ask before adding one.
 - **Home page:** only if the owner wants it featured. Edit `components/LandingPage/Projects.jsx`: image, two links, title, bed/bath text and `alt`.
 - **Lee:** exclusive listings appear by themselves.
 
 ### 6. Know the limits
 
-- **Amenities are the same for every property.** `PropertyDetail/Amenities.jsx` shows a fixed list that does not describe the new property. Tell the owner. Fixing it is a separate change (see `known-issues.md`).
+- **Amenities are the same for every property.** `PropertyDetail/Amenities.jsx` shows a fixed list that does not describe the new property. Say so in your report. Fixing it is its own issue on the checklist, #7.
 - **A regular property in Lee** needs code: `propertiesObj` has no `lee` key, both `ShowcaseProperties.jsx` files list areas by name, `CustomHomes/ShowcaseProperties.jsx` links every other area to Pinecrest, and `Lee/Properties.jsx` reads only exclusives.
 - **West Coast** has no active route. Its detail links redirect to the home page. Do not add a property there until the owner asks for that area to be enabled.
 - **A new area** needs a route, a data key, the `validAreas` list in `PropertyDetail.jsx`, navbar links in both menus, and the showcase components.
@@ -143,7 +145,7 @@ Do not only change the status inside `exclusiveListings.js`. The exclusive listi
 
 ## Remove a property
 
-1. Confirm with the owner.
+1. The owner's decision is written on the issue.
 2. Delete the object and its image import from the data file.
 3. Delete any hard-coded card on the area page and the home page.
 4. Check that none of its images are used elsewhere before touching them. Heroes and the home page import property images directly.
@@ -166,4 +168,5 @@ Do not only change the status inside `exclusiveListings.js`. The exclusive listi
    - The area page, and the home page if you changed it.
 6. Click a card on each list page and confirm it opens the right property.
 7. Compare every number with what the owner sent.
-8. Update the ids in this file and add a log entry in `status.md`.
+8. Update the ids in this file, and the property counts in `HANDOFF.md`.
+9. Finishing steps in `README.md`.

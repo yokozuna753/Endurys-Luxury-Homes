@@ -25,4 +25,6 @@ Other commands: `npm run build`, `npm run preview`, `npm run lint`.
 
 ## Making changes
 
-AI agents and anyone new to the code should start with [AGENTS.md](AGENTS.md). It links to the detailed guides in [docs/agents/](docs/agents/).
+A merge to `main` deploys the live site.
+
+AI agents and anyone new to the code should start with [AGENTS.md](AGENTS.md). The detailed rules are in [docs/operating-rules/](docs/operating-rules/README.md). [HANDOFF.md](HANDOFF.md) says what is live and what is in progress. Open work is on GitHub, in the pinned issue #7.
