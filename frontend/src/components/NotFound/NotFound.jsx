@@ -19,7 +19,7 @@ export default function NotFound() {
         </p>
 
         <nav
-          aria-label="Page not found"
+          aria-label="Suggested pages"
           className="mt-12 flex flex-col sm:flex-row justify-center gap-4"
         >
           <Link to={HOME_PATH} className="btn-luxury">
