@@ -9,9 +9,9 @@ Run from `frontend/`.
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 198 packages added |
-| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 884.85 kB (254.08 kB gzip), CSS 52.54 kB (9.41 kB gzip) (2026-12-14, after #36) |
-| `npm run lint` | 0 | **0 errors, 0 warnings** (2026-12-14, after #36) |
-| Advisories, as `npm ci` reports them | | 19 vulnerabilities: 2 critical, 14 high, 2 moderate, 1 low (2026-12-14, after the unused packages were removed) |
+| `npm run build` | 0 | 2887 modules. 1 warning: a chunk over 500 kB. JS 900.34 kB (259.08 kB gzip), CSS 52.54 kB (9.41 kB gzip) (2026-12-14) |
+| `npm run lint` | 0 | **0 errors, 0 warnings** (2026-12-14) |
+| Advisories, as `npm ci` reports them | | 17 vulnerabilities: 2 critical, 12 high, 2 moderate, 1 low (2026-12-14, after the router update) |
 
 There are no tests and no type check to run. Rule, not yet enforced; `patterns.md`, "Targets not met yet".
 
