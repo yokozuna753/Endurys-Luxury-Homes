@@ -48,7 +48,7 @@ Keep it, unless the issue asks for something else.
 4. Add the link to the navbar. Inside Properties, Services or Our Work, add it once, to `components/NavBar/navMenus.js`. As a top-level link, add it to **both** menus in `components/NavBar/NavBar.jsx`, and in the mobile menu keep `onClick={() => setIsMenuOpen(false)}`.
 5. Use one `<h1>`, and render `<Footer />` at the end of the page.
 6. Add the route to the table in `../architecture.md`.
-7. Open the URL directly, not only through the menu. Whether the host serves `index.html` for deep links is set outside this repository, so check it again on the live site after the merge.
+7. Open the URL directly, not only through the menu. Whether the host serves `index.html` for deep links is set outside this repository, so check it again on the live site after the publish.
 8. Finishing steps in `README.md`.
 
 ## Before and after screenshots

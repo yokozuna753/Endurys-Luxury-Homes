@@ -5,7 +5,7 @@ Read this page before your first command, then the rule pages it lists. They are
 ## What this is
 
 - The marketing website of Endurys Luxury Homes LLC, a custom luxury home builder in Miami, Florida. Live at https://endurysluxuryhomes.com.
-- **`main` is live.** A push or merge to `main` deploys the site automatically through Cloudflare.
+- **Publishing is a separate step after the merge.** Cloudflare Pages builds the site from `main`, but a merge to `main` only queues a production deployment; it does not publish. Only the orchestrator publishes, after the owner's OK on a local preview, so nothing reaches visitors unseen. `main` can be ahead of the live site: what visitors see is the latest successful production deployment.
 - The app is in `frontend/`: React 19, Vite 7, Tailwind CSS 4, react-router 7, framer-motion, plain JavaScript. Nothing else in the repository runs.
 - There is no backend and no database. Property data is JavaScript in the repository, so changing a property means changing code.
 - Contact form messages go out from the browser through EmailJS. Maps come from Google.
@@ -68,8 +68,8 @@ Targets this repository does not meet yet: TypeScript, a test suite, browser lay
 3. Implementer agents commit on the batch branch and never push.
 4. A separate review agent reviews each item. Blocking findings are fixed before the batch goes on.
 5. The orchestrator pushes the branch and opens one pull request per batch. Its body is a checklist of the batch's issues.
-6. The orchestrator runs the final check and merges. The owner does not approve pull requests.
-7. After the merge the orchestrator checks the live site and ticks the issues on #7.
+6. The orchestrator runs the final check and shows the owner the batch on a local preview. After the owner's OK it merges. The owner does not approve pull requests.
+7. The orchestrator publishes the queued production deployment, checks the live site and ticks the issues on #7.
 
 A broken live site uses `docs/operating-rules/playbooks/hotfix.md`.
 
