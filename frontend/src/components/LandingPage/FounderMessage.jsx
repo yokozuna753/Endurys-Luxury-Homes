@@ -1,4 +1,3 @@
-import React from "react";
 import sixImage from "../../assets/images/six.webp";
 
 const FounderMessage = () => {
@@ -11,9 +10,11 @@ const FounderMessage = () => {
             <div className="overflow-hidden">
               <img
                 src={sixImage}
-                alt="Our Founder"
+                alt="Our founder, in a black shirt with his hands in his pockets"
+                width={923}
+                height={1384}
                 className="w-full h-[32rem] md:h-[36rem] lg:h-[42rem] object-contain object-center bg-black transition-transform duration-1000 hover:scale-[1.03]"
-                loading="eager"
+                loading="lazy"
               />
             </div>
           </div>

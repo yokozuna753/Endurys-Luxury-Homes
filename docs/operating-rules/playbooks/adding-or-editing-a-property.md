@@ -98,7 +98,7 @@ These are dummy values. Every field:
 | `location` | string | Must equal the area key the entry sits under. It builds the link and shows as the area name |
 | `status` | string | Required, upper case. Shown on the hero, the detail page and showcase cards. A missing value crashes the showcase page |
 | `images` | array | At least one. The first is the hero and the card photo. The rest appear in this order in the carousel |
-| `heading` | string | Gold heading on the detail page. `""` is allowed and shows nothing |
+| `heading` | string | Gold heading on the detail page. With `""` the page shows the full `address` instead |
 | `description` | string | One paragraph. Line breaks are not kept |
 | `sellPrice` | string | Formatted with `$` and commas. Rentals use a form like `"$35,000/mo"` |
 | `beds`, `baths` | number | Displayed as is |
@@ -116,8 +116,8 @@ The target is that every page reads the data (`../patterns.md`, "Property data d
 
 - **Amenities are the same for every property.** `PropertyDetail/Amenities.jsx` shows a fixed list that does not describe the new property. Say so in your report. Fixing it is its own issue on the checklist, #7.
 - **A regular property in Lee** needs code: `propertiesObj` has no `lee` key, both `ShowcaseProperties.jsx` files list areas by name, `CustomHomes/ShowcaseProperties.jsx` links every other area to Pinecrest, and `Lee/Properties.jsx` reads only exclusives.
-- **West Coast** has no active route. Its detail links redirect to the home page. Do not add a property there until the owner asks for that area to be enabled.
-- **A new area** needs a route, a data key, the `validAreas` list in `PropertyDetail.jsx`, navbar links in both menus, and the showcase components.
+- **West Coast** has no active route. Its detail links show the "Page not found" page. Do not add a property there until the owner asks for that area to be enabled.
+- **A new area** needs a route, a data key, the `validAreas` list in `PropertyDetail.jsx`, a navbar link in `components/NavBar/navMenus.js`, and the showcase components.
 
 ## Edit a property
 
@@ -150,7 +150,7 @@ Do not only change the status inside `exclusiveListings.js`. The exclusive listi
 3. Delete any hard-coded card on the area page and the home page.
 4. Check that none of its images are used elsewhere before touching them. Heroes and the home page import property images directly.
 5. Leave the image folder in place unless the owner approves deleting it.
-6. The old URL now redirects to the home page.
+6. The old URL now shows the "Page not found" page.
 
 ## Verify
 
@@ -160,9 +160,9 @@ Do not only change the status inside `exclusiveListings.js`. The exclusive listi
    ```
 2. After `git add`, `git lfs status` lists the new images as LFS objects.
 3. `npm run build` exits 0. A wrong file name or export fails here.
-4. `npm run lint` shows no new errors.
+4. `npm run lint` exits 0 with no warnings.
 5. Open these pages at 390, 320, 1024 and 1440 px:
-   - The detail URL. It must not redirect to the home page. Check title, price, stats, text, every photo, the modal and the map pin.
+   - The detail URL. It must not show the "Page not found" page. Check title, price, stats, text, every photo, the modal and the map pin.
    - `/our-work/showcase-custom-homes`
    - `/services/custom-homes` for a regular property, or `/properties/exclusive-listings/all` for an exclusive one.
    - The area page, and the home page if you changed it.

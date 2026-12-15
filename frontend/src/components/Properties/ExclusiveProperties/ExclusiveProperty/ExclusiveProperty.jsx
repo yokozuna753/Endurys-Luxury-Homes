@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { exclusiveProperties } from "../../PropertiesArray/exclusiveListings";
 import TopMedia from "./TopMedia";
 import Description from "./Description";
@@ -6,6 +6,7 @@ import Amenities from "./Amenities";
 import Pictures from "./Pictures";
 import Maps from "./Maps";
 import Footer from "../../../Footer/Footer";
+import NotFound from "../../../NotFound/NotFound";
 import ContactForm from "../../../ContactForm/ContactForm";
 
 export default function ExclusiveProperty() {
@@ -33,7 +34,7 @@ export default function ExclusiveProperty() {
   const property = propertyArray?.find((prop) => prop.id === id);
 
   if (!isValidArea || !property) {
-    return <Navigate to="/" replace />;
+    return <NotFound />;
   }
 
   return (

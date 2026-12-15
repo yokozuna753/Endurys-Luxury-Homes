@@ -1,7 +1,3 @@
-import { Navigate, useParams } from "react-router-dom";
-import { propertiesObj } from "../PropertiesArray/properties";
-import heroImage from "../../../assets/Pinecrest/6700-images/back-pool.webp";
-
 export default function TopMedia({property}) {
     
     const propertyAddress = property.address.split(',')[0].trim();

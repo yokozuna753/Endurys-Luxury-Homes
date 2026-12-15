@@ -41,7 +41,7 @@ A push or merge to `main` deploys https://endurysluxuryhomes.com automatically t
     - [ ] #<issue> <what changed>
 
     Build:
-    Lint against the baseline:
+    Lint:
     Review: blocking findings
     Pages compared at 390, 320, 1024 and 1440 px:
     Not done or not verified:
@@ -51,7 +51,7 @@ A push or merge to `main` deploys https://endurysluxuryhomes.com automatically t
 
 11. **The orchestrator runs the final check itself,** on the exact head of the pull request. Earlier reports do not replace it, because items that pass alone can break each other.
     - [ ] `npm ci` and `npm run build` exit 0.
-    - [ ] `npm run lint` shows nothing new against `known-issues.md`.
+    - [ ] `npm run lint` exits 0 with no warnings.
     - [ ] Every item has a review, with 0 blocking findings.
     - [ ] Screenshots of every affected page at 390, 320, 1024 and 1440 px were compared with the same pages on `main`.
     - [ ] The diff holds no secret, no unexpected file and no image outside LFS.

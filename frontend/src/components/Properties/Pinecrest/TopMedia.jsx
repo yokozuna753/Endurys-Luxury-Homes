@@ -1,5 +1,6 @@
 import vid10801house from "../../../assets/Pinecrest/video/10801-pinecrest.mp4";
 import { useNavigate } from "react-router-dom";
+import HeroVideo from "../../HeroVideo/HeroVideo";
 
 const TopMedia = () => {
   const navigate = useNavigate();
@@ -9,16 +10,7 @@ const TopMedia = () => {
       {/* Hero Section with Video Background */}
       <section className="relative h-screen overflow-hidden">
         {/* Background video */}
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          disablePictureInPicture
-        >
-          <source src={vid10801house} type="video/mp4" />
-        </video>
+        <HeroVideo src={vid10801house} stillFrameSeconds={4} />
 
         {/* Overlay for depth & readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80"></div>

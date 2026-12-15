@@ -21,6 +21,7 @@ Search: `grep -rn "livingArea" frontend/src`.
 
 - Every entry in both data files.
 - The detail pages: `Properties/PropertyDetail/` and `Properties/ExclusiveProperties/ExclusiveProperty/`.
+- The heading rule in `Properties/propertyHeading.js`, for `heading` and `address`.
 - The list pages: `components/CustomHomes/ShowcaseProperties.jsx`, `components/ShowcaseCustomHomes/ShowcaseProperties.jsx`, `Properties/ExclusiveProperties/ExclusiveListingsAll/ExclusiveListingsAll.jsx`, and `Properties.jsx` and `ExclusiveListings.jsx` in `Properties/Lee/`.
 - The field table in `playbooks/adding-or-editing-a-property.md`.
 
@@ -29,19 +30,20 @@ Search: `grep -rn "livingArea" frontend/src`.
 Search: `grep -rn "pinecrest" frontend/src --include=*.jsx --include=*.js`.
 
 - The area key in the data files, and the same value in each entry's `location`.
-- The area page and detail routes in `router/index.jsx`.
+- The area page and detail routes in `router/index.jsx`. `router/routes.js` needs no change: it takes the area as a parameter.
 - `validAreas` in `Properties/PropertyDetail/PropertyDetail.jsx`.
-- Both menus in `components/NavBar/NavBar.jsx`.
+- The Properties links in `components/NavBar/navMenus.js`. Both menus show them.
 - The area lists and link rules in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`.
 - `architecture.md` and `playbooks/adding-or-editing-a-property.md`.
 
 ## A route or page
 
-- `router/index.jsx`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
-- Both menus in `components/NavBar/NavBar.jsx`: desktop and mobile.
+- `router/routes.js`, which owns the paths of the home, showcase, contact and all-exclusive-listings pages, and of one exclusive listing's page. New links import from it. Many older links still type the home, showcase and contact paths, so search for the path too. The other paths are typed where they are used.
+- `router/index.jsx`. Its `/properties/:county/exclusive-listings/:id` pattern must match `exclusiveListingPath` in `router/routes.js`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
+- The navbar. A link inside Properties, Services or Our Work is in `components/NavBar/navMenus.js`, once for both menus. Home, Exclusive Listings and Contact are typed in both menus of `components/NavBar/NavBar.jsx`, desktop and mobile.
 - Links in the page text and the footer. `components/Footer/Footer.jsx` has no links today; check it when that changes.
 - `<Footer />` on the page itself, because the layout does not render it.
-- Every link to a path you renamed or removed. An unknown URL goes to the home page without a message, so a broken link is easy to miss.
+- Every link to a path you renamed or removed. An unknown URL shows the "Page not found" page. `components/NotFound/NotFound.jsx` itself links to the home, showcase and contact pages.
 - The route table in `architecture.md`.
 
 ## A shared component or class
@@ -63,7 +65,7 @@ Search for the old value before changing it, in every way it can be written.
 
 - Phone and address: `components/Footer/Footer.jsx` and `components/ContactPage/ContactPage.jsx`. The phone number is written in a different format in each.
 - Years in business: `components/LandingPage/About.jsx`, `components/LandingPage/HomePage.jsx` and `components/CustomHomes/Description.jsx`.
-- Legal text and the copyright year: `components/Footer/Footer.jsx`.
+- Legal text: `components/Footer/Footer.jsx`.
 
 ## Colours, fonts, breakpoints and shared classes
 

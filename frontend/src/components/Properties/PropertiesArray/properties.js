@@ -2,7 +2,7 @@ import {
   famRoom11035,
   kitchen11035,
   kitchenTwo11035,
-  livingRooom11035,
+  livingRoom11035,
   main11035,
 } from "../../../assets/Miami-Dade/11035-images";
 import {
@@ -132,7 +132,7 @@ export const propertiesObj = {
         famRoom11035,
         kitchen11035,
         kitchenTwo11035,
-        livingRooom11035,
+        livingRoom11035,
       ],
       heading: "Luxury Home in Miami",
       description: `Luxury residence located at 11035 SW 93 ST in Miami, FL. Designed by Endurys Luxury Homes. it features 6 bedrooms, 7 bathrooms, an office, a gym, and a media room. The gourmet kitchen and dual-bath master suite are strikingly elegant. It offers over 5,846 square feet of construction on almost a 1.2 acre lot. Resort-like exterior with a pool, spa, and summer kitchen. Includes a 3-car garage and high-end finishes throughout.`,

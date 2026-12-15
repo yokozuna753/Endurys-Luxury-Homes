@@ -87,12 +87,12 @@ npm run lint       # eslint
 - `dev` and `preview` never exit. Run them in the background and stop them when done.
 - The whole app waits for the Google Maps script. Without network access the page stays on "Loading...".
 - Maps need `VITE_GOOGLE_MAPS_API_KEY` in `frontend/.env`. The owner supplies it. Do not open that file.
-- Never create `.env` or run `npm install` at the repository root. Only `frontend/` has a `.gitignore`.
+- Never create `.env` or run `npm install` at the repository root. The app is in `frontend/` and uses neither from the root.
 
 ## Definition of done
 
 - [ ] `npm run build` exits 0. Report the real exit status.
-- [ ] `npm run lint` shows nothing new against the baseline in `docs/operating-rules/known-issues.md`.
+- [ ] `npm run lint` exits 0 with no warnings.
 - [ ] Every affected page was compared before and after at 390, 320, 1024 and 1440 px, with screenshots. Docs-only changes skip this.
 - [ ] Everything `sync-map.md` lists for the change was changed.
 - [ ] `docs/operating-rules/` and `HANDOFF.md` are true after the change, in the same commit.

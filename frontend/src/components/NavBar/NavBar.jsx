@@ -1,15 +1,24 @@
-import React, { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom"; // assuming you're using react-router-dom
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom"; // assuming you're using react-router-dom
 import logo from "../../assets/images/logo.webp";
+import { ALL_EXCLUSIVE_LISTINGS_PATH } from "../../router/routes";
+import NavDropdown from "./NavDropdown";
+import { NAV_MENUS } from "./navMenus";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState(null);
   const menuRef = useRef();
   const buttonRef = useRef();
+  const location = useLocation();
 
-  const handleDropdownToggle = (menu) => {
-    setOpenDropdown((prev) => (prev === menu ? null : menu));
+  useEffect(() => {
+    setOpenDropdown(null);
+  }, [location]);
+
+  const toggleMobileGroup = (label) => {
+    setOpenMobileGroup((current) => (current === label ? null : label));
   };
 
   useEffect(() => {
@@ -21,7 +30,7 @@ const NavBar = () => {
         !buttonRef.current.contains(e.target)
       ) {
         setIsMenuOpen(false);
-        setOpenDropdown(null);
+        setOpenMobileGroup(null);
       }
     };
 
@@ -52,71 +61,18 @@ const NavBar = () => {
               HOME
             </NavLink>
 
-            <div className="relative group">
-              {/* This button triggers the hover */}
-              <button className="nav-link hover:cursor-pointer">
-                PROPERTIES
-              </button>
-
-              {/* This dropdown stays visible while hovering parent OR the dropdown itself */}
-              <div className="nav-dropdown">
-                <NavLink
-                  to="/properties/miami-dade"
-                  className="nav-dropdown-item hover:cursor-pointer"
-                >
-                  MIAMI-DADE COUNTY
-                </NavLink>
-                <NavLink
-                  to="/properties/pinecrest"
-                  className="nav-dropdown-item hover:cursor-pointer"
-                >
-                  PINECREST, FL
-                </NavLink>
-                {/* <NavLink
-                  to="/properties/westcoast"
-                  className="nav-dropdown-item hover:cursor-pointer"
-                >
-                  WEST COAST
-                </NavLink> */}
-              </div>
-            </div>
-
-            <div className="relative group">
-              {/* This button triggers the hover */}
-              <button className="nav-link hover:cursor-pointer">
-                SERVICES
-              </button>
-
-              {/* This dropdown stays visible while hovering parent OR the dropdown itself */}
-              <div className="nav-dropdown">
-                <NavLink
-                  to="/services/custom-homes"
-                  className="nav-dropdown-item hover:cursor-pointer"
-                >
-                  CUSTOM HOMES
-                </NavLink>
-              </div>
-            </div>
-
-            <div className="relative group">
-              {/* This button triggers the hover */}
-              <button className="nav-link hover:cursor-pointer">
-                OUR WORK
-              </button>
-
-              {/* This dropdown stays visible while hovering parent OR the dropdown itself */}
-              <div className="nav-dropdown">
-                <NavLink
-                  to="/our-work/showcase-custom-homes"
-                  className="nav-dropdown-item hover:cursor-pointer"
-                >
-                  SHOWCASE & CUSTOM HOMES
-                </NavLink>
-              </div>
-            </div>
+            {NAV_MENUS.map((menu) => (
+              <NavDropdown
+                key={menu.label}
+                label={menu.label}
+                links={menu.links}
+                openDropdown={openDropdown}
+                setOpenDropdown={setOpenDropdown}
+              />
+            ))}
 
             <NavLink
-              to="/properties/exclusive-listings/all"
+              to={ALL_EXCLUSIVE_LISTINGS_PATH}
               className="nav-link"
             >
               EXCLUSIVE LISTINGS
@@ -188,78 +144,33 @@ const NavBar = () => {
             HOME
           </NavLink>
 
-          {/* PROPERTIES */}
-          <div>
-            <button
-              onClick={() => handleDropdownToggle("properties")}
-              className="w-full text-left text-white text-sm tracking-[0.2em] font-medium hover:text-[#C6A15B] transition-colors duration-300"
-            >
-              PROPERTIES
-            </button>
-            {openDropdown === "properties" && (
-              <div className="ml-4 mt-3 space-y-3 border-l border-[#C6A15B]/40 pl-4">
-                <NavLink
-                  to="/properties/miami-dade"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-xs tracking-[0.18em] text-gray-300 hover:text-[#C6A15B] transition-colors duration-300"
-                >
-                  MIAMI-DADE COUNTY
-                </NavLink>
-                <NavLink
-                  to="/properties/pinecrest"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-xs tracking-[0.18em] text-gray-300 hover:text-[#C6A15B] transition-colors duration-300"
-                >
-                  PINECREST, FL
-                </NavLink>
-              </div>
-            )}
-          </div>
-
-          {/* SERVICES */}
-          <div>
-            <button
-              onClick={() => handleDropdownToggle("services")}
-              className="w-full text-left text-white text-sm tracking-[0.2em] font-medium hover:text-[#C6A15B] transition-colors duration-300"
-            >
-              SERVICES
-            </button>
-            {openDropdown === "services" && (
-              <div className="ml-4 mt-3 space-y-3 border-l border-[#C6A15B]/40 pl-4">
-                <NavLink
-                  to="/services/custom-homes"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-xs tracking-[0.18em] text-gray-300 hover:text-[#C6A15B] transition-colors duration-300"
-                >
-                  CUSTOM HOMES
-                </NavLink>
-              </div>
-            )}
-          </div>
-
-          {/* OUR WORK */}
-          <div>
-            <button
-              onClick={() => handleDropdownToggle("ourwork")}
-              className="w-full text-left text-white text-sm tracking-[0.2em] font-medium hover:text-[#C6A15B] transition-colors duration-300"
-            >
-              OUR WORK
-            </button>
-            {openDropdown === "ourwork" && (
-              <div className="ml-4 mt-3 space-y-3 border-l border-[#C6A15B]/40 pl-4">
-                <NavLink
-                  to="/our-work/showcase-custom-homes"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block text-xs tracking-[0.18em] text-gray-300 hover:text-[#C6A15B] transition-colors duration-300"
-                >
-                  SHOWCASE & CUSTOM HOMES
-                </NavLink>
-              </div>
-            )}
-          </div>
+          {NAV_MENUS.map((menu) => (
+            <div key={menu.label}>
+              <button
+                onClick={() => toggleMobileGroup(menu.label)}
+                className="w-full text-left text-white text-sm tracking-[0.2em] font-medium hover:text-[#C6A15B] transition-colors duration-300"
+              >
+                {menu.label}
+              </button>
+              {openMobileGroup === menu.label && (
+                <div className="ml-4 mt-3 space-y-3 border-l border-[#C6A15B]/40 pl-4">
+                  {menu.links.map((link) => (
+                    <NavLink
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="block text-xs tracking-[0.18em] text-gray-300 hover:text-[#C6A15B] transition-colors duration-300"
+                    >
+                      {link.label}
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
 
           <NavLink
-            to="/properties/exclusive-listings/all"
+            to={ALL_EXCLUSIVE_LISTINGS_PATH}
             onClick={() => setIsMenuOpen(false)}
             className="block text-white text-sm tracking-[0.2em] hover:text-[#C6A15B] transition-colors duration-300"
           >

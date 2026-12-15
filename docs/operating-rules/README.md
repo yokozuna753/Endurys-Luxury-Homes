@@ -34,7 +34,7 @@ Then read the pages for the work in front of you:
 The live site:
 
 - Never push to `main` directly, and never force-push it. A change to `main` goes live at once. Only the orchestrator moves it, by merging a checked pull request (`github-workflow.md`).
-- Never merge with a failing build, a new lint error, an open blocking finding or missing screenshots.
+- Never merge with a failing build, a lint error or warning, an open blocking finding or missing screenshots.
 - Never change anything in Cloudflare, Google Cloud or EmailJS without the owner's yes. Those settings are not in this repository, so nobody can review or revert them here.
 - Never submit the contact form, locally or live, without the owner's yes. It sends a real email to the business.
 
@@ -58,7 +58,7 @@ Git and files:
 - Never run `git clean -x` or `-X`. It deletes ignored files such as `frontend/.env`, and git cannot bring them back.
 - Never rewrite shared history (`git filter-repo`, `git lfs migrate`, rebasing a pushed branch) without the owner's approval.
 - Never commit an image that LFS does not track, or an uncompressed multi-MB original. It stays in the history for good.
-- Never create `.env` or run `npm install` at the repository root. Only `frontend/` has a `.gitignore`, so the root would offer them for commit.
+- Never create `.env` or run `npm install` at the repository root. The app is in `frontend/` and uses neither from the root, and npm would leave stray package files there that git offers for commit.
 
 Dependencies and tools:
 

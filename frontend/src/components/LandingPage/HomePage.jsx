@@ -1,10 +1,7 @@
-import React, { useState } from "react";
 import { useNavigate } from "react-router";
-import NavBar from "../NavBar/NavBar";
 import About from "./About";
 import Slideshow from "./Slideshow";
 import Projects from "./Projects";
-import { main11035 } from "../../assets/Miami-Dade/11035-images";
 import { pool6290 } from "../../assets/Pinecrest/6290-images";
 import Services from "./Services";
 import ContactForm from "../ContactForm/ContactForm";

@@ -1,7 +1,5 @@
-import { Navigate, NavLink, useParams } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { propertiesObj } from "../Properties/PropertiesArray/properties";
-import TopMedia from "./TopMedia";
-import { CheckIcon } from "@heroicons/react/24/solid";
 import { useNavigate } from "react-router-dom";
 
 export default function ShowcaseProperties() {

@@ -21,7 +21,7 @@ For every AI session and the subagents it starts. People can follow it too. Thes
 
 4. **Use the house patterns.** Read `patterns.md` before writing code. Reviewers treat a violation in new or changed code as a finding.
 
-5. **Report real exit statuses.** Run `npm run build` and `npm run lint` from `frontend/` and report what they returned. Do not pipe them into `tail` or `head` when judging the result, because the pipe's status hides the command's. Lint exits 1 today even without your change, so compare its counts with `known-issues.md`.
+5. **Report real exit statuses.** Run `npm run build` and `npm run lint` from `frontend/` and report what they returned. Do not pipe them into `tail` or `head` when judging the result, because the pipe's status hides the command's. Both must exit 0, and lint must show no warnings.
 
 6. **Look at what you changed.** The build does not see a clipped title or an empty page. Compare every affected page before and after, at the four widths (`playbooks/screens-and-text.md`). A change to a shared component or class affects every page that uses it.
 
@@ -53,7 +53,7 @@ Every agent ends with a short report:
 
 - **Status:** DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT or BLOCKED.
 - **Changed:** what is different, with the main file paths and the commit hash.
-- **Checked:** build exit status, lint counts against the baseline, pages and widths compared.
+- **Checked:** build and lint exit statuses, pages and widths compared.
 - **Not done:** anything skipped or not verified, and why.
 - **Found:** problems outside the task, each ready to become an issue.
 

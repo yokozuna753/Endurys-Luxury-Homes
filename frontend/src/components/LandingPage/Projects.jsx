@@ -1,8 +1,7 @@
-import React from "react";
 import { pool6290 } from "../../assets/Pinecrest/6290-images";
 import { nightShot9669 } from "../../assets/Miami-Dade/9669-images";
 import { poolNight11481 } from "../../assets/Miami-Dade/11481-images";
-import { Navigate, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const Projects = () => {
   return (

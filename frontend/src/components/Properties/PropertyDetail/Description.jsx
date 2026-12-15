@@ -1,6 +1,5 @@
-import { Navigate, useParams } from "react-router-dom";
-import { propertiesObj } from "../PropertiesArray/properties";
-import TopMedia from "./TopMedia";
+import { getPropertyHeading } from "../propertyHeading";
+
 export default function Description({ property }) {
   return (
     <>
@@ -11,9 +10,8 @@ export default function Description({ property }) {
           {/* Property => heading, attributes, description ==== CONTAINER */}
           <div className="flex flex-col items-center  max-w-7xl mx-auto lg:px-8">
             {" "}
-            <h2 className="text-2xl md:text-5xl font-light text-[#c6a15b] tracking-wider mb-8">
-              {" "}
-              {property.heading}
+            <h2 className="w-full px-4 text-center wrap-anywhere text-2xl md:text-5xl font-light text-gold tracking-wider mb-8">
+              {getPropertyHeading(property)}
             </h2>{" "}
             <div className="flex justify-between md:justify-center gap-4 md:gap-16 w-full px-4 mb-8 mt-8">
               {/* Stat 1 */}

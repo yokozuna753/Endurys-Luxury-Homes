@@ -8,7 +8,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
 2. `main.jsx` wraps the whole app in `<LoadScript>` (Google Maps, `places` library), then renders the router.
 3. `LoadScript` shows "Loading..." until the Maps script has loaded. No page renders before that.
-4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all.
+4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
 
 ## Routes
 
@@ -26,23 +26,26 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 | `/services/custom-homes` | `components/CustomHomes/CustomHomes.jsx` | Service text and all regular properties |
 | `/our-work/showcase-custom-homes` | `components/ShowcaseCustomHomes/ShowcaseCustomHomes.jsx` | All regular properties plus all exclusive listings |
 | `/contact` | `components/ContactPage/ContactPage.jsx` | Contact details, office map, form |
-| `*` | `<Navigate to="/" />` | Any unknown URL goes to the home page. There is no 404 page |
+| `*` | `components/NotFound/NotFound.jsx` | Any unknown URL: a "Page not found" message with links to Home, Properties (the showcase page) and Contact |
 
 Notes:
 
 - The normal detail URL repeats the area: `/properties/pinecrest/pinecrest/4`.
-- `PropertyDetail` reads only `:area` and `:id`. An unknown area or id redirects to `/`.
+- `PropertyDetail` reads only `:area` and `:id`. `PropertyDetail` and `ExclusiveProperty` render `NotFound` for an unknown area or id.
 - `/properties/:county/exclusive-listings/:id` and `/properties/<area>/:area/:id` score equally in react-router. The first one listed wins, so keep the exclusive route above the others.
+- `NotFound` keeps the visited URL in the address bar. The host answers 200 for every path, so the component renders its own `noindex` tag and page title. React removes both when the visitor moves on.
 - The `westcoast` routes are commented out in `router/index.jsx`.
 
 ## Layout, navbar, footer
 
 - `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`.
+- A page opened by a link, a typed URL or the logo starts at the top; Back, Forward and a reload return to the old position. The last lines of `router/index.jsx` make that work for full page loads. Check it again after each react-router update.
 - `pt-16` makes room for the fixed 64 px navbar.
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
-- `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Change a link in both.
+- `components/NavBar/NavBar.jsx` contains two separate menus: desktop (`hidden md:flex`) and mobile (`isMenuOpen`). Both read the Properties, Services and Our Work links from `components/NavBar/navMenus.js`. Home, Exclusive Listings and Contact are typed in both; change them in both.
+- `components/NavBar/NavDropdown.jsx` is the desktop dropdown, used for every menu in that list. It opens on mouse hover, click, tap, Enter or Space. It closes a moment after the mouse leaves, unless the keyboard is being used in it, and on Escape, a press outside, tabbing out, a followed link, Back and Forward. `NavBar` holds which one is open, so two are never open together. The button's `aria-expanded` is also what shows the panel in `index.css`.
 - `components/Footer/Footer.jsx` is not in the layout. Each page imports it. `HomePage`, area, service, detail and contact pages all render it themselves.
-- The footer holds the owner's name, phone, address, legal text and a hard-coded copyright year.
+- The footer holds the owner's name, phone, address and legal text. The copyright year is the current year, computed when the footer renders.
 - Phone and address also appear in `ContactPage.jsx`. Change both files together.
 
 ## Property data flow
@@ -75,20 +78,21 @@ What reads the data, and what does not:
 
 ## Detail page
 
-`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
+`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading or address, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
 
+- `Properties/propertyHeading.js` owns the rule for the heading: the property's `heading`, or its full `address` when there is none. Both `Description.jsx` copies call it.
 - `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
 - `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image.
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar`, `Footer` and `ContactForm`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound` and `HeroVideo`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|
 | Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`, `Maps`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there |
 | Area `TopMedia` (video hero) | `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Pinecrest/TopMedia.jsx`. `MiamidadeCounty/` is equivalent; `WestCoast/` is an old draft |
-| Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx`. The other one has a leftover `console.log` |
+| Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx` |
 | Area `Properties` (cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/Properties.jsx`. It is the only one that reads the data |
 | Area `ExclusiveListings` (carousel cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/ExclusiveListings.jsx`. It handles the empty case and is the only one rendered |
 | `ShowcaseProperties` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/ShowcaseProperties.jsx`. It covers all areas and exclusives |
@@ -126,23 +130,33 @@ Shared classes in `index.css`:
 - Buttons: `btn-luxury` (outlined, main call to action), `btn-gold` (solid, form submit).
 - Images: `card-media` (zoom and gold frame on hover), `frame-gold`, `fade-edges`.
 - Forms: `field-luxury`, `field-luxury-error`.
-- Other: `nav-link`, `nav-dropdown`, `nav-dropdown-item`, `service-tile`, `service-icon`.
+- Other: `nav-link`, `nav-dropdown` (position and hover area), `nav-dropdown-panel` (the visible box), `nav-dropdown-item`, `service-tile`, `service-icon`.
 
 Usual container: `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8`.
 Usual section heading: `text-4xl md:text-6xl font-light tracking-[...]`, with a `gold-rule` below.
 
 ## Animation
 
-There are three systems. Use the first unless you need dragging or exit animations.
+There are two systems and one special case. Use the first unless you need dragging or exit animations.
 
 1. **CSS classes** in `index.css`: `animate-fade-in-up`, `-left`, `-right`, `animate-track-in` (hero titles), `animate-rule-grow`, `animate-kenburns` (hero images), `animate-float`.
    - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
    - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
    - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
 2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe.
-3. **requestAnimationFrame**: `LandingPage/Slideshow.jsx`, the endless image strip. It renders its slides three times to loop and slows down on hover.
+3. **Image strip**: `LandingPage/Slideshow.jsx`, with the `image-strip*` classes and the `stripLoop` keyframes in `index.css`.
+   - The strip moves by exactly one group of slides and starts again. Copies of the group, hidden from screen readers, fill the rest. The component renders as many copies as the window width needs.
+   - The loop time follows from the number of slides, so adding a slide does not change the speed. A change to the tile width or gap does; adjust `SECONDS_PER_SLIDE` with it.
+   - Hover or touch slows the running animation through its playback rate.
+   - With reduced motion the strip stands still, the copies are hidden, and the visitor scrolls it by hand or with the arrow keys.
 
-`prefers-reduced-motion` turns off the CSS animations only.
+With `prefers-reduced-motion` nothing moves by itself:
+
+- The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling.
+- `reducedMotion.js` stops framer-motion for the whole app; `main.jsx` starts it. Photos still change, without sliding. The file also has the hook `usePrefersReducedMotion`.
+- `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
+
+All three follow a change of the setting while the page is open.
 
 ## Maps
 
@@ -156,7 +170,7 @@ There are three systems. Use the first unless you need dragging or exit animatio
 1. The visitor fills in `first_name`, `last_name`, `user_email`, `phone`, `street`, `city`, `state`, `zip` and `message`. All are required.
 2. `validateForm()` checks them with `validator`, `libphonenumber-js` and `postcode-validator`.
 3. `emailjs.send()` sends the data from the browser. There is no server code.
-4. On success the form is replaced by a thank-you message. On failure an `alert` appears.
+4. On success a thank-you message replaces the form, and the rest of the page stays. On `/contact` the message also takes the focus and scrolls into view. On failure an `alert` appears, and the form keeps what was typed.
 
 - The EmailJS service id, template id and public key are **hard-coded** in `components/ContactForm/ContactForm.jsx` and `components/ContactPage/ContactPage.jsx`, in `handleSubmit`. They are not environment variables. Change both files together.
 - The field names must match the EmailJS template. Do not rename them without changing the template.

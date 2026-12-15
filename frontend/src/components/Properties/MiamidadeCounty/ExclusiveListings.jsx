@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  ALL_EXCLUSIVE_LISTINGS_PATH,
+  exclusiveListingPath,
+} from "../../../router/routes";
 import { exclusiveProperties } from "../PropertiesArray/exclusiveListings";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const ExclusiveListings = () => {
   const miamiDadeProperties = exclusiveProperties["miami-dade"] || [];
@@ -64,7 +68,9 @@ const ExclusiveListings = () => {
               paginate(-1);
             }
           }}
-          onClick={() => navigate(`/properties/miami-dade/exclusive-listings/${property.id}`)}
+          onClick={() =>
+            navigate(exclusiveListingPath(property.location, property.id))
+          }
           className="absolute h-80 w-full object-cover cursor-pointer"
         />
       </AnimatePresence>
@@ -149,12 +155,12 @@ const ExclusiveListings = () => {
 
         {/* View All button */}
         <div className="text-center">
-          <button
-            onClick={() => navigate("/properties/miami-dade/exclusive-listings/all")}
+          <Link
+            to={ALL_EXCLUSIVE_LISTINGS_PATH}
             className="btn-luxury"
           >
             View All
-          </button>
+          </Link>
         </div>
       </div>
     </section>

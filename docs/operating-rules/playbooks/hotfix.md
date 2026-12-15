@@ -19,7 +19,7 @@ The checks are the same as for a batch. Only the size is different.
 
 5. **Make the smallest fix that works.** When the last merge caused the problem, undoing it is usually the fastest safe fix: `git revert <commit>`, or `git revert -m 1 <commit>` for a merge commit. Then repair the real cause in a batch. No cleanup and no second topic.
 
-6. **Run the same checks:** build, lint against `../known-issues.md`, a separate review with 0 blocking findings, and screenshots of every affected page at 390, 320, 1024 and 1440 px.
+6. **Run the same checks:** the build exits 0, and lint exits 0 with no warnings, a separate review with 0 blocking findings, and screenshots of every affected page at 390, 320, 1024 and 1440 px.
 
 7. **The orchestrator pushes the branch, opens a pull request into `main`, runs the final check and merges it** (`../github-workflow.md`, rules 11 to 13). Never push the fix to `main` directly, however urgent it is.
 

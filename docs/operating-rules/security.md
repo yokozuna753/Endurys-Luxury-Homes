@@ -4,7 +4,7 @@ This site has no login, no server code and no database. What can go wrong is a l
 
 ## Secrets and public values
 
-1. **Secrets are never read, printed, pasted, logged or committed.** The local settings file is `frontend/.env`, supplied by the owner. Do not open it, and do not echo its values. `frontend/.gitignore` covers `.env`, `*.local`, `node_modules` and `dist`. It does not cover names such as `.env.production`, and there is no `.gitignore` at the repository root, so read `git status` before every commit.
+1. **Secrets are never read, printed, pasted, logged or committed.** The local settings file is `frontend/.env`, supplied by the owner. Do not open it, and do not echo its values. The root `.gitignore` covers `.env`, names such as `.env.production`, and `node_modules` in every folder. `frontend/.gitignore` adds `*.local` and `dist`. A secret in a file with any other name is not ignored, so read `git status` before every commit.
 
 2. **Every `VITE_*` value is public.** Vite copies it into the JavaScript that every visitor downloads. Only a value that is safe in public may have that prefix. This site has nowhere to keep a real secret, so a feature that needs one needs a server first, and that is the owner's decision.
 

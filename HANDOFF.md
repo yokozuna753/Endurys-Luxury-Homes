@@ -14,16 +14,17 @@ Keep this section short and true today. Replace old lines, do not add to them.
 
 **Baseline**
 
-- The build passes. Lint: 39 errors, 1 warning. Advisories: 19. Details in `docs/operating-rules/known-issues.md`.
+- On the batch branch: the build passes, lint has 0 errors and 0 warnings, `npm audit` reports 0 advisories. Details in `docs/operating-rules/known-issues.md`. `main` still has the old numbers (39 lint errors, 19 or more advisories) until the batch is merged.
 
 **In progress**
 
-- Open batch: none yet.
-- The branch `docs/agent-setup` holds the agent rules, docs only. The orchestrator still has to push, check and merge it.
+- Open batch: batch 1, `batch/2026-12-14-home-and-quick-fixes`. All 13 issues are done and reviewed, the last two (#61, #30) added after the owner's first look at the preview. Next: the orchestrator's final check, the owner's OK on the preview, then the pull request and merge.
+- After the merge, check on the live site what could not be checked locally: that the maps show, and that the contact form still works (a real send needs the owner's yes).
 - The pending list is on GitHub: pinned issue #7, "Pending fixes and improvements".
 
 **Waiting for the owner**
 
+- The owner wants to see batch 1 on a local preview and say OK before it goes live.
 - The issues labelled `needs-owner`. The first ones ask for correct descriptions, amenities and numbers for several properties, and whether the Google Maps key and EmailJS are limited to the site's domain.
 
 ## Log
@@ -40,6 +41,21 @@ Template:
 - Checked: build, lint, review result, pages and widths compared
 - Open: anything unfinished, skipped or waiting for the owner ("none" if nothing)
 ```
+
+### 2026-12-14: batch 1, home page slideshow and quick fixes
+- Branch: batch/2026-12-14-home-and-quick-fixes
+- Issues: #49, #23, #48, #14, #11, #17, #19, #21, #37, #36, #35, #61, #30
+- Changed:
+  - #49, #23: the home page photo strip loops without a jump or a gap (`LandingPage/Slideshow.jsx`, `index.css`), and its photos are sized for where they show. Home page images went from about 53 MB to 2.4 MB. The owner approved the recompression; the originals stay in git history.
+  - #48: with reduced motion the carousels, gallery and hero videos stand still (`reducedMotion.js`, `HeroVideo/HeroVideo.jsx`).
+  - #14: the footer year follows the date. #11: a property without a heading shows its address (`Properties/propertyHeading.js`).
+  - #17: "View All" on the Lee page opens the listings page (`router/routes.js`). #21: unknown addresses show a "Page not found" page (`NotFound/NotFound.jsx`).
+  - #19: after the contact form is sent, the footer and contact details stay.
+  - #37, #36: unused files and code removed; lint is clean.
+  - #35: `create-cloudflare` and `dotenv` removed; react-router, validator, Vite and Tailwind updated within their major versions. The router update needed a small scroll fix, the last lines of `router/index.jsx`.
+  - #61, #30: the desktop dropdowns stay open while the mouse moves down to them, and also open by click, tap and keyboard. One component, `NavBar/NavDropdown.jsx`, for all three; both menus read their links from `NavBar/navMenus.js`.
+- Checked: on the final code, `npm ci`, build, lint and `npm audit` exit 0. Every issue had a separate review with 0 blocking findings. 12 routes at 390, 320, 1024 and 1440 px compared with the old site: no console errors, no sideways scroll, only the intended differences. Chromium only: Safari, Firefox, real phones and screen readers were not tested. Maps were not checked, because the local build has no key. The contact form was tested with a stubbed send only; no email was sent. The dropdowns were tested with slow mouse paths, keyboard and emulated touch at 790 (where the desktop navbar starts), 1024 and 1440 px.
+- Open: new findings are issues #50 to #58, #62 and #63, and the mobile menu buttons without `aria-expanded`. A very slow diagonal from a link's right edge to the empty right end of its dropdown can still close it. Five photos of 8223 Estero Blvd (`main`, `beachAccess`, `dock`, `lot`, `pool`) stay in the repository unused: the owner decided they do not go on the site.
 
 ### 2026-12-14: the CRM's working rules adopted
 - Branch: docs/agent-setup

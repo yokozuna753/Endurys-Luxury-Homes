@@ -1,5 +1,4 @@
 import main10801 from "../../../assets/Pinecrest/10801-images/main.webp";
-import main6700 from "../../../assets/Pinecrest/6700-images/main-front.webp";
 import main6290 from "../../../assets/Pinecrest/6290-images/main-side.webp";
 import {Link} from "react-router-dom";
 

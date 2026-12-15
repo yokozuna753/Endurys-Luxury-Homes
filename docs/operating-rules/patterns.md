@@ -14,7 +14,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 
 **Reuse before you write.** Search first: `grep -rn "<what it does>" frontend/src`. Extend the component or helper that exists, or call it. Never copy one and change it slightly, because every later fix then has to be made twice.
 
-**One owner per rule.** A rule, a format or a list lives in one shared place, and every caller uses it. Examples are how a property's link is built, how an area's name is shown, and how a price is printed. When two files need the same rule, move it to a shared module first.
+**One owner per rule.** A rule, a format or a list lives in one shared place, and every caller uses it. Examples are how a property's link is built, how an area's name is shown, and how a price is printed. When two files need the same rule, move it to a shared module first. The paths of the exclusive-listing pages, for example, live in `router/routes.js`.
 
 **No magic numbers and no special cases per caller.** Give a number a name that says what it means. Do not write `if (id === 15)`, or a condition for one page inside a shared component. Put the difference in the property data or in a prop.
 
@@ -32,7 +32,7 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 - A list page shows cards by mapping over the data. Do not add hard-coded cards. Which properties are featured, and in which order, also belongs in the data.
 - A link to a property is built from its `location` and `id` by one rule.
 - Every property-specific fact on the detail page comes from the `property` prop. When a property has no value, leave the part out. Never fill it with a general list or another property's text.
-- A screen survives a missing value. Leave out an empty price, heading or status instead of crashing or printing an empty label.
+- A screen survives a missing value. Leave out an empty price or status instead of crashing or printing an empty label. An empty heading shows the address; `Properties/propertyHeading.js` owns that rule.
 
 ## One shared component per kind of UI
 
@@ -68,7 +68,7 @@ Do not add another copy. Merge existing copies only under an issue, with every a
 - A link to another website, a document or a map opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and tells screen readers "(opens in a new tab)". The visitor keeps their place on the site.
 - A link inside the site stays in the same tab and goes through the router. `<a href="/...">` reloads the whole site, the Maps script included.
 - A phone number is a `tel:` link and an email address a `mailto:` link, in the same tab. On a phone, calling is the main thing a visitor wants to do.
-- Never link to a page that does not exist. An unknown URL goes to the home page without a message.
+- Never link to a page that does not exist. An unknown URL shows the "Page not found" page (`components/NotFound/NotFound.jsx`), which is a dead end for someone who followed our own link.
 
 ## Back links
 
@@ -116,7 +116,10 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 ## Images and video
 
 - `.webp` only, at most 1920 px on the long side, and under about 400 KB. The largest place an image appears is a full-width hero, so anything bigger only costs the visitor data.
-- `loading="lazy"` on every image below the first screen. Never on the hero.
+- Size a photo for the largest place it is displayed, at any window width, times 2 for sharp screens, and never above the limit in the first rule. Count a hover zoom as part of the display size. With `object-cover` the photo must cover both the width and the height of its box, whether it is portrait or landscape; with `object-contain` it only has to fill the side that limits it. A photo used in several places is sized for the largest one.
+- The command for that, with ImageMagick: `magick original.webp -resize "<2 x width>x<2 x height>^" -strip -quality 90 -define webp:method=6 -define webp:use-sharp-yuv=1 photo.webp`. The `^` makes the photo cover the box; leave it out for `object-contain`. Example: a 250 x 200 px tile that zooms to 1.1 needs `550x440^`. `-strip` also removes the colour profile, so first convert a photo whose profile is not sRGB (`magick identify -verbose` shows it). Compare the result with the original at display size before replacing it.
+- Replaced originals stay in the Git history, in LFS. To show a photo larger than its file allows, restore the original and export it again with the command above; never enlarge the small file. Find the commit with `git log --follow -- <path>`, then run `git show <commit>:<path> | git lfs smudge > <folder outside the repository>/original.webp`.
+- `loading="lazy"` on every image below the first screen. Never on the hero, and not inside a moving strip: there the browser starts loading a photo only when it enters the strip, so it shows up blank (measured on the home page strip, 2026-12-14). Keep those photos small instead.
 - Set `width` and `height`, or give the container a fixed height or an aspect ratio, so that the page does not jump.
 - `alt` says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration. A photo that is the only content of a link says where the link goes.
 - Import images as modules. Never write a string path into `assets/`.
@@ -126,7 +129,9 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 ## Motion
 
 - Prefer the CSS classes in `index.css`. They already stop for `prefers-reduced-motion`.
-- framer-motion and `requestAnimationFrame` do not stop by themselves. Use framer-motion's `useReducedMotion` or `MotionConfig reducedMotion="user"`, and check the media query before starting a loop.
+- framer-motion stops too, through `reducedMotion.js`, so its animations need nothing extra. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
+- `requestAnimationFrame` and other JavaScript movement do not stop by themselves. Check `usePrefersReducedMotion` from `reducedMotion.js` before starting a loop. framer-motion's own `useReducedMotion` misses a change made while the page is open.
+- Play a hero video with `HeroVideo`, and choose a `stillFrameSeconds` that shows a clear picture.
 - With reduced motion everything is still visible and usable; only the movement goes. Autoplaying video counts as motion.
 - Motion never delays content the visitor came for.
 
@@ -137,7 +142,7 @@ A lot of code was prepared for future work and never finished. The owner decided
 - the West Coast area: `components/Properties/WestCoast/`, its commented-out routes and its menu link;
 - the empty exclusive-listing areas, `miami-dade` and `westcoast`, in `exclusiveListings.js`, and the `ExclusiveListings.jsx` of Miami-Dade and Pinecrest, which no page renders;
 - the fixed amenities list in both `Amenities.jsx` files;
-- placeholder headings, and description text copied from another house.
+- description text copied from another house.
 
 Never delete it and never ship it as it is. Each piece needs an issue that decides "finish" or "remove". Until then leave it alone, and never treat its text as fact. Some of it is already visible to visitors. That is a reason to raise its issue, not to fill it with a guess.
 
@@ -168,7 +173,7 @@ Never delete it and never ship it as it is. Each piece needs an issue that decid
 ## Git and images
 
 - LFS tracks `*.png`, `*.webp`, `*.jpg` and `*.jpeg` inside `frontend/`, lower-case extensions only. Other formats, such as `.avif`, `.gif` and `.mp4`, go into normal Git history. Do not add them without the owner's agreement.
-- Read `git status` before every commit. There is no `.gitignore` at the repository root.
+- Read `git status` before every commit. The two `.gitignore` files cover `.env` files, `node_modules`, `dist` and `.DS_Store`, not a stray screenshot or note.
 
 ## Where the code does not follow this yet
 
@@ -178,18 +183,17 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | --- | --- |
 | Data drives every page | Hard-coded cards in `MiamidadeCounty/Properties.jsx`, `Pinecrest/Properties.jsx` and `LandingPage/Projects.jsx`. `Amenities.jsx` ignores its property |
 | One shared component | Copies of the detail page, area hero, cards and carousel (`architecture.md`, "Duplicated components") |
-| One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. The two contact forms validate separately |
-| Clickable elements | "View home" and "Request information" are buttons that call `navigate()`. The gallery opens only by clicking the photo. Desktop submenus open only on hover. Some icon buttons have no label |
+| One owner per rule | The property link is built separately in both `ShowcaseProperties.jsx` files and in `ExclusiveListingsAll.jsx`. Only the home, showcase, contact and exclusive-listing paths are in `router/routes.js`, and many links still type the first three; every other path is typed where it is used. The two contact forms validate separately |
+| Clickable elements | "View home" and "Request information" are buttons that call `navigate()`. The gallery opens only by clicking the photo. Some icon buttons have no label |
 | Sizes on phones | The mobile menu button is 24 px, the carousel arrows and close button 40 px |
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |
 | Back links | No property page has one |
 | Dialogs | The photo gallery does not close with Escape and does not hold the focus |
-| Errors | Both contact forms use `alert`. Every page waits for the Maps script. There is no page for an unknown URL or a failed page |
+| Errors | Both contact forms use `alert`. Every page waits for the Maps script. A page that fails to draw shows no message |
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
-| Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page has the same title |
-| Images | Very large originals on the home page and in some galleries. No `<img>` is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
-| Motion | framer-motion and the home page image strip ignore `prefers-reduced-motion` |
+| Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
+| Images | Very large originals in some galleries. Only the founder photo is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
 ## Targets not met yet

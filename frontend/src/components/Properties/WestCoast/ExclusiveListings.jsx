@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { Heart, ChevronLeft, ChevronRight } from "lucide-react";
 
 const ExclusiveListings = () => {
