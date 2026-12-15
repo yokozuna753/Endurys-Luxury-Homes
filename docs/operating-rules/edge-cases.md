@@ -20,6 +20,8 @@ Things on this site that can go wrong, or surprise you. Each says how to avoid i
 
 **A new image goes into normal Git history instead of LFS.** LFS tracks only lower-case `.png`, `.webp`, `.jpg` and `.jpeg` inside `frontend/`. Avoid: run `git check-attr filter -- <path>`, which must say `lfs`. Recover: before the commit, unstage and rename the file. After a push, ask the owner, because removing it means rewriting history.
 
+**A section is blank only in a headless screenshot.** A headless page that is not in front reports `document.visibilityState` "hidden", and the browser then never runs its `IntersectionObserver` callbacks. The home page About section ("Legacy Built Since 2006") keeps its `scroll-animate` opacity of 0, although a visitor sees it. On 2026-12-15 this looked like a live-site break after batch 1; the same probe also showed it blank on the pre-batch code, and with the page in front both showed it. Avoid: take screenshots the way `patterns.md`, "Targets not met yet", describes. Recover: check `visibilityState` and `scrollY` in the probe before you suspect the site.
+
 **Testing the contact form sends a real email.** There is no test mode. Avoid: never submit valid values without the owner's yes. Recover: an email cannot be called back; tell the owner.
 
 ## Working process

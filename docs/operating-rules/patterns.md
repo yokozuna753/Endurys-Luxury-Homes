@@ -202,5 +202,8 @@ These are standards of the owner's other project that this repository cannot mee
 
 - **TypeScript,** strict, so that a missing property field is found before the page is opened. Until then, keep to the field table in `playbooks/adding-or-editing-a-property.md`.
 - **A test suite,** with a test that fails before a fix and passes after it. The first candidates are the property data (unique ids, `location` equal to its area, required fields) and the form validation. Until then, describe in the report how you reproduced the problem and how you saw it fixed.
-- **Browser layout tests** at 320, 390, 1024 and 1440 px, for clipped text and small tap targets. Until then, compare screenshots by eye.
+- **Browser layout tests** at 320, 390, 1024 and 1440 px, for clipped text and small tap targets. Until then, compare screenshots by eye, taken the way a visitor sees the site:
+  - Build with a placeholder Maps key, for checks and for owner previews alike: `VITE_GOOGLE_MAPS_API_KEY=placeholder-not-a-key npm run build`. Without a key the app mounts at once; with one, `<LoadScript>` waits for the Maps script first, as on the live site. A placeholder is not a secret and is not a real key.
+  - In a headless browser, bring the page to the front (`Page.bringToFront`, `Emulation.setFocusEmulationEnabled`) and check that `document.visibilityState` is `visible`. A hidden page gets no scroll reveals (`edge-cases.md`, "A section is blank only in a headless screenshot").
+  - Scroll with `scrollTo({ top, behavior: "instant" })` or real wheel input. The site sets `scroll-behavior: smooth`, and a smooth `scrollTo` in headless Chromium may not move the page at all.
 - **Automatic checks** (CI or a local script) that run the build and lint before a merge. Until then, the orchestrator runs them by hand (`github-workflow.md`, rule 11).
