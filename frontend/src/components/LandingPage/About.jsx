@@ -114,7 +114,7 @@ const About = () => {
               <div className="card-media shadow-2xl">
                 <Image
                   src={livingRoom6290}
-                  alt="Luxury Interior"
+                  alt="Double-height living room with a white sectional sofa, a marble fireplace wall, a crystal chandelier and a curved staircase with glass railings"
                   className="w-full h-96 object-cover"
                 />
               </div>

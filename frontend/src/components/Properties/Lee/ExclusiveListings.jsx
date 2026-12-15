@@ -43,42 +43,46 @@ const ExclusiveListings = () => {
     currentIndex,
     direction,
     paginate,
-  }) => (
-    <div className="relative h-80 w-full overflow-hidden">
-      <AnimatePresence initial={false} custom={direction}>
-        <MotionImage
-          key={currentIndex}
-          src={property.images[currentIndex]}
-          alt={getPropertyPhotoAlt(property, currentIndex)}
-          movesIntoView={direction !== 0}
-          custom={direction}
-          variants={slideVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{
-            x: { type: false, stiffness: 300, damping: 30 },
-            opacity: { duration: 0.2 },
-          }}
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={1}
-          onDragEnd={(e, { offset, velocity }) => {
-            const swipe = swipePower(offset.x, velocity.x);
-            if (swipe < -swipeConfidenceThreshold) {
-              paginate(1);
-            } else if (swipe > swipeConfidenceThreshold) {
-              paginate(-1);
+  }) => {
+    const hasSlid = direction !== 0;
+
+    return (
+      <div className="relative h-80 w-full overflow-hidden">
+        <AnimatePresence initial={false} custom={direction}>
+          <MotionImage
+            key={currentIndex}
+            src={property.images[currentIndex]}
+            alt={getPropertyPhotoAlt(property, currentIndex)}
+            movesIntoView={hasSlid}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { type: false, stiffness: 300, damping: 30 },
+              opacity: { duration: 0.2 },
+            }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={1}
+            onDragEnd={(e, { offset, velocity }) => {
+              const swipe = swipePower(offset.x, velocity.x);
+              if (swipe < -swipeConfidenceThreshold) {
+                paginate(1);
+              } else if (swipe > swipeConfidenceThreshold) {
+                paginate(-1);
+              }
+            }}
+            onClick={() =>
+              navigate(exclusiveListingPath(property.location, property.id))
             }
-          }}
-          onClick={() =>
-            navigate(exclusiveListingPath(property.location, property.id))
-          }
-          className="absolute h-80 w-full object-cover cursor-pointer"
-        />
-      </AnimatePresence>
-    </div>
-  );
+            className="absolute h-80 w-full object-cover cursor-pointer"
+          />
+        </AnimatePresence>
+      </div>
+    );
+  };
 
   const ListingCard = ({ property }) => {
     const [currentIndex, setCurrentIndex] = useState(0);

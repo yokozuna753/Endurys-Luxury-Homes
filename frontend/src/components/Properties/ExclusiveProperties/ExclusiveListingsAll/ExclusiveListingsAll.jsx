@@ -33,7 +33,7 @@ export default function ExclusiveListingsAll() {
         {/* Property Grid */}
         {allExclusiveProperties.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
-            {allExclusiveProperties.map((property) => {
+            {allExclusiveProperties.map((property, index) => {
               // Determine the correct route based on location
               const getRoute = (property) => {
                 if (property.location === "miami-dade") {
@@ -49,6 +49,7 @@ export default function ExclusiveListingsAll() {
               };
 
               const propertyRoute = getRoute(property);
+              const isFirstCard = index === 0;
 
               return (
                 <div
@@ -59,6 +60,7 @@ export default function ExclusiveListingsAll() {
                     <Image
                       src={property.images[0]}
                       alt={property.address}
+                      isPageHero={isFirstCard}
                       className="w-full h-80 object-cover mb-6 hover:cursor-pointer group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
                     />
                   </NavLink>

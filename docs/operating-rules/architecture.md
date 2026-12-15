@@ -165,7 +165,7 @@ All three follow a change of the setting while the page is open.
 
 ## Images
 
-- `components/Image/Image.jsx` renders every image on the site (#26). It is lazy by default. Props: `alt` (required; in development a missing one throws), `isPageHero` (the page's first visible image: eager, high priority; set on the home, custom homes, showcase and both detail page heroes) and `movesIntoView` (eager, for the home page strip and a carousel photo after the first slide). Every other prop goes to the `<img>`. The caller's `className` fixes the box.
+- `components/Image/Image.jsx` renders every image on the site (#26). It is lazy by default. Props: `alt` (required; in development a missing one throws), `isPageHero` (the page's first visible image: eager, high priority; set on the home, custom homes, showcase and both detail page heroes, and on the first card of the lists that open the all-exclusive-listings and Lee pages) and `movesIntoView` (eager, for the home page strip and a carousel photo after the first slide). Every other prop goes to the `<img>`. The caller's `className` fixes the box.
 - `components/Image/MotionImage.jsx` is `motion.create(Image)`, for the carousels in both `Pictures.jsx` and `Lee/ExclusiveListings.jsx`. It imports framer-motion through `framerMotion.js`.
 - `Properties/propertyPhotoAlt.js` owns the alt text of a property photo: the address and "photo N of M".
 - The unrendered scaffolding (`WestCoast/`, the Miami-Dade and Pinecrest `ExclusiveListings.jsx`) and the commented-out card in `Pinecrest/Properties.jsx` still write `<img>` or `motion.img`.
