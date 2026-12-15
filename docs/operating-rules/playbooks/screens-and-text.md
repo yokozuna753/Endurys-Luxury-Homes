@@ -66,8 +66,7 @@ Use the production build for the final check.
 
 Things that spoil screenshots:
 
-- The site needs network access for the Google Maps script. Without it the page stays on "Loading...".
-- Without a valid Maps key, map areas show an error or stay empty. That is not a regression.
+- Without a Maps key, map places show only the address and the "Open in Google Maps" link, and the address field has no suggestions. With a key that is not valid, the map frame shows an error. Neither is a regression.
 - Hero titles fade in. Wait about 2 seconds after load.
 - The home page About section is invisible until it scrolls into view. Scroll through the page before a full-page screenshot.
 - Photos below the first screen may load only when they come near the screen. Scroll through the page and wait for them to finish.

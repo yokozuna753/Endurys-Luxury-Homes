@@ -4,6 +4,7 @@ import validator from "validator";
 import { parsePhoneNumber } from "libphonenumber-js";
 import { postcodeValidator } from "postcode-validator";
 import Footer from "../Footer/Footer";
+import LocationMap from "../LocationMap/LocationMap";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -30,14 +31,6 @@ export default function ContactPage() {
     confirmation.focus({ preventScroll: true });
     confirmation.scrollIntoView({ block: "center" });
   }, [submitted]);
-
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
-
-  const googleMapsURL = apiKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodeURIComponent(
-        "7766 NW 46 ST, Doral, FL, 33166"
-      )}`
-    : "";
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -178,16 +171,11 @@ export default function ContactPage() {
             <p className="hover:text-[#c6a15b] transition-colors duration-300">📍 7766 NW 46 ST, Doral, Florida, 33166</p>
           </div>
 
-          <div className="w-full h-80 bg-[#131313] overflow-hidden ring-1 ring-white/10">
-            <iframe
-              className="w-full h-80 block"
-              src={googleMapsURL}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              style={{ border: 0 }}
-            ></iframe>
-          </div>
+          <LocationMap
+            address="7766 NW 46 ST, Doral, FL, 33166"
+            title="the Endurys Luxury Homes office"
+            frameClassName="h-80"
+          />
         </div>
 
         {/* RIGHT COLUMN (EMAILJS FORM) */}

@@ -6,9 +6,8 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 ## Startup
 
 1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
-2. `main.jsx` wraps the whole app in `<LoadScript>` (Google Maps, `places` library), then renders the router.
-3. `LoadScript` shows "Loading..." until the Maps script has loaded. No page renders before that.
-4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
+2. `main.jsx` renders the router at once. Nothing waits for the Google Maps script ("Maps").
+3. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
 
 ## Routes
 
@@ -78,7 +77,7 @@ What reads the data, and what does not:
 
 ## Detail page
 
-`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading or address, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
+`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading or address, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps` (the "Location" heading and `LocationMap`), `ContactForm`, `Footer`.
 
 - `Properties/propertyHeading.js` owns the rule for the heading: the property's `heading`, or its full `address` when there is none. Both `Description.jsx` copies call it.
 - `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
@@ -86,11 +85,11 @@ What reads the data, and what does not:
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound` and `HeroVideo`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound`, `HeroVideo`, `LocationMap` and the detail page's `Maps`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|
-| Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`, `Maps`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there |
+| Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there. `ExclusiveProperty` already uses `PropertyDetail/Maps.jsx` |
 | Area `TopMedia` (video hero) | `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Pinecrest/TopMedia.jsx`. `MiamidadeCounty/` is equivalent; `WestCoast/` is an old draft |
 | Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx` |
 | Area `Properties` (cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/Properties.jsx`. It is the only one that reads the data |
@@ -161,9 +160,10 @@ All three follow a change of the setting while the page is open.
 ## Maps
 
 - Key: `import.meta.env.VITE_GOOGLE_MAPS_API_KEY`, from `frontend/.env` locally. It is public in the built bundle, so it must be restricted in Google Cloud (not verified).
-- Read in `main.jsx`, `ContactPage.jsx` and both `Maps.jsx` files.
-- Property and contact maps are iframes using the Google Maps Embed API. The address is the search text.
-- Address autocomplete uses the Places library and exists only in `ContactForm.jsx`.
+- `googleMaps/googleMaps.js` is the only file that reads the key. It also owns the embed URL and the "open in Google Maps" link (`https://www.google.com/maps/search/?api=1&query=<address>`). `googleMaps/useGoogleMapsScript.js` owns the script loader (`useJsApiLoader`, `places` library, a fixed `libraries` array so it never reloads).
+- `components/LocationMap/LocationMap.jsx` shows every map: the contact page (office) and both detail pages (through `PropertyDetail/Maps.jsx`). Props: `address`, `title` (names the place for the iframe's `title`, defaults to the address) and `frameClassName` (the frame's size, `aspect-video` by default, `h-80` on the contact page). It always shows the address as text and an "Open in Google Maps" link in a new tab, because a blocked map frame gives no reliable error. With a key it also shows the map, an iframe using the Google Maps Embed API, lazy-loaded; without a key it shows no frame at all.
+- Address autocomplete exists only in `ContactForm.jsx`, through `ContactForm/AddressAutocomplete.jsx`. The address field is a plain input that works and validates without Maps. On the first focus or pointer press on it, and only with a key, `AddressAutocomplete` lazy-loads `ContactForm/PlacesAutocomplete.jsx` (a separate chunk with `@react-google-maps/api`), which loads the script and attaches the Places `Autocomplete` to the same input. If the chunk or the script fails, the field stays plain.
+- No page waits for the script. Only the address field ever requests it.
 
 ## Contact form
 

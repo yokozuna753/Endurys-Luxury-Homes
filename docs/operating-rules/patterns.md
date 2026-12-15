@@ -66,7 +66,7 @@ Do not add another copy. Merge existing copies only under an issue, with every a
 ## Links that leave the screen
 
 - A link to another website, a document or a map opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and tells screen readers "(opens in a new tab)". The visitor keeps their place on the site.
-- A link inside the site stays in the same tab and goes through the router. `<a href="/...">` reloads the whole site, the Maps script included.
+- A link inside the site stays in the same tab and goes through the router. `<a href="/...">` reloads the whole site.
 - A phone number is a `tel:` link and an email address a `mailto:` link, in the same tab. On a phone, calling is the main thing a visitor wants to do.
 - Never link to a page that does not exist. An unknown URL shows the "Page not found" page (`components/NotFound/NotFound.jsx`), which is a dead end for someone who followed our own link.
 
@@ -189,7 +189,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |
 | Back links | No property page has one |
 | Dialogs | The photo gallery does not close with Escape and does not hold the focus |
-| Errors | Both contact forms use `alert`. Every page waits for the Maps script. A page that fails to draw shows no message |
+| Errors | Both contact forms use `alert`. A page that fails to draw shows no message |
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |

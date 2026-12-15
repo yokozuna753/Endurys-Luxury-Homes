@@ -85,8 +85,8 @@ npm run lint       # eslint
 ```
 
 - `dev` and `preview` never exit. Run them in the background and stop them when done.
-- The whole app waits for the Google Maps script. Without network access the page stays on "Loading...".
-- Maps need `VITE_GOOGLE_MAPS_API_KEY` in `frontend/.env`. The owner supplies it. Do not open that file.
+- Pages render without the Google Maps script. The script loads only when a visitor starts on the contact form's address field.
+- Maps need `VITE_GOOGLE_MAPS_API_KEY` in `frontend/.env`. The owner supplies it. Do not open that file. Without a key, map places show the address and an "Open in Google Maps" link, and the address field has no suggestions.
 - Never create `.env` or run `npm install` at the repository root. The app is in `frontend/` and uses neither from the root.
 
 ## Definition of done

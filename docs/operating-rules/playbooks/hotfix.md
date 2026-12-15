@@ -4,7 +4,7 @@ Use this only when the live site is broken badly enough that it cannot wait for 
 
 The checks are the same as for a batch. Only the size is different.
 
-1. **Confirm it.** Open https://endurysluxuryhomes.com in a fresh tab and read the browser console. Write down what is broken, on which pages, and since when. If every page stays on "Loading...", read `../edge-cases.md` first, because the cause may be the Maps script and not our code.
+1. **Confirm it.** Open https://endurysluxuryhomes.com in a fresh tab and read the browser console. Write down what is broken, on which pages, and since when. If a map or the address suggestions are missing, read `../edge-cases.md` first, because the cause may be the Maps key or script and not our code.
 
 2. **Find out whether our code caused it.** First check which commit is live. `main` can be ahead of the live site, because a merge does not publish. The orchestrator reads the commit of the latest successful production deployment from Cloudflare, then compares it with `git fetch origin` and `git log --oneline -5 origin/main`. A problem in Cloudflare, Google Cloud, EmailJS or the domain cannot be fixed here. Tell the owner at once, with what you saw.
 
