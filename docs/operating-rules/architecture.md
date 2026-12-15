@@ -86,7 +86,7 @@ What reads the data, and what does not:
 
 - `Properties/propertyHeading.js` owns the rule for the heading: the property's `heading`, or its full `address` when there is none. Both `Description.jsx` copies call it.
 - `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
-- `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image.
+- `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image. The carousel loads the photo it shows, then fetches the next and the previous one (`components/Image/preloadImage.js`); the modal's photos load lazily as they scroll into view.
 
 ## Duplicated components
 

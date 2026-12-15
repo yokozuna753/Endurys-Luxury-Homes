@@ -124,8 +124,9 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 - An image that moves into view gets `movesIntoView`, which turns lazy loading off: the browser starts loading a lazy photo only when it enters the screen, so one that slides in shows up blank (measured on the home page strip, 2026-12-14). That covers the home page strip and a carousel photo after the first slide. Keep those photos small instead.
 - The caller's `className` fixes the image's box before the file arrives, so the page does not jump: a height (`h-80`), `h-full` inside a box with a height, or an aspect ratio (`aspect-square` on the logo).
 - `alt` is required; in development `Image` throws without it. It says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration, such as a hero photo behind the page title. A photo that is the only content of a link says where the link goes: a property card uses the property's address. The data has no photo captions, so a property photo uses `getPropertyPhotoAlt(property, index)` from `Properties/propertyPhotoAlt.js` ("<address>, photo 2 of 10"); never guess what a photo shows.
+- Property photos (`assets/<Area>/<address>-images/`) have one cap: `-resize "1920x1920>"`. The largest place they appear is the detail page carousel, up to 1024 x 500 px with `object-cover`, which times 2 reaches the 1920 px limit, and the same file also fills cards, heroes and the gallery. The `>` never enlarges a smaller photo. Export each photo from its original with the rest of the command above; keep the file already in the repository if the export comes out larger and the file already fits the cap.
 - Import images as modules. Never write a string path into `assets/`.
-- Load many large photos only when they are about to be seen.
+- Load many large photos only when they are about to be seen. The photo carousel loads the photo it shows and, once that has loaded, fetches only the next and the previous one with `components/Image/preloadImage.js`; the "all images" gallery relies on `Image`'s lazy loading.
 - A hero video is short, compressed and muted, and has a `poster` image. Video is not tracked by LFS, so ask the owner before adding one.
 
 ## Motion
@@ -195,7 +196,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
-| Images | Very large originals in some galleries. Hero videos have no `poster` |
+| Images | Hero videos have no `poster` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
 ## Targets not met yet

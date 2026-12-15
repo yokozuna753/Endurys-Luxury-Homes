@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion, AnimatePresence } from "../../../../framerMotion";
 import Image from "../../../Image/Image";
 import MotionImage from "../../../Image/MotionImage";
+import preloadImage from "../../../Image/preloadImage";
 import { getPropertyPhotoAlt } from "../../propertyPhotoAlt";
 
 const Pictures = ({ property }) => {
@@ -33,15 +34,21 @@ const Pictures = ({ property }) => {
     return Math.abs(offset) * velocity;
   };
 
+  const photoCount = property.images.length;
+  const wrapIndex = (index) => (index + photoCount) % photoCount;
+
   const paginate = (newDirection) => {
     setDirection(newDirection);
-    setCurrentIndex((prev) => {
-      if (newDirection === 1) {
-        return (prev + 1) % property.images.length;
-      } else {
-        return (prev - 1 + property.images.length) % property.images.length;
-      }
-    });
+    setCurrentIndex((prev) => wrapIndex(prev + newDirection));
+  };
+
+  // Runs once the shown photo has loaded, so the carousel fetches nothing before it is
+  // seen, and only the next and previous photos beyond it.
+  const preloadNeighbours = () => {
+    const nextPhoto = property.images[wrapIndex(currentIndex + 1)];
+    const previousPhoto = property.images[wrapIndex(currentIndex - 1)];
+    preloadImage(nextPhoto);
+    preloadImage(previousPhoto);
   };
 
   const prevImage = () => paginate(-1);
@@ -69,6 +76,7 @@ const Pictures = ({ property }) => {
                     src={property.images[currentIndex]}
                     alt={getPropertyPhotoAlt(property, currentIndex)}
                     movesIntoView={hasSlid}
+                    onLoad={preloadNeighbours}
                     custom={direction}
                     variants={slideVariants}
                     initial="enter"
