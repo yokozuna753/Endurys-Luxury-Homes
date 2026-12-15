@@ -44,7 +44,7 @@ Keep it, unless the issue asks for something else.
 
 1. The issue says what the page is for and gives its text, approved by the owner.
 2. Create `components/<PageName>/<PageName>.jsx`. Use `ShowcaseCustomHomes/ShowcaseCustomHomes.jsx` as the model.
-3. Import it in `router/index.jsx`. Add `{ path, element }` inside the `Layout` route's `children`.
+3. In `router/index.jsx`, add `{ path, lazy: lazyPage(() => import("../components/<PageName>/<PageName>")) }` next to the other pages. Do not import the page at the top of the file: that puts it back into the entry chunk.
 4. Add the link to the navbar. Inside Properties, Services or Our Work, add it once, to `components/NavBar/navMenus.js`. As a top-level link, add it to **both** menus in `components/NavBar/NavBar.jsx`, and in the mobile menu keep `onClick={() => setIsMenuOpen(false)}`.
 5. Use one `<h1>`, and render `<Footer />` at the end of the page.
 6. Add the route to the table in `../architecture.md`.

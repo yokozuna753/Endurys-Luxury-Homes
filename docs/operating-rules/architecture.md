@@ -8,6 +8,11 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
 2. `main.jsx` renders the router at once. Nothing waits for the Google Maps script ("Maps").
 3. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
+4. Every page loads lazily, as its own chunk (#27). Each route has `lazy: lazyPage(() => import("<page file>"))` instead of `element`; `lazyPage` in `router/index.jsx` is the one helper for this. The entry chunk holds React, the router, the layout and the navbar.
+   - On the first page of a visit, `LoadingLayout` from `router/Layout.jsx` shows the navbar and `router/PageLoading.jsx` (a "Loading" line, no footer) until the page's chunk arrives. Later links keep the current page on screen until the next one is ready, so they show no loading screen.
+   - `LoadingLayout` has no `ScrollRestoration` on purpose: mounted under the short loading screen, it would restore a reload's position there and lose it.
+   - A page whose chunk fails to load (for example, after a deploy removed the old file names), or that throws while drawing, shows `router/PageError.jsx` inside the layout: a plain message, a Reload button and a Home link that loads the site afresh. The `ErrorBoundary` sits on the pathless route that groups all pages.
+   - framer-motion is only in the chunks of the pages that use it, and the Places autocomplete only in its own chunk ("Maps").
 
 ## Routes
 
@@ -33,11 +38,11 @@ Notes:
 - `PropertyDetail` reads only `:area` and `:id`. `PropertyDetail` and `ExclusiveProperty` render `NotFound` for an unknown area or id.
 - `/properties/:county/exclusive-listings/:id` and `/properties/<area>/:area/:id` score equally in react-router. The first one listed wins, so keep the exclusive route above the others.
 - `NotFound` keeps the visited URL in the address bar. The host answers 200 for every path, so the component renders its own `noindex` tag and page title. React removes both when the visitor moves on.
-- The `westcoast` routes are commented out in `router/index.jsx`.
+- The `westcoast` routes are commented out in `router/index.jsx`. To enable one, give it a `lazy` entry like the others, not `element`.
 
 ## Layout, navbar, footer
 
-- `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`.
+- `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`. `LoadingLayout` in the same file uses the same frame (`PageFrame`) around the loading screen.
 - A page opened by a link, a typed URL or the logo starts at the top; Back, Forward and a reload return to the old position. The last lines of `router/index.jsx` make that work for full page loads. Check it again after each react-router update.
 - `pt-16` makes room for the fixed 64 px navbar.
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
@@ -142,7 +147,7 @@ There are two systems and one special case. Use the first unless you need draggi
    - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
    - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
    - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
-2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe.
+2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe. Import `motion` and `AnimatePresence` from `framerMotion.js`, never from `framer-motion` directly (see below). The unrendered Miami-Dade and Pinecrest `ExclusiveListings.jsx` still import `framer-motion` directly; they are scaffolding and load nowhere.
 3. **Image strip**: `LandingPage/Slideshow.jsx`, with the `image-strip*` classes and the `stripLoop` keyframes in `index.css`.
    - The strip moves by exactly one group of slides and starts again. Copies of the group, hidden from screen readers, fill the rest. The component renders as many copies as the window width needs.
    - The loop time follows from the number of slides, so adding a slide does not change the speed. A change to the tile width or gap does; adjust `SECONDS_PER_SLIDE` with it.
@@ -152,7 +157,8 @@ There are two systems and one special case. Use the first unless you need draggi
 With `prefers-reduced-motion` nothing moves by itself:
 
 - The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling.
-- `reducedMotion.js` stops framer-motion for the whole app; `main.jsx` starts it. Photos still change, without sliding. The file also has the hook `usePrefersReducedMotion`.
+- `framerMotion.js` stops framer-motion (`MotionGlobalConfig.skipAnimations`) as soon as it is first imported, before any component that uses it can animate, and follows a change of the setting. Photos still change, without sliding. It re-exports `motion` and `AnimatePresence`, so framer-motion loads only with the pages that use it.
+- `reducedMotion.js` has no framer-motion. It owns the media query and the hook `usePrefersReducedMotion`.
 - `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
 
 All three follow a change of the setting while the page is open.

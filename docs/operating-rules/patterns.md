@@ -129,7 +129,7 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 ## Motion
 
 - Prefer the CSS classes in `index.css`. They already stop for `prefers-reduced-motion`.
-- framer-motion stops too, through `reducedMotion.js`, so its animations need nothing extra. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
+- framer-motion stops too, through `framerMotion.js`, so its animations need nothing extra. Import `motion` and `AnimatePresence` from that file, not from `framer-motion`. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
 - `requestAnimationFrame` and other JavaScript movement do not stop by themselves. Check `usePrefersReducedMotion` from `reducedMotion.js` before starting a loop. framer-motion's own `useReducedMotion` misses a change made while the page is open.
 - Play a hero video with `HeroVideo`, and choose a `stillFrameSeconds` that shows a clear picture.
 - With reduced motion everything is still visible and usable; only the movement goes. Autoplaying video counts as motion.
@@ -189,7 +189,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |
 | Back links | No property page has one |
 | Dialogs | The photo gallery does not close with Escape and does not hold the focus |
-| Errors | Both contact forms use `alert`. A page that fails to draw shows no message |
+| Errors | Both contact forms use `alert` |
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |

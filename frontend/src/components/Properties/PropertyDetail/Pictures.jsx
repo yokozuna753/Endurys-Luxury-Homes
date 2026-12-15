@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "../../../framerMotion";
 
 const Pictures = ({ property }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
