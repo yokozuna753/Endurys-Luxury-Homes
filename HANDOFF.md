@@ -22,6 +22,10 @@ Keep this section short and true today. Replace old lines, do not add to them.
 - Batch 1: check on the live site what could not be checked locally, if not done yet: that the maps show, and that the contact form still works (a real send needs the owner's yes).
 - The pending list is on GitHub: pinned issue #7, "Pending fixes and improvements".
 
+**Owner decisions**
+
+- 2026-12-15: hero videos (`.mp4`) stay in normal Git history, not LFS. A compressed hero video is about 7 MB, LFS would not shrink the history that already holds the old files, and every Cloudflare build would spend LFS bandwidth (`docs/operating-rules/patterns.md`, "Images and video").
+
 **Waiting for the owner**
 
 - The issues labelled `needs-owner`. The first ones ask for correct descriptions, amenities and numbers for several properties, and whether the Google Maps key and EmailJS are limited to the site's domain.

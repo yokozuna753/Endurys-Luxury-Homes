@@ -130,7 +130,7 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 - A hero video plays through `components/HeroVideo/HeroVideo.jsx` with a `poster`: the picture shown until the video plays. With reduced motion, or when the browser has Save-Data on, `HeroVideo` renders only the poster, through `Image` with `isPageHero`, and no `<video>`, so the browser requests no video bytes.
 - A hero video is muted, so it has no sound track. Compress it with `ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -an -movflags +faststart video.mp4`. Keep its length, frame rate and size; never enlarge it, and scale one wider than 1280 px down with `-vf "scale='min(1280,iw)':-2"`. CRF 32 is the highest value at which frames compared with the original at 1440 px showed no banding or blocks in sky and water (2026-12-15: both hero videos 41.7 MB -> 13.3 MB); CRF 33 began to smear the pool tiles. `+faststart` lets playback start before the whole file arrives.
 - The poster is the video frame at a second that shows a clear picture, because a video can start in black. It sits next to the video as `<video name>-poster.webp`, imported as a module: take the frame from the original, scaled by the same rule as the video so that it is never wider than 1280 px (`ffmpeg -i original.mp4 -ss <second> -frames:v 1 -vf "scale='min(1280,iw)':-2" frame.png`; the original has no compression marks), then run the image command above with `-resize "1920x1920>"`. The poster then has exactly the video's size, so poster and video fill the `object-cover` hero the same way; the `>` only shrinks, so the poster never passes the 1920 px cap, whatever the source.
-- Replace a video at its path instead of adding a copy. Video is not tracked by LFS, so ask the owner before adding a new one. The uncompressed originals of both hero videos are in the Git history before the #25 commit; export again from them (`git log --follow -- <path>`, then `git show <commit>:<path> > <folder outside the repository>/original.mp4`), never from the compressed file.
+- Replace a video at its path instead of adding a copy. Videos stay in normal Git history, not LFS: the owner decided this on 2026-12-15, because a compressed hero video is about 7 MB, LFS would not shrink the history that already holds the old files, and every Cloudflare build would spend LFS bandwidth. Ask the owner before adding a new video. The uncompressed originals of both hero videos are in the Git history before the #25 commit; export again from them (`git log --follow -- <path>`, then `git show <commit>:<path> > <folder outside the repository>/original.mp4`), never from the compressed file.
 
 ## Motion
 
@@ -179,7 +179,7 @@ Never delete it and never ship it as it is. Each piece needs an issue that decid
 
 ## Git and images
 
-- LFS tracks `*.png`, `*.webp`, `*.jpg` and `*.jpeg` inside `frontend/`, lower-case extensions only. Other formats, such as `.avif`, `.gif` and `.mp4`, go into normal Git history. Do not add them without the owner's agreement.
+- LFS tracks `*.png`, `*.webp`, `*.jpg` and `*.jpeg` inside `frontend/`, lower-case extensions only. Other formats, such as `.avif`, `.gif` and `.mp4`, go into normal Git history; for `.mp4` that is the owner's decision of 2026-12-15 ("Images and video"). Do not add them without the owner's agreement.
 - Read `git status` before every commit. The two `.gitignore` files cover `.env` files, `node_modules`, `dist` and `.DS_Store`, not a stray screenshot or note.
 
 ## Where the code does not follow this yet
