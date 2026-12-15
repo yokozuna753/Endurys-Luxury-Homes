@@ -4,6 +4,7 @@ import logo from "../../assets/images/logo.webp";
 import { ALL_EXCLUSIVE_LISTINGS_PATH } from "../../router/routes";
 import NavDropdown from "./NavDropdown";
 import { NAV_MENUS } from "./navMenus";
+import Image from "../Image/Image";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -51,7 +52,11 @@ const NavBar = () => {
           <div className="flex-shrink-0 text-9xl w-25 transition-opacity duration-300 hover:opacity-80">
             <a href="/">
               {" "}
-              <img src={logo} />{" "}
+              <Image
+                src={logo}
+                alt="Endurys Luxury Homes home page"
+                className="w-full aspect-square"
+              />{" "}
             </a>
           </div>
 

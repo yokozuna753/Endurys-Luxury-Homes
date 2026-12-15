@@ -1,3 +1,6 @@
+import Image from "../../Image/Image";
+import { getPropertyPhotoAlt } from "../propertyPhotoAlt";
+
 export default function TopMedia({property}) {
     
     const propertyAddress = property.address.split(',')[0].trim();
@@ -9,9 +12,10 @@ export default function TopMedia({property}) {
           <section className="relative w-full h-[90vh] flex items-center justify-center overflow-hidden">
             <div className="relative w-full h-full overflow-hidden">
               {/* Background image */}
-              <img
+              <Image
                 src={property?.images[0]}
-                alt="Property"
+                alt={getPropertyPhotoAlt(property, 0)}
+                isPageHero
                 className="w-full h-full object-cover animate-kenburns"
               />
 

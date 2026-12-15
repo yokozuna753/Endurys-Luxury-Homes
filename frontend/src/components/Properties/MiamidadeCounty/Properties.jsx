@@ -2,6 +2,7 @@ import nightShot from "../../../assets/Miami-Dade/9669-images/night-shot.webp";
 import nightBackShot from "../../../assets/Miami-Dade/9765-images/night-backshot.webp";
 import mainFront from "../../../assets/Miami-Dade/11035-images/main.webp";
 import { Link } from "react-router-dom";
+import Image from "../../Image/Image";
 
 const Properties = () => {
   return (
@@ -23,10 +24,10 @@ const Properties = () => {
                     to={{ pathname: `/properties/miami-dade/miami-dade/1` }}
                     className="hover:cursor-pointer"
                   >
-                    <img
+                    <Image
                       src={nightShot}
                       className="w-full h-full object-cover"
-                      alt=""
+                      alt="9669 SW 96 ST"
                     />
                   </Link>
                 </div>
@@ -51,9 +52,10 @@ const Properties = () => {
                     className="hover:cursor-pointer"
                   >
                     {" "}
-                    <img
+                    <Image
                       src={mainFront}
                       className="w-full h-full object-cover"
+                      alt="11035 SW 93 ST"
                     />
                   </Link>
                 </div>
@@ -77,9 +79,10 @@ const Properties = () => {
                     to={{ pathname: `/properties/miami-dade/miami-dade/2` }}
                     className="hover:cursor-pointer"
                   >
-                    <img
+                    <Image
                       src={nightBackShot}
                       className="w-full h-full object-cover"
+                      alt="9765 SW 110 ST"
                     />
                   </Link>
                 </div>

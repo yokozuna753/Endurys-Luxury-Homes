@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import ContactForm from "../../../ContactForm/ContactForm";
 import Footer from "../../../Footer/Footer";
 import { exclusiveProperties } from "../../PropertiesArray/exclusiveListings";
+import Image from "../../../Image/Image";
 export default function ExclusiveListingsAll() {
   const navigate = useNavigate();
 
@@ -55,7 +56,7 @@ export default function ExclusiveListingsAll() {
                   className="group flex flex-col items-center text-center"
                 >
                   <NavLink to={propertyRoute}>
-                    <img
+                    <Image
                       src={property.images[0]}
                       alt={property.address}
                       className="w-full h-80 object-cover mb-6 hover:cursor-pointer group-hover:scale-[1.03] transition-transform duration-1000 ease-out"

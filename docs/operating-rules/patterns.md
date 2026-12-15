@@ -119,9 +119,11 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 - Size a photo for the largest place it is displayed, at any window width, times 2 for sharp screens, and never above the limit in the first rule. Count a hover zoom as part of the display size. With `object-cover` the photo must cover both the width and the height of its box, whether it is portrait or landscape; with `object-contain` it only has to fill the side that limits it. A photo used in several places is sized for the largest one.
 - The command for that, with ImageMagick: `magick original.webp -resize "<2 x width>x<2 x height>^" -strip -quality 90 -define webp:method=6 -define webp:use-sharp-yuv=1 photo.webp`. The `^` makes the photo cover the box; leave it out for `object-contain`. Example: a 250 x 200 px tile that zooms to 1.1 needs `550x440^`. `-strip` also removes the colour profile, so first convert a photo whose profile is not sRGB (`magick identify -verbose` shows it). Compare the result with the original at display size before replacing it.
 - Replaced originals stay in the Git history, in LFS. To show a photo larger than its file allows, restore the original and export it again with the command above; never enlarge the small file. Find the commit with `git log --follow -- <path>`, then run `git show <commit>:<path> | git lfs smudge > <folder outside the repository>/original.webp`.
-- `loading="lazy"` on every image below the first screen. Never on the hero, and not inside a moving strip: there the browser starts loading a photo only when it enters the strip, so it shows up blank (measured on the home page strip, 2026-12-14). Keep those photos small instead.
-- Set `width` and `height`, or give the container a fixed height or an aspect ratio, so that the page does not jump.
-- `alt` says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration. A photo that is the only content of a link says where the link goes.
+- Render every image with `components/Image/Image.jsx`, never a bare `<img>`. Inside framer-motion use `components/Image/MotionImage.jsx`, not `motion.img`. `Image` is lazy by default (`loading="lazy"`, `decoding="async"`), so an image below the first screen needs nothing extra.
+- The first visible image of a page, its hero, gets `isPageHero`: loaded at once, with high priority. Only one per page.
+- An image that moves into view gets `movesIntoView`, which turns lazy loading off: the browser starts loading a lazy photo only when it enters the screen, so one that slides in shows up blank (measured on the home page strip, 2026-12-14). That covers the home page strip and a carousel photo after the first slide. Keep those photos small instead.
+- The caller's `className` fixes the image's box before the file arrives, so the page does not jump: a height (`h-80`), `h-full` inside a box with a height, or an aspect ratio (`aspect-square` on the logo).
+- `alt` is required; in development `Image` throws without it. It says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration, such as a hero photo behind the page title. A photo that is the only content of a link says where the link goes: a property card uses the property's address. The data has no photo captions, so a property photo uses `getPropertyPhotoAlt(property, index)` from `Properties/propertyPhotoAlt.js` ("<address>, photo 2 of 10"); never guess what a photo shows.
 - Import images as modules. Never write a string path into `assets/`.
 - Load many large photos only when they are about to be seen.
 - A hero video is short, compressed and muted, and has a `poster` image. Video is not tracked by LFS, so ask the owner before adding one.
@@ -193,7 +195,7 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
-| Images | Very large originals in some galleries. Only the founder photo is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
+| Images | Very large originals in some galleries. Hero videos have no `poster` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
 ## Targets not met yet

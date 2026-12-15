@@ -1,4 +1,5 @@
 import sixImage from "../../assets/images/six.webp";
+import Image from "../Image/Image";
 
 const FounderMessage = () => {
   return (
@@ -8,13 +9,12 @@ const FounderMessage = () => {
           {/* Left: Image */}
           <div className="relative w-full frame-gold">
             <div className="overflow-hidden">
-              <img
+              <Image
                 src={sixImage}
                 alt="Our founder, in a black shirt with his hands in his pockets"
                 width={923}
                 height={1384}
                 className="w-full h-[32rem] md:h-[36rem] lg:h-[42rem] object-contain object-center bg-black transition-transform duration-1000 hover:scale-[1.03]"
-                loading="lazy"
               />
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "../../../framerMotion";
+import { AnimatePresence } from "../../../framerMotion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -7,6 +7,8 @@ import {
   exclusiveListingPath,
 } from "../../../router/routes";
 import { exclusiveProperties } from "../PropertiesArray/exclusiveListings";
+import MotionImage from "../../Image/MotionImage";
+import { getPropertyPhotoAlt } from "../propertyPhotoAlt";
 
 const ExclusiveListings = () => {
   const leeProperties = exclusiveProperties["lee"] || [];
@@ -44,10 +46,11 @@ const ExclusiveListings = () => {
   }) => (
     <div className="relative h-80 w-full overflow-hidden">
       <AnimatePresence initial={false} custom={direction}>
-        <motion.img
+        <MotionImage
           key={currentIndex}
           src={property.images[currentIndex]}
-          alt={property.address}
+          alt={getPropertyPhotoAlt(property, currentIndex)}
+          movesIntoView={direction !== 0}
           custom={direction}
           variants={slideVariants}
           initial="enter"

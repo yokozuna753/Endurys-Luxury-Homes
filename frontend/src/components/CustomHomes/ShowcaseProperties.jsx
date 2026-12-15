@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { propertiesObj } from "../Properties/PropertiesArray/properties";
 import { useNavigate } from "react-router-dom";
+import Image from "../Image/Image";
 
 export default function ShowcaseProperties() {
 
@@ -24,7 +25,7 @@ return (
           {properties.map((property) => (
             <div key={property.id} className="group flex flex-col items-center text-center">
               <NavLink to={`/properties/${property.location === "miami-dade" ? "miami-dade/miami-dade" : "pinecrest/pinecrest"}/${property.id}`}>
-              <img
+              <Image
                 src={property.images[0]}
                 alt={property.address}
                 className="w-full h-80 object-cover mb-6 hover:cursor-pointer group-hover:scale-[1.03] transition-transform duration-1000 ease-out"

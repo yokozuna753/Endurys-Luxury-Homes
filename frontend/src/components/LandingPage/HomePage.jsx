@@ -8,6 +8,7 @@ import ContactForm from "../ContactForm/ContactForm";
 import Footer from "../Footer/Footer";
 import "../../index.css";
 import FounderMessage from "./FounderMessage";
+import Image from "../Image/Image";
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -21,9 +22,10 @@ const HomePage = () => {
       >
         {/* Background Image */}
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
+          <Image
             src={pool6290}
-            alt="Luxury Home"
+            alt=""
+            isPageHero
             className="w-full h-full object-cover object-[47%] lg:object-[59%] animate-kenburns"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/10 to-transparent"></div>

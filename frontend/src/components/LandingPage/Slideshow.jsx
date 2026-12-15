@@ -5,6 +5,7 @@ import img3 from "../../assets/images/three.webp";
 import img4 from "../../assets/images/four.webp";
 import img5 from "../../assets/images/five.webp";
 import { usePrefersReducedMotion } from "../../reducedMotion";
+import Image from "../Image/Image";
 
 const slides = [
   {
@@ -45,10 +46,10 @@ function SlideGroup({ groupRef, isCopy = false }) {
           key={slide.image}
           className="shrink-0 w-[250px] h-[200px] mr-5 overflow-hidden relative ring-1 ring-white/10 hover:ring-gold/60 transition-shadow duration-500 group"
         >
-          {/* Not lazy: a lazy photo is still blank when the moving strip brings it into view */}
-          <img
+          <Image
             src={slide.image}
             alt={isCopy ? "" : slide.alt}
+            movesIntoView
             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />

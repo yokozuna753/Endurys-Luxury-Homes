@@ -1,4 +1,5 @@
 import logo from "../../assets/images/logo.webp";
+import Image from "../Image/Image";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -10,7 +11,12 @@ const Footer = () => {
           <div className="gap-12">
             <div className="flex flex-col items-center text-center">
               <div className="w-70 bg-transparent font-light">
-                <img src={logo} style={{ clipPath: "inset(1px 0 0 0)" }} />
+                <Image
+                  src={logo}
+                  alt="Endurys Luxury Homes"
+                  className="w-full aspect-square"
+                  style={{ clipPath: "inset(1px 0 0 0)" }}
+                />
               </div>
 
               <div className="space-y-2 text-gray-400 font-light tracking-[0.12em] mt-6">

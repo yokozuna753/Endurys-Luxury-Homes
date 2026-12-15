@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { livingRoom6290 } from "../../assets/Pinecrest/6290-images";
+import Image from "../Image/Image";
 
 const useScrollAnimation = (
   threshold = 0.1,
@@ -111,7 +112,7 @@ const About = () => {
           >
             <div className="frame-gold">
               <div className="card-media shadow-2xl">
-                <img
+                <Image
                   src={livingRoom6290}
                   alt="Luxury Interior"
                   className="w-full h-96 object-cover"

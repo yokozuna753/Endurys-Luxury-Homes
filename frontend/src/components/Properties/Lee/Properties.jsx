@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { exclusiveProperties } from "../PropertiesArray/exclusiveListings";
+import Image from "../../Image/Image";
 
 const Properties = () => {
   const leeProperties = exclusiveProperties.lee || [];
@@ -24,7 +25,7 @@ const Properties = () => {
                         to={`/properties/lee/lee/${property.id}`}
                         className="hover:cursor-pointer"
                       >
-                        <img
+                        <Image
                           src={property.images[0]}
                           className="w-full h-full object-cover"
                           alt={property.address}

@@ -2,6 +2,7 @@ import { pool6290 } from "../../assets/Pinecrest/6290-images";
 import { nightShot9669 } from "../../assets/Miami-Dade/9669-images";
 import { poolNight11481 } from "../../assets/Miami-Dade/11481-images";
 import { NavLink } from "react-router-dom";
+import Image from "../Image/Image";
 
 const Projects = () => {
   return (
@@ -24,9 +25,9 @@ const Projects = () => {
           <div className="group cursor-pointer inner-spacing">
             <div className="card-media mb-6">
               <NavLink to={`/properties/pinecrest/pinecrest/4`}>
-                <img
+                <Image
                   src={pool6290}
-                  alt="Pinecrest Mansion"
+                  alt="Pinecrest Residence"
                   className="w-full h-72 object-cover hover:cursor-pointer"
                 />
               </NavLink>
@@ -45,9 +46,9 @@ const Projects = () => {
           <div className="group cursor-pointer inner-spacing">
             <div className="card-media mb-6">
               <NavLink to={`/properties/miami-dade/miami-dade/15`}>
-                <img
+                <Image
                   src={poolNight11481}
-                  alt="Contemporary Home"
+                  alt="Miami Modern Residence"
                   className="w-full h-72 object-cover"
                 />
               </NavLink>
@@ -64,9 +65,9 @@ const Projects = () => {
           <div className="group cursor-pointer">
             <div className="card-media mb-6">
               <NavLink to={`/properties/miami-dade/miami-dade/1`}>
-              <img
+              <Image
                 src={nightShot9669}
-                alt="Luxury Villa"
+                alt="Miami Luxury Home"
                 className="w-full h-72 object-cover"
                 />
                 </NavLink>

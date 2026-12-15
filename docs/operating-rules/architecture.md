@@ -90,7 +90,7 @@ What reads the data, and what does not:
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound`, `HeroVideo`, `LocationMap` and the detail page's `Maps`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound`, `HeroVideo`, `Image` and `MotionImage`, `LocationMap` and the detail page's `Maps`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|
@@ -147,7 +147,7 @@ There are two systems and one special case. Use the first unless you need draggi
    - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
    - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
    - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
-2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe. Import `motion` and `AnimatePresence` from `framerMotion.js`, never from `framer-motion` directly (see below). The unrendered Miami-Dade and Pinecrest `ExclusiveListings.jsx` still import `framer-motion` directly; they are scaffolding and load nowhere.
+2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `MotionImage` (`components/Image/MotionImage.jsx`, framer-motion's wrapper around `Image`), slide variants, and drag to swipe. Import `motion` and `AnimatePresence` from `framerMotion.js`, never from `framer-motion` directly (see below). The unrendered Miami-Dade and Pinecrest `ExclusiveListings.jsx` still import `framer-motion` directly; they are scaffolding and load nowhere.
 3. **Image strip**: `LandingPage/Slideshow.jsx`, with the `image-strip*` classes and the `stripLoop` keyframes in `index.css`.
    - The strip moves by exactly one group of slides and starts again. Copies of the group, hidden from screen readers, fill the rest. The component renders as many copies as the window width needs.
    - The loop time follows from the number of slides, so adding a slide does not change the speed. A change to the tile width or gap does; adjust `SECONDS_PER_SLIDE` with it.
@@ -162,6 +162,13 @@ With `prefers-reduced-motion` nothing moves by itself:
 - `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
 
 All three follow a change of the setting while the page is open.
+
+## Images
+
+- `components/Image/Image.jsx` renders every image on the site (#26). It is lazy by default. Props: `alt` (required; in development a missing one throws), `isPageHero` (the page's first visible image: eager, high priority; set on the home, custom homes, showcase and both detail page heroes) and `movesIntoView` (eager, for the home page strip and a carousel photo after the first slide). Every other prop goes to the `<img>`. The caller's `className` fixes the box.
+- `components/Image/MotionImage.jsx` is `motion.create(Image)`, for the carousels in both `Pictures.jsx` and `Lee/ExclusiveListings.jsx`. It imports framer-motion through `framerMotion.js`.
+- `Properties/propertyPhotoAlt.js` owns the alt text of a property photo: the address and "photo N of M".
+- The unrendered scaffolding (`WestCoast/`, the Miami-Dade and Pinecrest `ExclusiveListings.jsx`) and the commented-out card in `Pinecrest/Properties.jsx` still write `<img>` or `motion.img`.
 
 ## Maps
 
