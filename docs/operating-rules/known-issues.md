@@ -9,7 +9,7 @@ Run from `frontend/`.
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 190 packages added. 1 warning: `esbuild` has an install script |
-| `npm run build` | 0 | 2905 modules, **no warning**. Entry JS 292.67 kB (94.88 kB gzip). One chunk per page, the largest `HomePage` at 13.40 kB. Shared chunks: contact form libraries (EmailJS, libphonenumber-js, validator; Rollup names it `googleMaps-*` after one of its modules) 266.14 kB (77.70 kB gzip); `PlacesAutocomplete`, loaded only on first use of the address field, 150.36 kB (33.25 kB gzip); `framerMotion` with the shared photo helpers (Rollup names it `propertyPhotoAlt-*` after one of its modules), only on the detail pages and `/properties/lee`, 117.02 kB (38.85 kB gzip). CSS 53.53 kB (9.65 kB gzip) |
+| `npm run build` | 0 | 2906 modules, **no warning**. Entry JS 292.69 kB (94.88 kB gzip). One chunk per page, the largest `HomePage` at 13.41 kB. Shared chunks: contact form libraries (EmailJS, libphonenumber-js, validator; Rollup names it `useAddressSuggestions-*` after one of its modules) 267.10 kB (78.26 kB gzip); `PlacesAutocomplete`, loaded only on first use of the address field, 150.40 kB (33.28 kB gzip); `framerMotion` with the shared photo helpers (Rollup names it `propertyPhotoAlt-*` after one of its modules), only on the detail pages and `/properties/lee`, 117.02 kB (38.85 kB gzip). CSS 53.53 kB (9.65 kB gzip) |
 | `npm run lint` | 0 | **0 errors, 0 warnings** |
 | `npm audit` | 0 | **0 vulnerabilities** |
 

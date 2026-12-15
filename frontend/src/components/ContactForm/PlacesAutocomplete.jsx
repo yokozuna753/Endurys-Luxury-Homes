@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { addressFieldsFromPlace } from "../../googleMaps/googleMaps";
 import useGoogleMapsScript from "../../googleMaps/useGoogleMapsScript";
 
 const autocompleteOptions = {
@@ -6,13 +7,13 @@ const autocompleteOptions = {
   componentRestrictions: { country: "us" },
 };
 
-export default function PlacesAutocomplete({ inputRef, onPlaceSelected }) {
+export default function PlacesAutocomplete({ inputRef, onAddressSelected }) {
   const { isLoaded } = useGoogleMapsScript();
-  const onPlaceSelectedRef = useRef(onPlaceSelected);
+  const onAddressSelectedRef = useRef(onAddressSelected);
 
   useEffect(() => {
-    onPlaceSelectedRef.current = onPlaceSelected;
-  }, [onPlaceSelected]);
+    onAddressSelectedRef.current = onAddressSelected;
+  }, [onAddressSelected]);
 
   useEffect(() => {
     const input = inputRef.current;
@@ -23,7 +24,10 @@ export default function PlacesAutocomplete({ inputRef, onPlaceSelected }) {
     const { maps } = window.google;
     const autocomplete = new maps.places.Autocomplete(input, autocompleteOptions);
     autocomplete.addListener("place_changed", () => {
-      onPlaceSelectedRef.current(autocomplete.getPlace());
+      const addressFields = addressFieldsFromPlace(autocomplete.getPlace());
+      if (addressFields) {
+        onAddressSelectedRef.current(addressFields);
+      }
     });
 
     return () => {

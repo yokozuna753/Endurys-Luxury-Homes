@@ -5,6 +5,8 @@ import { parsePhoneNumber } from "libphonenumber-js";
 import { postcodeValidator } from "postcode-validator";
 import Footer from "../Footer/Footer";
 import LocationMap from "../LocationMap/LocationMap";
+import AddressAutocomplete from "../ContactForm/AddressAutocomplete";
+import useAddressSuggestions from "../ContactForm/useAddressSuggestions";
 
 const officeAddress = "7766 NW 46 ST, Doral, Florida, 33166";
 
@@ -24,6 +26,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const confirmationRef = useRef(null);
+  const addressSuggestions = useAddressSuggestions();
 
   useEffect(() => {
     if (!submitted) return;
@@ -37,6 +40,17 @@ export default function ContactPage() {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setErrors({ ...errors, [e.target.name]: "" });
+  };
+
+  const handleAddressSelected = (addressFields) => {
+    setFormData((currentData) => ({ ...currentData, ...addressFields }));
+    setErrors((currentErrors) => ({
+      ...currentErrors,
+      street: "",
+      city: "",
+      state: "",
+      zip: "",
+    }));
   };
 
   const validateForm = () => {
@@ -272,6 +286,7 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <input
+                  {...addressSuggestions.streetFieldProps}
                   type="text"
                   name="street"
                   alt="Street Address"
@@ -280,6 +295,11 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   className={`field-luxury ${errors.street ? "field-luxury-error" : ""}`}
+                />
+                <AddressAutocomplete
+                  inputRef={addressSuggestions.inputRef}
+                  requested={addressSuggestions.requested}
+                  onAddressSelected={handleAddressSelected}
                 />
                 {errors.street && (
                   <p className="text-red-500 text-sm mt-1">{errors.street}</p>
