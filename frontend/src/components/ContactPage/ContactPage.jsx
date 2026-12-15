@@ -6,6 +6,8 @@ import { postcodeValidator } from "postcode-validator";
 import Footer from "../Footer/Footer";
 import LocationMap from "../LocationMap/LocationMap";
 
+const officeAddress = "7766 NW 46 ST, Doral, Florida, 33166";
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     first_name: "",
@@ -168,12 +170,13 @@ export default function ContactPage() {
           <div className="space-y-4 text-gray-300 font-light tracking-wide">
             <p className="hover:text-[#c6a15b] transition-colors duration-300">📞 (305) 783-7710</p>
             <p className="hover:text-[#c6a15b] transition-colors duration-300">✉️ eespinosa@aedevelopmentplus.com</p>
-            <p className="hover:text-[#c6a15b] transition-colors duration-300">📍 7766 NW 46 ST, Doral, Florida, 33166</p>
+            <p className="hover:text-[#c6a15b] transition-colors duration-300">📍 {officeAddress}</p>
           </div>
 
           <LocationMap
-            address="7766 NW 46 ST, Doral, FL, 33166"
+            address={officeAddress}
             title="the Endurys Luxury Homes office"
+            showAddress={false}
             frameClassName="h-80"
           />
         </div>

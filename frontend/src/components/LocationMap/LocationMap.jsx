@@ -5,6 +5,7 @@ export default function LocationMap({
   address,
   title = address,
   frameClassName = "aspect-video",
+  showAddress = true,
 }) {
   if (!address) {
     return null;
@@ -28,8 +29,8 @@ export default function LocationMap({
           ></iframe>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-x-6 text-gray-300 font-light tracking-wide">
-        <p className="min-w-0 break-words">{address}</p>
+      <p className="text-gray-300 font-light tracking-wide break-words">
+        {showAddress && <span className="mr-6">{address}</span>}
         <a
           href={searchUrl}
           target="_blank"
@@ -39,7 +40,7 @@ export default function LocationMap({
           Open in Google Maps
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
-      </div>
+      </p>
     </div>
   );
 }

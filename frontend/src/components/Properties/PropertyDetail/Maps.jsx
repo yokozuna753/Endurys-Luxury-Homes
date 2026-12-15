@@ -11,7 +11,7 @@ export default function Maps({ property }) {
         </div>
 
         <div className="flex flex-col items-center justify-center mt-8">
-          <div className="w-full max-w-5xl px-4">
+          <div className="w-full max-w-5xl px-4 text-center">
             <LocationMap address={property?.address} />
           </div>
         </div>
