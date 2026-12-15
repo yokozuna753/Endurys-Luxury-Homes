@@ -19,7 +19,7 @@ Each dependency change is its own issue and its own commit, so that it can be re
 3. When the problem is in a package that another one brings in, update the one that brings it in. If it has no fixed release, use an `overrides` entry in `frontend/package.json`, and file an issue that says when to remove it.
 4. Never run `npm audit fix --force`. It installs new major versions without asking. Plain `npm audit fix` changes many packages at once, so it is never a side effect of another change.
 5. Do not follow a suggestion to downgrade a package without reading why.
-6. A pull request from Dependabot or another bot is handled the same way. Never merge it on its own say-so, because a merge to `main` deploys the site.
+6. A pull request from Dependabot or another bot is handled the same way. Never merge it on its own say-so, because a merge puts it on `main`, and `main` goes live at the next publish.
 
 ## Remove a package
 

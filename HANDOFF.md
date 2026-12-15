@@ -8,7 +8,7 @@ Keep this section short and true today. Replace old lines, do not add to them.
 
 **Live**
 
-- https://endurysluxuryhomes.com, served through Cloudflare. A push or merge to `main` deploys it automatically, so `main` is what visitors see.
+- https://endurysluxuryhomes.com, served through Cloudflare Pages. Automatic production deployments are off, by the owner's choice. A merge to `main` only queues a deployment; the orchestrator publishes it (`docs/operating-rules/github-workflow.md`, rule 14). So `main` can be ahead of the live site. Batch 1 is live since 2026-12-15.
 - 8 properties: 6 regular (Miami-Dade 4, Pinecrest 2) and 2 exclusive (Lee 1, Pinecrest 1).
 - The West Coast area has no route. It is unfinished scaffolding (`docs/operating-rules/patterns.md`, "Unfinished scaffolding").
 
@@ -18,8 +18,8 @@ Keep this section short and true today. Replace old lines, do not add to them.
 
 **In progress**
 
-- Batch 1 is live since 2026-12-15 (pull request #60). Still to check on the live site: that the maps show, and that the contact form still works (a real send needs the owner's yes).
-- `hotfix/2026-12-15-home-reveal`: docs only, after a reported blank About section turned out to be a test artifact (log below). It can go in with the next batch.
+- No open batch. Batch 1 (pull request #60) is merged and published.
+- Batch 1: check on the live site what could not be checked locally, if not done yet: that the maps show, and that the contact form still works (a real send needs the owner's yes).
 - The pending list is on GitHub: pinned issue #7, "Pending fixes and improvements".
 
 **Waiting for the owner**
@@ -46,7 +46,14 @@ Template:
 - Issues: none (no site change)
 - Changed: docs only. `patterns.md` ("Targets not met yet") says how screenshots are taken: the page in front, instant scrolling. `edge-cases.md` has the incident.
 - Checked: the headless probe showed "Legacy Built Since 2006" at opacity 0 on the live site, on the batch-1 build and on the pre-batch build alike. The probe's page was hidden (`visibilityState` "hidden", so no `IntersectionObserver` callbacks), and its smooth `scrollTo` never moved the page. With the page in front, the live site and both builds show the section (opacity 1, at 390 and 1440 px). Every route at 390 and 1440 px on a build with a placeholder key: 0 `scroll-animate` elements left at opacity 0. Two screenshots (`/properties/lee` at 390, "Page not found" at 1440) timed out in capture; the other width of each was measured. Build and lint exit 0.
-- Open: the About section's reveal depends on one `IntersectionObserver`. A visitor on a very short screen (568 by 270 px, a phone held sideways with its browser bars) sees the section blank, and so does a hidden or prerendered page or a print. This bug predates batch 1. It needs an issue for a batch, not a hotfix. The placeholder Maps key asked for in the hotfix brief was dropped: `<LoadScript>` waits for the Maps script with or without a key, so a placeholder changes nothing.
+- Open: the About section's reveal depends on one `IntersectionObserver`. A visitor on a very short screen (568 by 270 px, a phone held sideways with its browser bars) sees the section blank, and so does a hidden or prerendered page or a print. This bug predates batch 1. Filed as issue #66 for a batch. The placeholder Maps key asked for in the hotfix brief was dropped: `<LoadScript>` waits for the Maps script with or without a key, so a placeholder changes nothing.
+
+### 2026-12-15: batch 1 published, publishing is a separate step
+- Branch: docs/deploy-is-manual
+- Issues: none
+- Changed: batch 1 (pull request #60) was merged and then published. The orchestrator found through the Cloudflare Pages API that automatic production deployments are off: a merge to `main` only queues a production deployment, and other branches get preview builds. The owner decided to keep it that way. The rule pages now say so: the owner's OK on a local preview before the merge, the orchestrator publishes after it, and `main` can be ahead of the live site. Changed `AGENTS.md`, `docs/operating-rules/README.md`, `ai-sessions.md`, `github-workflow.md`, and the playbooks `hotfix.md` (check which commit is live; roll back through the API with the owner's yes), `dependencies.md` and `screens-and-text.md`. No application code changed.
+- Checked: no page claims that a merge or push to `main` publishes. Build and lint were not run, because no code changed.
+- Open: none.
 
 ### 2026-12-14: batch 1, home page slideshow and quick fixes
 - Branch: batch/2026-12-14-home-and-quick-fixes
@@ -66,7 +73,7 @@ Template:
 ### 2026-12-14: the CRM's working rules adopted
 - Branch: docs/agent-setup
 - Issues: none
-- Changed: the rule pages moved to `docs/operating-rules/` and were restructured after the owner's CRM project. Added session, pattern, workflow, security, sync, maintaining and edge-case pages, and playbooks for removing, hotfixes and dependencies. This file replaces the old status page. Recorded the owner's decisions: `main` deploys automatically, issues and batches, the orchestrator merges, unfinished code is scaffolding. The list of findings left the repository for GitHub issues. No application code changed.
+- Changed: the rule pages moved to `docs/operating-rules/` and were restructured after the owner's CRM project. Added session, pattern, workflow, security, sync, maintaining and edge-case pages, and playbooks for removing, hotfixes and dependencies. This file replaces the old status page. Recorded the owner's decisions: `main` deploys automatically (corrected on 2026-12-15: it does not, see that day's entry), issues and batches, the orchestrator merges, unfinished code is scaffolding. The list of findings left the repository for GitHub issues. No application code changed.
 - Checked: every path and link in the pages exists. Build and lint were not run again, because no code changed.
 - Open: the gaps against the target standards (TypeScript, tests, layout tests, automatic checks).
 
@@ -74,4 +81,4 @@ Template:
 - Branch: docs/agent-setup
 - Changed: added `AGENTS.md`, `CLAUDE.md`, `README.md` and the agent pages, now in `docs/operating-rules/`. No application code changed.
 - Checked: `npm ci` and `npm run build` exit 0. `npm run lint` exits 1 with 39 errors and 1 warning, all there before this change. No page was opened in a browser.
-- Open: whether a push to `main` deploys automatically. Answered by the owner the same day: it does.
+- Open: whether a push to `main` deploys automatically. Answered by the owner the same day: it does. Corrected on 2026-12-15: it does not. Automatic production deployments are off, and the orchestrator publishes after the merge.
