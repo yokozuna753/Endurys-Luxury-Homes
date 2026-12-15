@@ -41,6 +41,13 @@ Template:
 - Open: anything unfinished, skipped or waiting for the owner ("none" if nothing)
 ```
 
+### 2026-12-15: reported blank About section on the home page was a test artifact
+- Branch: hotfix/2026-12-15-home-reveal
+- Issues: none (no site change)
+- Changed: docs only. `patterns.md` ("Targets not met yet") says how screenshots are taken: the page in front, instant scrolling. `edge-cases.md` has the incident.
+- Checked: the headless probe showed "Legacy Built Since 2006" at opacity 0 on the live site, on the batch-1 build and on the pre-batch build alike. The probe's page was hidden (`visibilityState` "hidden", so no `IntersectionObserver` callbacks), and its smooth `scrollTo` never moved the page. With the page in front, the live site and both builds show the section (opacity 1, at 390 and 1440 px). Every route at 390 and 1440 px on a build with a placeholder key: 0 `scroll-animate` elements left at opacity 0. Two screenshots (`/properties/lee` at 390, "Page not found" at 1440) timed out in capture; the other width of each was measured. Build and lint exit 0.
+- Open: the About section's reveal depends on one `IntersectionObserver`. A visitor on a very short screen (568 by 270 px, a phone held sideways with its browser bars) sees the section blank, and so does a hidden or prerendered page or a print. This bug predates batch 1. Filed as issue #66 for a batch. The placeholder Maps key asked for in the hotfix brief was dropped: `<LoadScript>` waits for the Maps script with or without a key, so a placeholder changes nothing.
+
 ### 2026-12-15: batch 1 published, publishing is a separate step
 - Branch: docs/deploy-is-manual
 - Issues: none
