@@ -2,7 +2,14 @@
 
 How a finding becomes a change on the live site. The owner decided this on 2026-12-14. The remote is `origin`.
 
-A push or merge to `main` deploys https://endurysluxuryhomes.com automatically through Cloudflare. So `main` moves only when a whole batch is reviewed and checked. Rule, not yet enforced: nothing in this repository refuses a push to `main`, and no check runs on GitHub by itself.
+Cloudflare Pages builds https://endurysluxuryhomes.com from `main`, with automatic production deployments turned off. The owner decided on 2026-12-15 to keep it that way, so that nothing reaches visitors before the owner has seen it.
+
+- A push or merge to `main` does not publish. Cloudflare creates a production deployment for it that stays queued.
+- Publishing is a separate step. Only the orchestrator starts the queued deployment, through the Cloudflare Pages API (rule 14).
+- Every other branch gets a preview build by itself, at `<branch-with-dashes>.endurys-luxury-homes.pages.dev`.
+- So `main` can be ahead of the live site. What visitors see is the latest successful production deployment, not `main`.
+
+`main` still moves only when a whole batch is reviewed and checked, because the next publish takes all of it. Rule, not yet enforced: nothing in this repository refuses a push to `main`, and no check runs on GitHub by itself.
 
 ## Issues
 
@@ -18,7 +25,7 @@ A push or merge to `main` deploys https://endurysluxuryhomes.com automatically t
 
 4. **An issue says** what is wrong or wanted, where (page and file path), why it matters to a visitor or to the code, and how to tell that it is done. The repository is public, so never include a key value, a customer's details, or a way to misuse an open weakness (`security.md`, rule 9).
 
-5. **The checklist is issue #7,** "Pending fixes and improvements", pinned. Every open issue is listed there, and is ticked when its batch is merged.
+5. **The checklist is issue #7,** "Pending fixes and improvements", pinned. Every open issue is listed there, and is ticked when its batch is live.
 
 ## Batches
 
@@ -59,13 +66,13 @@ A push or merge to `main` deploys https://endurysluxuryhomes.com automatically t
 
     A new commit on the branch needs the check again.
 
-12. **The orchestrator merges the pull request.** The owner does not approve pull requests. An item that waits on the owner is taken out of the batch instead of holding it up. Merge at a time when the live check can follow at once.
+12. **The owner sees the batch first, then the orchestrator merges.** The orchestrator serves the exact head of the pull request on a local preview (`npm run build`, then `npm run preview`) and waits for the owner's OK, because the owner decides what visitors see. Then it merges the pull request. The owner does not approve pull requests on GitHub. An item that waits on the owner is taken out of the batch instead of holding it up. Merge at a time when the publish and the live check can follow at once.
 
 13. **Nobody pushes directly to `main` or force-pushes it.** Watch for commands that do it by accident: a plain `git push` while on `main`, `git push origin HEAD` from `main`, `git push --all` and `git push --mirror`.
 
 ## After the merge
 
-14. **Check the live site.** Wait for the deployment, then open the changed pages on https://endurysluxuryhomes.com in a fresh tab, at phone and desktop width. Confirm that the change is there, that the home page and one property page load, and that the browser console shows no new error. The site shows no version number, so seeing the change is the only proof that it is live.
+14. **Publish, then check the live site.** Only the orchestrator publishes, because only it holds the Cloudflare token, in the laptop's keyring and never in this repository. It starts the queued production deployment of the merge commit through the Cloudflare Pages API, and waits until Cloudflare reports that it succeeded. Then it opens the changed pages on https://endurysluxuryhomes.com in a fresh tab, at phone and desktop width. Confirm that the change is there, that the home page and one property page load, and that the browser console shows no new error. The site shows no version number, so seeing the change is the only proof that it is live.
 
 15. **If the live site is broken,** follow `playbooks/hotfix.md` at once.
 
@@ -75,4 +82,4 @@ A push or merge to `main` deploys https://endurysluxuryhomes.com automatically t
 
 - **`main` moved under an open batch** (a hotfix): merge it into the batch with `git merge origin/main`, then run the checks again. Do not rebase a pushed batch, because other agents may be working on it.
 - **An item fails late:** take it out with `git revert <commit>` on the batch branch. Its issue stays open.
-- **Dependabot or another bot opens a pull request:** treat it as an issue (`playbooks/dependencies.md`). Merging it deploys the site like any other merge.
+- **Dependabot or another bot opens a pull request:** treat it as an issue (`playbooks/dependencies.md`). Merging it puts it on `main`, so it goes live at the next publish like any other merge.

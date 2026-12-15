@@ -6,7 +6,7 @@ For every AI session and the subagents it starts. People can follow it too. Thes
 
 | Role | Does | Never does |
 | --- | --- | --- |
-| Orchestrator (Hermes) | Files issues, plans batches, briefs agents, pushes branches, opens pull requests, runs the final check, merges, checks the live site | Pushes to `main` directly |
+| Orchestrator (Hermes) | Files issues, plans batches, briefs agents, pushes branches, opens pull requests, runs the final check, shows the owner a local preview, merges, publishes the production deployment, checks the live site | Pushes to `main` directly |
 | Implementer agent | Makes one issue's change on the batch branch, checks it, commits, reports | Pushes, merges, or widens the task |
 | Review agent | Reads one item's diff and reports findings | Reviews its own work, or changes the code it reviews |
 | Owner | Supplies facts, decides questions, controls outside accounts | Does not need to approve pull requests |
