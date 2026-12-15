@@ -14,17 +14,16 @@ Keep this section short and true today. Replace old lines, do not add to them.
 
 **Baseline**
 
-- On the batch branch: the build passes, lint has 0 errors and 0 warnings, `npm audit` reports 0 advisories. Details in `docs/operating-rules/known-issues.md`. `main` still has the old numbers (39 lint errors, 19 or more advisories) until the batch is merged.
+- On `main`: the build passes, lint has 0 errors and 0 warnings, `npm audit` reports 0 advisories. Details in `docs/operating-rules/known-issues.md`.
 
 **In progress**
 
-- Open batch: batch 1, `batch/2026-12-14-home-and-quick-fixes`. All 13 issues are done and reviewed, the last two (#61, #30) added after the owner's first look at the preview. Next: the orchestrator's final check, the owner's OK on the preview, then the pull request and merge.
-- After the merge, check on the live site what could not be checked locally: that the maps show, and that the contact form still works (a real send needs the owner's yes).
+- Batch 1 is live since 2026-12-15 (pull request #60). Still to check on the live site: that the maps show, and that the contact form still works (a real send needs the owner's yes).
+- `hotfix/2026-12-15-home-reveal`: docs only, after a reported blank About section turned out to be a test artifact (log below). It can go in with the next batch.
 - The pending list is on GitHub: pinned issue #7, "Pending fixes and improvements".
 
 **Waiting for the owner**
 
-- The owner wants to see batch 1 on a local preview and say OK before it goes live.
 - The issues labelled `needs-owner`. The first ones ask for correct descriptions, amenities and numbers for several properties, and whether the Google Maps key and EmailJS are limited to the site's domain.
 
 ## Log
@@ -45,9 +44,9 @@ Template:
 ### 2026-12-15: reported blank About section on the home page was a test artifact
 - Branch: hotfix/2026-12-15-home-reveal
 - Issues: none (no site change)
-- Changed: docs only. `patterns.md` ("Targets not met yet") says how screenshots are taken: a placeholder Maps key, the page in front, instant scrolling. `edge-cases.md` has the incident.
+- Changed: docs only. `patterns.md` ("Targets not met yet") says how screenshots are taken: the page in front, instant scrolling. `edge-cases.md` has the incident.
 - Checked: the headless probe showed "Legacy Built Since 2006" at opacity 0 on the live site, on the batch-1 build and on the pre-batch build alike. The probe's page was hidden (`visibilityState` "hidden", so no `IntersectionObserver` callbacks), and its smooth `scrollTo` never moved the page. With the page in front, the live site and both builds show the section (opacity 1, at 390 and 1440 px). Every route at 390 and 1440 px on a build with a placeholder key: 0 `scroll-animate` elements left at opacity 0. Two screenshots (`/properties/lee` at 390, "Page not found" at 1440) timed out in capture; the other width of each was measured. Build and lint exit 0.
-- Open: the scroll reveal on the About section still depends on one `IntersectionObserver`: a hidden or prerendered page, or a print, shows the section blank. A candidate issue for a batch, not a hotfix.
+- Open: the About section's reveal depends on one `IntersectionObserver`. A visitor on a very short screen (568 by 270 px, a phone held sideways with its browser bars) sees the section blank, and so does a hidden or prerendered page or a print. This bug predates batch 1. It needs an issue for a batch, not a hotfix. The placeholder Maps key asked for in the hotfix brief was dropped: `<LoadScript>` waits for the Maps script with or without a key, so a placeholder changes nothing.
 
 ### 2026-12-14: batch 1, home page slideshow and quick fixes
 - Branch: batch/2026-12-14-home-and-quick-fixes
