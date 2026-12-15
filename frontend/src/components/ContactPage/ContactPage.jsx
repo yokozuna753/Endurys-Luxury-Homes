@@ -4,6 +4,11 @@ import validator from "validator";
 import { parsePhoneNumber } from "libphonenumber-js";
 import { postcodeValidator } from "postcode-validator";
 import Footer from "../Footer/Footer";
+import LocationMap from "../LocationMap/LocationMap";
+import AddressAutocomplete from "../ContactForm/AddressAutocomplete";
+import useAddressSuggestions from "../ContactForm/useAddressSuggestions";
+
+const officeAddress = "7766 NW 46 ST, Doral, Florida, 33166";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -21,6 +26,7 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const confirmationRef = useRef(null);
+  const addressSuggestions = useAddressSuggestions();
 
   useEffect(() => {
     if (!submitted) return;
@@ -31,17 +37,20 @@ export default function ContactPage() {
     confirmation.scrollIntoView({ block: "center" });
   }, [submitted]);
 
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
-
-  const googleMapsURL = apiKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodeURIComponent(
-        "7766 NW 46 ST, Doral, FL, 33166"
-      )}`
-    : "";
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setErrors({ ...errors, [e.target.name]: "" });
+  };
+
+  const handleAddressSelected = (addressFields) => {
+    setFormData((currentData) => ({ ...currentData, ...addressFields }));
+    setErrors((currentErrors) => ({
+      ...currentErrors,
+      street: "",
+      city: "",
+      state: "",
+      zip: "",
+    }));
   };
 
   const validateForm = () => {
@@ -175,19 +184,15 @@ export default function ContactPage() {
           <div className="space-y-4 text-gray-300 font-light tracking-wide">
             <p className="hover:text-[#c6a15b] transition-colors duration-300">📞 (305) 783-7710</p>
             <p className="hover:text-[#c6a15b] transition-colors duration-300">✉️ eespinosa@aedevelopmentplus.com</p>
-            <p className="hover:text-[#c6a15b] transition-colors duration-300">📍 7766 NW 46 ST, Doral, Florida, 33166</p>
+            <p className="hover:text-[#c6a15b] transition-colors duration-300">📍 {officeAddress}</p>
           </div>
 
-          <div className="w-full h-80 bg-[#131313] overflow-hidden ring-1 ring-white/10">
-            <iframe
-              className="w-full h-80 block"
-              src={googleMapsURL}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              style={{ border: 0 }}
-            ></iframe>
-          </div>
+          <LocationMap
+            address={officeAddress}
+            title="the Endurys Luxury Homes office"
+            showAddress={false}
+            frameClassName="h-80"
+          />
         </div>
 
         {/* RIGHT COLUMN (EMAILJS FORM) */}
@@ -281,6 +286,7 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <input
+                  {...addressSuggestions.streetFieldProps}
                   type="text"
                   name="street"
                   alt="Street Address"
@@ -289,6 +295,11 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   className={`field-luxury ${errors.street ? "field-luxury-error" : ""}`}
+                />
+                <AddressAutocomplete
+                  inputRef={addressSuggestions.inputRef}
+                  requested={addressSuggestions.requested}
+                  onAddressSelected={handleAddressSelected}
                 />
                 {errors.street && (
                   <p className="text-red-500 text-sm mt-1">{errors.street}</p>

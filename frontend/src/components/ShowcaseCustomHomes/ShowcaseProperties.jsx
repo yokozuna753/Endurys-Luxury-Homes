@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { exclusiveProperties } from "../Properties/PropertiesArray/exclusiveListings";
 import { propertiesObj } from "../Properties/PropertiesArray/properties";
+import Image from "../Image/Image";
 
 export default function ShowcaseProperties() {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ export default function ShowcaseProperties() {
                 className="group flex flex-col items-center text-center"
               >
                 <NavLink to={propertyRoute}>
-                  <img
+                  <Image
                     src={property.images[0]}
                     alt={property.address}
                     className="w-full h-80 object-cover mb-6 hover:cursor-pointer group-hover:scale-[1.03] transition-transform duration-1000 ease-out"

@@ -1,4 +1,5 @@
 import vid10801house from "../../../assets/Pinecrest/video/10801-pinecrest.mp4";
+import poster10801house from "../../../assets/Pinecrest/video/10801-pinecrest-poster.webp";
 import { useNavigate } from "react-router-dom";
 import HeroVideo from "../../HeroVideo/HeroVideo";
 
@@ -10,7 +11,7 @@ const TopMedia = () => {
       {/* Hero Section with Video Background */}
       <section className="relative h-screen overflow-hidden">
         {/* Background video */}
-        <HeroVideo src={vid10801house} stillFrameSeconds={4} />
+        <HeroVideo src={vid10801house} poster={poster10801house} />
 
         {/* Overlay for depth & readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80"></div>
@@ -21,7 +22,7 @@ const TopMedia = () => {
             OUR PROPERTIES
           </h1>
           <div className="gold-rule animate-rule-grow mb-8"></div>
-          <h2 className="scroll-animate animate-fade-in-up delay-500 text-4xl md:text-5xl font-light text-[#dfc08a] tracking-[0.2em]">
+          <h2 className="animate-fade-in-up delay-500 text-4xl md:text-5xl font-light text-[#dfc08a] tracking-[0.2em]">
             PINECREST
           </h2>
         </div>

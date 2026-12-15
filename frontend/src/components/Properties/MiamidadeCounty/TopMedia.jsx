@@ -1,4 +1,5 @@
 import vid6290house from "../../../assets/Miami-Dade/video/6290-miami-dade.mp4";
+import poster6290house from "../../../assets/Miami-Dade/video/6290-miami-dade-poster.webp";
 import { useNavigate } from "react-router-dom";
 import HeroVideo from "../../HeroVideo/HeroVideo";
 
@@ -10,7 +11,7 @@ const TopMedia = () => {
       {/* Hero Section with Video Background */}
       <section className="relative h-screen overflow-hidden">
         {/* Background video */}
-        <HeroVideo src={vid6290house} stillFrameSeconds={3} />
+        <HeroVideo src={vid6290house} poster={poster6290house} />
 
         {/* Overlay for depth & readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80"></div>
@@ -21,7 +22,7 @@ const TopMedia = () => {
             OUR PROPERTIES
           </h1>
           <div className="gold-rule animate-rule-grow mb-8"></div>
-          <h2 className="scroll-animate animate-fade-in-up delay-500 text-4xl md:text-5xl font-light text-[#dfc08a] tracking-[0.2em]">
+          <h2 className="animate-fade-in-up delay-500 text-4xl md:text-5xl font-light text-[#dfc08a] tracking-[0.2em]">
             MIAMI-DADE COUNTY
           </h2>
         </div>

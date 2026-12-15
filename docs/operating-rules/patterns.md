@@ -66,7 +66,7 @@ Do not add another copy. Merge existing copies only under an issue, with every a
 ## Links that leave the screen
 
 - A link to another website, a document or a map opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and tells screen readers "(opens in a new tab)". The visitor keeps their place on the site.
-- A link inside the site stays in the same tab and goes through the router. `<a href="/...">` reloads the whole site, the Maps script included.
+- A link inside the site stays in the same tab and goes through the router. `<a href="/...">` reloads the whole site.
 - A phone number is a `tel:` link and an email address a `mailto:` link, in the same tab. On a phone, calling is the main thing a visitor wants to do.
 - Never link to a page that does not exist. An unknown URL shows the "Page not found" page (`components/NotFound/NotFound.jsx`), which is a dead end for someone who followed our own link.
 
@@ -119,19 +119,26 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 - Size a photo for the largest place it is displayed, at any window width, times 2 for sharp screens, and never above the limit in the first rule. Count a hover zoom as part of the display size. With `object-cover` the photo must cover both the width and the height of its box, whether it is portrait or landscape; with `object-contain` it only has to fill the side that limits it. A photo used in several places is sized for the largest one.
 - The command for that, with ImageMagick: `magick original.webp -resize "<2 x width>x<2 x height>^" -strip -quality 90 -define webp:method=6 -define webp:use-sharp-yuv=1 photo.webp`. The `^` makes the photo cover the box; leave it out for `object-contain`. Example: a 250 x 200 px tile that zooms to 1.1 needs `550x440^`. `-strip` also removes the colour profile, so first convert a photo whose profile is not sRGB (`magick identify -verbose` shows it). Compare the result with the original at display size before replacing it.
 - Replaced originals stay in the Git history, in LFS. To show a photo larger than its file allows, restore the original and export it again with the command above; never enlarge the small file. Find the commit with `git log --follow -- <path>`, then run `git show <commit>:<path> | git lfs smudge > <folder outside the repository>/original.webp`.
-- `loading="lazy"` on every image below the first screen. Never on the hero, and not inside a moving strip: there the browser starts loading a photo only when it enters the strip, so it shows up blank (measured on the home page strip, 2026-12-14). Keep those photos small instead.
-- Set `width` and `height`, or give the container a fixed height or an aspect ratio, so that the page does not jump.
-- `alt` says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration. A photo that is the only content of a link says where the link goes.
+- Render every image with `components/Image/Image.jsx`, never a bare `<img>`. Inside framer-motion use `components/Image/MotionImage.jsx`, not `motion.img`. `Image` is lazy by default (`loading="lazy"`, `decoding="async"`), so an image below the first screen needs nothing extra.
+- The first visible image of a page gets `isPageHero`: loaded at once, with high priority. Only one per page. That is the hero photo, or, on a page that opens with a list of cards, the first card's photo (`isPageHero` on index 0). A card list further down a page never gets it.
+- An image that moves into view gets `movesIntoView`, which turns lazy loading off: the browser starts loading a lazy photo only when it enters the screen, so one that slides in shows up blank (measured on the home page strip, 2026-12-14). That covers the home page strip and a carousel photo after the first slide. Keep those photos small instead.
+- The caller's `className` fixes the image's box before the file arrives, so the page does not jump: a height (`h-80`), `h-full` inside a box with a height, or an aspect ratio (`aspect-square` on the logo).
+- `alt` is required; in development `Image` throws without it. It says what the photo shows ("Pool and rear terrace at dusk"), not "Property". Use `alt=""` only for decoration, such as a hero photo behind the page title. A photo that is the only content of a link says where the link goes: a property card uses the property's address. The data has no photo captions, so a property photo uses `getPropertyPhotoAlt(property, index)` from `Properties/propertyPhotoAlt.js` ("<address>, photo 2 of 10"); never guess what a photo shows.
+- Property photos (`assets/<Area>/<address>-images/`) have one cap: `-resize "1920x1920>"`. The largest place they appear is the detail page hero, the full window width and 90% of its height with `object-cover`, which times 2 is above the 1920 px limit at any desktop width; the same file also fills the carousel, cards and the gallery. The `>` never enlarges a smaller photo. Export each photo from its original with the rest of the command above; keep the file already in the repository if the export comes out larger and the file already fits the cap.
 - Import images as modules. Never write a string path into `assets/`.
-- Load many large photos only when they are about to be seen.
-- A hero video is short, compressed and muted, and has a `poster` image. Video is not tracked by LFS, so ask the owner before adding one.
+- Load many large photos only when they are about to be seen. The photo carousel loads the photo it shows and, once that has loaded, fetches only the next and the previous one with `components/Image/preloadImage.js`; the "all images" gallery relies on `Image`'s lazy loading.
+- A hero video plays through `components/HeroVideo/HeroVideo.jsx` with a `poster`: the picture shown until the video plays. With reduced motion, or when the browser has Save-Data on, `HeroVideo` renders only the poster, through `Image` with `isPageHero`, and no `<video>`, so the browser requests no video bytes.
+- A hero video is muted, so it has no sound track. Compress it with `ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -an -movflags +faststart video.mp4`. Keep its length, frame rate and size; never enlarge it, and scale one wider than 1280 px down with `-vf "scale='min(1280,iw)':-2"`. CRF 32 is the highest value at which frames compared with the original at 1440 px showed no banding or blocks in sky and water (2026-12-15: both hero videos 41.7 MB -> 13.3 MB); CRF 33 began to smear the pool tiles. `+faststart` lets playback start before the whole file arrives.
+- The poster is the video frame at a second that shows a clear picture, because a video can start in black. It sits next to the video as `<video name>-poster.webp`, imported as a module: take the frame from the original, scaled by the same rule as the video so that it is never wider than 1280 px (`ffmpeg -i original.mp4 -ss <second> -frames:v 1 -vf "scale='min(1280,iw)':-2" frame.png`; the original has no compression marks), then run the image command above with `-resize "1920x1920>"`. The poster then has exactly the video's size, so poster and video fill the `object-cover` hero the same way; the `>` only shrinks, so the poster never passes the 1920 px cap, whatever the source.
+- Replace a video at its path instead of adding a copy. Videos stay in normal Git history, not LFS: the owner decided this on 2026-12-15, because a compressed hero video is about 7 MB, LFS would not shrink the history that already holds the old files, and every Cloudflare build would spend LFS bandwidth. Ask the owner before adding a new video. The uncompressed originals of both hero videos are in the Git history before the #25 commit; export again from them (`git log --follow -- <path>`, then `git show <commit>:<path> > <folder outside the repository>/original.mp4`), never from the compressed file.
 
 ## Motion
 
 - Prefer the CSS classes in `index.css`. They already stop for `prefers-reduced-motion`.
-- framer-motion stops too, through `reducedMotion.js`, so its animations need nothing extra. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
+- Content is visible by default. An on-load fade-in is an `animate-fade-in-*` class, with a `delay-*` class for a stagger; its `both` fill keeps it hidden only during the delay. A fade-in when something scrolls into view uses `useReveal` from `reveal.js`: `const [revealRef, revealClassName] = useReveal();`, put `revealRef` on the element that triggers it, and ``className={`delay-200 ${revealClassName("animate-fade-in-left")}`}`` on each element that fades in. Every element that shares one ref fades in together, staggered by its delay, as soon as any part of the ref's element is on screen. The hook adds the hidden start state (`scroll-animate`) only when the fade-in is sure to run, so a hidden or printed page, reduced motion and a browser without `IntersectionObserver` show the content at once; so does an element already on screen or above it when the page opens. Never write `scroll-animate` by hand, and give the hook no threshold or margin.
+- framer-motion stops too, through `framerMotion.js`, so its animations need nothing extra. Import `motion` and `AnimatePresence` from that file, not from `framer-motion`. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
 - `requestAnimationFrame` and other JavaScript movement do not stop by themselves. Check `usePrefersReducedMotion` from `reducedMotion.js` before starting a loop. framer-motion's own `useReducedMotion` misses a change made while the page is open.
-- Play a hero video with `HeroVideo`, and choose a `stillFrameSeconds` that shows a clear picture.
+- Play a hero video with `HeroVideo` and give it a `poster` ("Images and video"). With reduced motion it shows only the poster.
 - With reduced motion everything is still visible and usable; only the movement goes. Autoplaying video counts as motion.
 - Motion never delays content the visitor came for.
 
@@ -172,7 +179,7 @@ Never delete it and never ship it as it is. Each piece needs an issue that decid
 
 ## Git and images
 
-- LFS tracks `*.png`, `*.webp`, `*.jpg` and `*.jpeg` inside `frontend/`, lower-case extensions only. Other formats, such as `.avif`, `.gif` and `.mp4`, go into normal Git history. Do not add them without the owner's agreement.
+- LFS tracks `*.png`, `*.webp`, `*.jpg` and `*.jpeg` inside `frontend/`, lower-case extensions only. Other formats, such as `.avif`, `.gif` and `.mp4`, go into normal Git history; for `.mp4` that is the owner's decision of 2026-12-15 ("Images and video"). Do not add them without the owner's agreement.
 - Read `git status` before every commit. The two `.gitignore` files cover `.env` files, `node_modules`, `dist` and `.DS_Store`, not a stray screenshot or note.
 
 ## Where the code does not follow this yet
@@ -189,11 +196,10 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Links | The navbar logo is `<a href="/">`. The phone number is plain text. `/privacy` and `/terms` do not exist |
 | Back links | No property page has one |
 | Dialogs | The photo gallery does not close with Escape and does not hold the focus |
-| Errors | Both contact forms use `alert`. Every page waits for the Maps script. A page that fails to draw shows no message |
+| Errors | Both contact forms use `alert` |
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
-| Images | Very large originals in some galleries. Only the founder photo is lazy. Some have no `alt` or a generic one. Hero videos have no `poster` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
 ## Targets not met yet

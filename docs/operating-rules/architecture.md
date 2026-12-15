@@ -6,9 +6,13 @@ Paths are relative to `frontend/src/` unless they start with `frontend/`.
 ## Startup
 
 1. `frontend/index.html` loads the Google Fonts and `main.jsx`.
-2. `main.jsx` wraps the whole app in `<LoadScript>` (Google Maps, `places` library), then renders the router.
-3. `LoadScript` shows "Loading..." until the Maps script has loaded. No page renders before that.
-4. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
+2. `main.jsx` renders the router at once. Nothing waits for the Google Maps script ("Maps").
+3. `router/index.jsx` defines every route. `router/Layout.jsx` wraps them all. `router/routes.js` holds the paths that routes and links share: home, showcase, contact and the exclusive listings. It imports no components, so any component can import it without a cycle.
+4. Every page loads lazily, as its own chunk (#27). Each route has `lazy: lazyPage(() => import("<page file>"))` instead of `element`; `lazyPage` in `router/index.jsx` is the one helper for this. The entry chunk holds React, the router, the layout and the navbar.
+   - On the first page of a visit, `LoadingLayout` from `router/Layout.jsx` shows the navbar and `router/PageLoading.jsx` (a "Loading" line, no footer) until the page's chunk arrives. Later links keep the current page on screen until the next one is ready, so they show no loading screen.
+   - `LoadingLayout` has no `ScrollRestoration` on purpose: mounted under the short loading screen, it would restore a reload's position there and lose it.
+   - A page whose chunk fails to load (for example, after a deploy removed the old file names), or that throws while drawing, shows `router/PageError.jsx` inside the layout: a plain message, a Reload button and a Home link that loads the site afresh. The `ErrorBoundary` sits on the pathless route that groups all pages.
+   - framer-motion is only in the chunks of the pages that use it, and the Places autocomplete only in its own chunk ("Maps").
 
 ## Routes
 
@@ -34,11 +38,11 @@ Notes:
 - `PropertyDetail` reads only `:area` and `:id`. `PropertyDetail` and `ExclusiveProperty` render `NotFound` for an unknown area or id.
 - `/properties/:county/exclusive-listings/:id` and `/properties/<area>/:area/:id` score equally in react-router. The first one listed wins, so keep the exclusive route above the others.
 - `NotFound` keeps the visited URL in the address bar. The host answers 200 for every path, so the component renders its own `noindex` tag and page title. React removes both when the visitor moves on.
-- The `westcoast` routes are commented out in `router/index.jsx`.
+- The `westcoast` routes are commented out in `router/index.jsx`. To enable one, give it a `lazy` entry like the others, not `element`.
 
 ## Layout, navbar, footer
 
-- `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`.
+- `router/Layout.jsx` renders `NavBar`, then `<main className="pt-16 overflow-x-hidden">` with the page and `ScrollRestoration`. `LoadingLayout` in the same file uses the same frame (`PageFrame`) around the loading screen.
 - A page opened by a link, a typed URL or the logo starts at the top; Back, Forward and a reload return to the old position. The last lines of `router/index.jsx` make that work for full page loads. Check it again after each react-router update.
 - `pt-16` makes room for the fixed 64 px navbar.
 - `overflow-x-hidden` hides sideways overflow. Content can be cut off without a scrollbar showing it.
@@ -78,19 +82,19 @@ What reads the data, and what does not:
 
 ## Detail page
 
-`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading or address, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps`, `ContactForm`, `Footer`.
+`PropertyDetail.jsx` renders, in order: `TopMedia` (first image, status chip, address, area), `Description` (heading or address, price, beds, baths, size, text), `Amenities`, `Pictures`, `Maps` (the "Location" heading and `LocationMap`), `ContactForm`, `Footer`.
 
 - `Properties/propertyHeading.js` owns the rule for the heading: the property's `heading`, or its full `address` when there is none. Both `Description.jsx` copies call it.
 - `Amenities.jsx` shows one fixed list for every property. It ignores the `property` prop. It is unfinished scaffolding (`patterns.md`).
-- `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image.
+- `Pictures.jsx` is a swipeable carousel. A click opens a modal with every image. The carousel loads the photo it shows, then fetches the next and the previous one (`components/Image/preloadImage.js`); the modal's photos load lazily as they scroll into view.
 
 ## Duplicated components
 
-Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound` and `HeroVideo`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
+Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `ContactForm`, `NotFound`, `HeroVideo`, `Image` and `MotionImage`, `LocationMap` and the detail page's `Maps`. Use the canonical file as the model. Do not merge duplicates as a side effect of another task; that is its own issue (`patterns.md`, "One shared component per kind of UI").
 
 | Component | Copies | Canonical |
 |---|---|---|
-| Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`, `Maps`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there |
+| Detail page parts (`TopMedia`, `Description`, `Amenities`, `Pictures`) | `Properties/PropertyDetail/`, `Properties/ExclusiveProperties/ExclusiveProperty/` | `PropertyDetail/`. Almost every link points there. `ExclusiveProperty` already uses `PropertyDetail/Maps.jsx` |
 | Area `TopMedia` (video hero) | `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Pinecrest/TopMedia.jsx`. `MiamidadeCounty/` is equivalent; `WestCoast/` is an old draft |
 | Image-hero `TopMedia` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/TopMedia.jsx` |
 | Area `Properties` (cards) | `Lee/`, `MiamidadeCounty/`, `Pinecrest/`, `WestCoast/` | `Lee/Properties.jsx`. It is the only one that reads the data |
@@ -98,7 +102,7 @@ Nothing here is shared, except `NavBar` and its `NavDropdown`, `Footer`, `Contac
 | `ShowcaseProperties` | `CustomHomes/`, `ShowcaseCustomHomes/` | `ShowcaseCustomHomes/ShowcaseProperties.jsx`. It covers all areas and exclusives |
 | `Description` | `CustomHomes/`, detail pages | Unrelated despite the name |
 | `Footer` | `components/Footer/`, `Properties/WestCoast/` | `components/Footer/Footer.jsx` |
-| Contact form | `ContactForm/ContactForm.jsx`, inside `ContactPage/ContactPage.jsx` | `ContactForm.jsx`. It has autocomplete. Apply field or validation changes to both |
+| Contact form | `ContactForm/ContactForm.jsx`, inside `ContactPage/ContactPage.jsx` | `ContactForm.jsx`. Both have address autocomplete through the same hook and component. Apply field or validation changes to both |
 
 `Properties/WestCoast/` is not routed. It holds placeholder content and another company's legal text. It is unfinished scaffolding: do not enable it as it is, and do not delete it without an issue that decides so.
 
@@ -140,10 +144,10 @@ Usual section heading: `text-4xl md:text-6xl font-light tracking-[...]`, with a 
 There are two systems and one special case. Use the first unless you need dragging or exit animations.
 
 1. **CSS classes** in `index.css`: `animate-fade-in-up`, `-left`, `-right`, `animate-track-in` (hero titles), `animate-rule-grow`, `animate-kenburns` (hero images), `animate-float`.
-   - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
-   - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
+   - The `animate-fade-in-*` classes fill `both`: with a `delay-*` class the element stays at the start state, hidden, until its delay ends. The hero texts use them on page load.
+   - Scroll reveals go through `useReveal` in `reveal.js`, used by `LandingPage/About.jsx`. It returns a ref and `revealClassName(animationClass)`. While the reveal waits, the class is `scroll-animate` (opacity 0); once any part of the ref's element is on screen, it is the animation class. It sets `scroll-animate` only while the browser has `IntersectionObserver`, the page is in front, reduced motion is off and the element is still below the screen, and follows a change of either setting. `@media print` in `index.css` stops every animation and shows `scroll-animate` elements.
    - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
-2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `motion.img`, slide variants, and drag to swipe.
+2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `MotionImage` (`components/Image/MotionImage.jsx`, framer-motion's wrapper around `Image`), slide variants, and drag to swipe. Import `motion` and `AnimatePresence` from `framerMotion.js`, never from `framer-motion` directly (see below). The unrendered Miami-Dade and Pinecrest `ExclusiveListings.jsx` still import `framer-motion` directly; they are scaffolding and load nowhere.
 3. **Image strip**: `LandingPage/Slideshow.jsx`, with the `image-strip*` classes and the `stripLoop` keyframes in `index.css`.
    - The strip moves by exactly one group of slides and starts again. Copies of the group, hidden from screen readers, fill the rest. The component renders as many copies as the window width needs.
    - The loop time follows from the number of slides, so adding a slide does not change the speed. A change to the tile width or gap does; adjust `SECONDS_PER_SLIDE` with it.
@@ -152,18 +156,28 @@ There are two systems and one special case. Use the first unless you need draggi
 
 With `prefers-reduced-motion` nothing moves by itself:
 
-- The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling.
-- `reducedMotion.js` stops framer-motion for the whole app; `main.jsx` starts it. Photos still change, without sliding. The file also has the hook `usePrefersReducedMotion`.
-- `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
+- The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling, and clears the transition delay that Tailwind's `delay-*` classes add.
+- `useReveal` sets no hidden start state, so scroll reveals show at once.
+- `framerMotion.js` stops framer-motion (`MotionGlobalConfig.skipAnimations`) as soon as it is first imported, before any component that uses it can animate, and follows a change of the setting. Photos still change, without sliding. It re-exports `motion` and `AnimatePresence`, so framer-motion loads only with the pages that use it.
+- `reducedMotion.js` has no framer-motion. It owns the media query and the hook `usePrefersReducedMotion`.
+- `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, props `src` (the video) and `poster` (a `.webp` frame of it). With reduced motion it shows only the poster, through `Image` as the page hero, and renders no `<video>`, so no video bytes are requested. It does the same when the browser has Save-Data on: `saveData.js` owns `usePrefersSaveData`, which reads `navigator.connection.saveData` (Chromium browsers only; elsewhere it reads as off) and follows its `change` event. The posters are the frames at 3 s (Miami-Dade) and 4 s (Pinecrest), the seconds the earlier still frame used.
 
-All three follow a change of the setting while the page is open.
+All of these follow a change of the setting while the page is open.
+
+## Images
+
+- `components/Image/Image.jsx` renders every image on the site (#26). It is lazy by default. Props: `alt` (required; in development a missing one throws), `isPageHero` (the page's first visible image: eager, high priority; set on the home, custom homes, showcase and both detail page heroes and on `HeroVideo`'s poster when it replaces the video, and on the first card of the lists that open the all-exclusive-listings and Lee pages) and `movesIntoView` (eager, for the home page strip and a carousel photo after the first slide). Every other prop goes to the `<img>`. The caller's `className` fixes the box.
+- `components/Image/MotionImage.jsx` is `motion.create(Image)`, for the carousels in both `Pictures.jsx` and `Lee/ExclusiveListings.jsx`. It imports framer-motion through `framerMotion.js`.
+- `Properties/propertyPhotoAlt.js` owns the alt text of a property photo: the address and "photo N of M".
+- The unrendered scaffolding (`WestCoast/`, the Miami-Dade and Pinecrest `ExclusiveListings.jsx`) and the commented-out card in `Pinecrest/Properties.jsx` still write `<img>` or `motion.img`.
 
 ## Maps
 
 - Key: `import.meta.env.VITE_GOOGLE_MAPS_API_KEY`, from `frontend/.env` locally. It is public in the built bundle, so it must be restricted in Google Cloud (not verified).
-- Read in `main.jsx`, `ContactPage.jsx` and both `Maps.jsx` files.
-- Property and contact maps are iframes using the Google Maps Embed API. The address is the search text.
-- Address autocomplete uses the Places library and exists only in `ContactForm.jsx`.
+- `googleMaps/googleMaps.js` is the only file that reads the key. It also owns the embed URL and the "open in Google Maps" link (`https://www.google.com/maps/search/?api=1&query=<address>`). `googleMaps/useGoogleMapsScript.js` owns the script loader (`useJsApiLoader`, `places` library, a fixed `libraries` array so it never reloads).
+- `components/LocationMap/LocationMap.jsx` shows every map: the contact page (office) and both detail pages (through `PropertyDetail/Maps.jsx`). Props: `address`, `title` (names the place for the iframe's `title`, defaults to the address) and `frameClassName` (the frame's size, `aspect-video` by default, `h-80` on the contact page) and `showAddress` (default true; the contact page sets it false because its contact list already shows the office address, from one `officeAddress` constant in `ContactPage.jsx`). It always shows an "Open in Google Maps" link in a new tab, with the address as text before it unless `showAddress` is false, because a blocked map frame gives no reliable error. The address line follows the text alignment of its section. With a key it also shows the map, an iframe using the Google Maps Embed API, lazy-loaded; without a key it shows no frame at all.
+- Address autocomplete is in both contact forms, `ContactForm.jsx` and the form in `ContactPage.jsx`. Each street field is a plain input that works and validates without Maps. `ContactForm/useAddressSuggestions.js` gives it React's `onFocus` and `onPointerDown` props and its ref; the first focus or pointer press marks it as used. Only then, and only with a key, `ContactForm/AddressAutocomplete.jsx` lazy-loads `ContactForm/PlacesAutocomplete.jsx` (a separate chunk with `@react-google-maps/api`), which loads the script and attaches the Places `Autocomplete` to the same input. `addressFieldsFromPlace` in `googleMaps/googleMaps.js` turns the picked place into `street`, `city`, `state` and `zip`. If the chunk or the script fails, the field stays plain.
+- No page waits for the script. Only the address field ever requests it.
 
 ## Contact form
 

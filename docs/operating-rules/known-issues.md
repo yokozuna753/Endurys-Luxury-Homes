@@ -2,14 +2,14 @@
 
 This page holds only the numbers to compare a change with. The findings that used to be here are GitHub issues now, listed on the pinned checklist, issue #7 "Pending fixes and improvements". A new finding goes to a new issue, never into this file (`github-workflow.md`, "Issues").
 
-## Baseline (2026-12-14, after #61 and #30, Node v26.15.0, npm 11.21.3)
+## Baseline (2026-12-15, end of batch 2: #16, #27, #26, #24, #25, #66, Node v26.15.0, npm 11.21.3)
 
 Run from `frontend/`.
 
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 190 packages added. 1 warning: `esbuild` has an install script |
-| `npm run build` | 0 | 2889 modules. 1 warning: a chunk over 500 kB. JS 898.50 kB (259.12 kB gzip), CSS 52.64 kB (9.39 kB gzip) |
+| `npm run build` | 0 | 2906 modules, **no warning**. Entry JS 292.69 kB (94.88 kB gzip). One chunk per page, the largest `HomePage` at 13.41 kB. Shared chunks: contact form libraries (EmailJS, libphonenumber-js, validator; Rollup names it `useAddressSuggestions-*` after one of its modules) 267.10 kB (78.26 kB gzip); `PlacesAutocomplete`, loaded only on first use of the address field, 150.40 kB (33.28 kB gzip); `framerMotion` with the shared photo helpers (Rollup names it `propertyPhotoAlt-*` after one of its modules), only on the detail pages and `/properties/lee`, 117.02 kB (38.85 kB gzip). CSS 53.53 kB (9.65 kB gzip) |
 | `npm run lint` | 0 | **0 errors, 0 warnings** |
 | `npm audit` | 0 | **0 vulnerabilities** |
 

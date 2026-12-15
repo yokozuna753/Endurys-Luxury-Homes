@@ -1,4 +1,5 @@
 import heroImage from "../../assets/Pinecrest/6700-images/back-pool.webp";
+import Image from "../Image/Image";
 
 export default function TopMedia() {
 
@@ -9,9 +10,10 @@ export default function TopMedia() {
           <section className="relative w-full h-[90vh] flex items-center justify-center overflow-hidden">
             <div className="relative w-full h-full overflow-hidden">
               {/* Background image */}
-              <img
+              <Image
                 src={heroImage}
-                alt="Property"
+                alt=""
+                isPageHero
                 className="w-full h-full object-cover animate-kenburns"
               />
 

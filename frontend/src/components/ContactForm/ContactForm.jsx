@@ -1,9 +1,10 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import validator from "validator";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import { postcodeValidator } from "postcode-validator";
-import { Autocomplete } from "@react-google-maps/api";
+import AddressAutocomplete from "./AddressAutocomplete";
+import useAddressSuggestions from "./useAddressSuggestions";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -21,38 +22,22 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const autocompleteRef = useRef(null);
+  const addressSuggestions = useAddressSuggestions();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setErrors({ ...errors, [e.target.name]: "" });
   };
 
-  const handlePlaceChanged = () => {
-    const place = autocompleteRef.current?.getPlace();
-
-    if (place && place.address_components) {
-      const components = place.address_components;
-      const get = (type) =>
-        components.find((c) => c.types.includes(type))?.long_name || "";
-
-      setFormData({
-        ...formData,
-        street: `${get("street_number")} ${get("route")}`.trim(),
-        city: get("locality"),
-        state: get("administrative_area_level_1"),
-        zip: get("postal_code"),
-      });
-
-      // Clear errors for auto-filled fields
-      setErrors({
-        ...errors,
-        street: "",
-        city: "",
-        state: "",
-        zip: "",
-      });
-    }
+  const handleAddressSelected = (addressFields) => {
+    setFormData((currentData) => ({ ...currentData, ...addressFields }));
+    setErrors((currentErrors) => ({
+      ...currentErrors,
+      street: "",
+      city: "",
+      state: "",
+      zip: "",
+    }));
   };
 
   const validateForm = () => {
@@ -221,26 +206,23 @@ export default function ContactForm() {
           {/* Address with Google Autocomplete */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="w-full">
-              <Autocomplete
-                onLoad={(ref) => (autocompleteRef.current = ref)}
-                onPlaceChanged={handlePlaceChanged}
-                options={{
-                  types: ["address"],
-                  componentRestrictions: { country: "us" },
-                }}
-              >
-                <input
-                  type="text"
-                  name="street"
-                  value={formData.street}
-                  onChange={handleChange}
-                  placeholder="Street Address *"
-                  required
-                  className={`field-luxury ${
-                    errors.street ? "field-luxury-error" : ""
-                  }`}
-                />
-              </Autocomplete>
+              <input
+                {...addressSuggestions.streetFieldProps}
+                type="text"
+                name="street"
+                value={formData.street}
+                onChange={handleChange}
+                placeholder="Street Address *"
+                required
+                className={`field-luxury ${
+                  errors.street ? "field-luxury-error" : ""
+                }`}
+              />
+              <AddressAutocomplete
+                inputRef={addressSuggestions.inputRef}
+                requested={addressSuggestions.requested}
+                onAddressSelected={handleAddressSelected}
+              />
               {errors.street && (
                 <p className="text-red-500 text-sm mt-1">{errors.street}</p>
               )}

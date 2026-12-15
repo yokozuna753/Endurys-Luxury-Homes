@@ -21,7 +21,7 @@ Search: `grep -rn "livingArea" frontend/src`.
 
 - Every entry in both data files.
 - The detail pages: `Properties/PropertyDetail/` and `Properties/ExclusiveProperties/ExclusiveProperty/`.
-- The heading rule in `Properties/propertyHeading.js`, for `heading` and `address`.
+- The heading rule in `Properties/propertyHeading.js`, for `heading` and `address`, and the photo alt rule in `Properties/propertyPhotoAlt.js`, for `address` and `images`.
 - The list pages: `components/CustomHomes/ShowcaseProperties.jsx`, `components/ShowcaseCustomHomes/ShowcaseProperties.jsx`, `Properties/ExclusiveProperties/ExclusiveListingsAll/ExclusiveListingsAll.jsx`, and `Properties.jsx` and `ExclusiveListings.jsx` in `Properties/Lee/`.
 - The field table in `playbooks/adding-or-editing-a-property.md`.
 
@@ -39,7 +39,7 @@ Search: `grep -rn "pinecrest" frontend/src --include=*.jsx --include=*.js`.
 ## A route or page
 
 - `router/routes.js`, which owns the paths of the home, showcase, contact and all-exclusive-listings pages, and of one exclusive listing's page. New links import from it. Many older links still type the home, showcase and contact paths, so search for the path too. The other paths are typed where they are used.
-- `router/index.jsx`. Its `/properties/:county/exclusive-listings/:id` pattern must match `exclusiveListingPath` in `router/routes.js`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
+- `router/index.jsx`. A page loads lazily: `lazy: lazyPage(() => import(...))`, not `element` and not a static import (`architecture.md`, "Startup"). Its `/properties/:county/exclusive-listings/:id` pattern must match `exclusiveListingPath` in `router/routes.js`. Keep `/properties/:county/exclusive-listings/:id` above the detail routes (`architecture.md`, "Routes").
 - The navbar. A link inside Properties, Services or Our Work is in `components/NavBar/navMenus.js`, once for both menus. Home, Exclusive Listings and Contact are typed in both menus of `components/NavBar/NavBar.jsx`, desktop and mobile.
 - Links in the page text and the footer. `components/Footer/Footer.jsx` has no links today; check it when that changes.
 - `<Footer />` on the page itself, because the layout does not render it.

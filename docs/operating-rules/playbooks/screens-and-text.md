@@ -44,7 +44,7 @@ Keep it, unless the issue asks for something else.
 
 1. The issue says what the page is for and gives its text, approved by the owner.
 2. Create `components/<PageName>/<PageName>.jsx`. Use `ShowcaseCustomHomes/ShowcaseCustomHomes.jsx` as the model.
-3. Import it in `router/index.jsx`. Add `{ path, element }` inside the `Layout` route's `children`.
+3. In `router/index.jsx`, add `{ path, lazy: lazyPage(() => import("../components/<PageName>/<PageName>")) }` next to the other pages. Do not import the page at the top of the file: that puts it back into the entry chunk.
 4. Add the link to the navbar. Inside Properties, Services or Our Work, add it once, to `components/NavBar/navMenus.js`. As a top-level link, add it to **both** menus in `components/NavBar/NavBar.jsx`, and in the mobile menu keep `onClick={() => setIsMenuOpen(false)}`.
 5. Use one `<h1>`, and render `<Footer />` at the end of the page.
 6. Add the route to the table in `../architecture.md`.
@@ -66,10 +66,9 @@ Use the production build for the final check.
 
 Things that spoil screenshots:
 
-- The site needs network access for the Google Maps script. Without it the page stays on "Loading...".
-- Without a valid Maps key, map areas show an error or stay empty. That is not a regression.
+- Without a Maps key, map places show only the address and the "Open in Google Maps" link, and the address field has no suggestions. With a key that is not valid, the map frame shows an error. Neither is a regression.
 - Hero titles fade in. Wait about 2 seconds after load.
-- The home page About section is invisible until it scrolls into view. Scroll through the page before a full-page screenshot.
+- The home page About section fades in when it scrolls into view. Scroll through the page before a full-page screenshot.
 - Photos below the first screen may load only when they come near the screen. Scroll through the page and wait for them to finish.
 
 Look for clipped or overlapping text, not only for a scrollbar: `router/Layout.jsx` hides sideways overflow.

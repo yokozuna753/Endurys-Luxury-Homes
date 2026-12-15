@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { exclusiveProperties } from "../PropertiesArray/exclusiveListings";
+import Image from "../../Image/Image";
 
 const Properties = () => {
   const leeProperties = exclusiveProperties.lee || [];
@@ -16,7 +17,7 @@ const Properties = () => {
 
           {leeProperties.length > 0 ? (
             <div className="grid md:grid-cols-3 gap-8 mb-12">
-              {leeProperties.map((property) => (
+              {leeProperties.map((property, index) => (
                 <div key={property.id} className="group">
                   <div className="card-media mb-6">
                     <div className="h-70 bg-[#131313]">
@@ -24,10 +25,11 @@ const Properties = () => {
                         to={`/properties/lee/lee/${property.id}`}
                         className="hover:cursor-pointer"
                       >
-                        <img
+                        <Image
                           src={property.images[0]}
                           className="w-full h-full object-cover"
                           alt={property.address}
+                          isPageHero={index === 0}
                         />
                       </Link>
                     </div>

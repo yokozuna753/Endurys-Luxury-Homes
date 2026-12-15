@@ -18,9 +18,15 @@ Keep this section short and true today. Replace old lines, do not add to them.
 
 **In progress**
 
-- No open batch. Batch 1 (pull request #60) is merged and published.
+- Batch 2 (performance) is open on `batch/2026-12-15-performance`: #16, #27, #26, #24, #25, #66, all committed and reviewed (0 blocking). Next: the orchestrator's final check, the owner's look at a local preview, merge, publish. Batch 1 (pull request #60) is merged and published.
+- Batch 2 needs a Maps key to check: on the Cloudflare branch preview, that the map frames show on the contact and detail pages and that the address field gives suggestions. The local build has no key.
 - Batch 1: check on the live site what could not be checked locally, if not done yet: that the maps show, and that the contact form still works (a real send needs the owner's yes).
 - The pending list is on GitHub: pinned issue #7, "Pending fixes and improvements".
+
+**Owner decisions**
+
+- 2026-12-15: the hero videos compressed at CRF 32 (#25) are accepted as they are.
+- 2026-12-15: hero videos (`.mp4`) stay in normal Git history, not LFS. A compressed hero video is about 7 MB, LFS would not shrink the history that already holds the old files, and every Cloudflare build would spend LFS bandwidth (`docs/operating-rules/patterns.md`, "Images and video").
 
 **Waiting for the owner**
 
@@ -40,6 +46,19 @@ Template:
 - Checked: build, lint, review result, pages and widths compared
 - Open: anything unfinished, skipped or waiting for the owner ("none" if nothing)
 ```
+
+### 2026-12-15: batch 2, performance
+- Branch: batch/2026-12-15-performance
+- Issues: #16, #27, #26, #24, #25, #66
+- Changed:
+  - #16: no page waits for the Google Maps script. `src/googleMaps/` owns the key, the URL rules and the loader; the address field of both forms (`ContactForm` and the contact page's own form) loads Maps only on first use, through React `onFocus`/`onPointerDown` props (`ContactForm/useAddressSuggestions.js`), and only with a key. Before the fix found in the orchestrator's final check, the contact page's form had no address suggestions at all. One `components/LocationMap/LocationMap.jsx` shows every map, always with the address and an "Open in Google Maps" link; the contact page lists its address once.
+  - #27: every page is its own chunk (`router/index.jsx`, `lazyPage`), with a loading screen inside the layout and `router/PageError.jsx` when a chunk fails. framer-motion loads only with the pages that use it, through `src/framerMotion.js`. Entry JS 898.50 kB -> 292.69 kB, no size warning.
+  - #26: every image goes through `components/Image/Image.jsx`: lazy by default, `isPageHero` eager with high priority, `movesIntoView` for sliding photos, `alt` required; property photo alt text from `Properties/propertyPhotoAlt.js`.
+  - #24: property photos capped at 1920 px with the `patterns.md` command (51.5 MB -> 17.2 MB; 11481 set 42.3 -> 10.0 MB). The photo carousels load the visible photo and its neighbours (`components/Image/preloadImage.js`); opening the gallery no longer downloads the whole set.
+  - #25: hero videos H.264 CRF 32 without sound (41.7 MB -> 13.3 MB), each with a poster. With reduced motion or Save-Data, `HeroVideo` shows only the poster and requests no video (`src/saveData.js`).
+  - #66: content is visible by default. Scroll reveals go through `useReveal` in `src/reveal.js`, which hides an element only when the reveal can run; on-load hero text no longer uses `scroll-animate`. The About section shows at 568 x 270 px, on a hidden page and in print.
+- Checked: on the branch head, `npm ci`, build, lint (0 warnings) and `npm audit --audit-level=high` exit 0. Each item had its own review and the whole branch a final review, all with 0 blocking findings. Every route at 390, 320, 1024 and 1440 px compared with origin/main: visible, no hidden reveal blocks, no sideways scroll, no console errors. Page weight per route with an empty cache: area pages 13.6 -> 6.0 MB (Miami-Dade) and 9.2 -> 6.1 MB (Pinecrest), home 3.0 -> 1.7 MB, the Lee listing 1.22 -> 1.75 MB because the carousel preloads its neighbours (a follow-up issue). Chromium only. Maps were not checked with a key, and the contact form was not sent.
+- Open: the Maps check on the branch preview. New findings are in the controller's progress log for the orchestrator to file.
 
 ### 2026-12-15: reported blank About section on the home page was a test artifact
 - Branch: hotfix/2026-12-15-home-reveal

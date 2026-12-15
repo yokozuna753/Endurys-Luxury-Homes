@@ -39,17 +39,20 @@ Put a property in one file only.
 ### 2. Prepare the images
 
 - Use `.webp` only.
-- Maximum 1920 px on the long side. The largest place an image appears is the full-width hero.
-- Aim for under about 400 KB each. Quality 75 to 80 is a good start.
+- One cap for every property photo: 1920 px on the long side (`../patterns.md`, "Images and video", says why).
 - Use landscape photos. Cards and heroes crop with `object-cover`.
 - Compress before the first `git add`. A large original that was committed stays in LFS storage.
 - Keep originals outside the repo.
+- Check the colour profile first with `magick identify -verbose <original>`. If it is not sRGB, convert it to sRGB before exporting, because `-strip` drops the profile.
+- Check each photo for people, number plates, documents and alarm panels (`../security.md`, rule 12), and ask the owner before using one that shows any.
 
-Example with `cwebp`, for a landscape photo wider than 1920 px (it would enlarge a smaller one; leave out `-resize` then):
+Export every photo with this command. The `>` never enlarges a smaller photo:
 
 ```sh
-cwebp -q 78 -resize 1920 0 <original.jpg> -o main.webp
+magick <original> -resize "1920x1920>" -strip -quality 90 -define webp:method=6 -define webp:use-sharp-yuv=1 main.webp
 ```
+
+Compare the result with the original at display size before you add it.
 
 ### 3. Write the folder's `index.js`
 

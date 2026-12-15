@@ -4,7 +4,7 @@ import TopMedia from "./TopMedia";
 import Description from "./Description";
 import Amenities from "./Amenities";
 import Pictures from "./Pictures";
-import Maps from "./Maps";
+import Maps from "../../PropertyDetail/Maps";
 import Footer from "../../../Footer/Footer";
 import NotFound from "../../../NotFound/NotFound";
 import ContactForm from "../../../ContactForm/ContactForm";

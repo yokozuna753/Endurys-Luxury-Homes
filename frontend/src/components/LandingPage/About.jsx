@@ -1,42 +1,10 @@
-import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { livingRoom6290 } from "../../assets/Pinecrest/6290-images";
-
-const useScrollAnimation = (
-  threshold = 0.1,
-  rootMargin = "0px 0px -100px 0px"
-) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const elementRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold, rootMargin }
-    );
-
-    const currentElement = elementRef.current;
-    if (currentElement) {
-      observer.observe(currentElement);
-    }
-
-    return () => {
-      if (currentElement) {
-        observer.unobserve(currentElement);
-      }
-    };
-  }, [threshold, rootMargin]);
-
-  return [elementRef, isVisible];
-};
+import Image from "../Image/Image";
+import { useReveal } from "../../reveal";
 
 const About = () => {
-  const [sectionRef, sectionVisible] = useScrollAnimation(0.2);
+  const [sectionRef, revealClassName] = useReveal();
   const navigate = useNavigate();
 
   return (
@@ -50,9 +18,7 @@ const About = () => {
           <div className="flex flex-col space-y-6">
             {/* Title */}
             <div
-              className={`scroll-animate ${
-                sectionVisible ? "animate-fade-in-left" : ""
-              }`}
+              className={revealClassName("animate-fade-in-left")}
             >
               <h2 className="text-center text-4xl lg:text-left md:text-6xl font-light tracking-[0.08em] mb-2 text-gray-100">
                 LEGACY BUILT
@@ -64,9 +30,7 @@ const About = () => {
 
             {/* First Paragraph */}
             <div
-              className={`scroll-animate delay-200 ${
-                sectionVisible ? "animate-fade-in-left" : ""
-              }`}
+              className={`delay-200 ${revealClassName("animate-fade-in-left")}`}
             >
               <p className="text-center lg:text-left text-gray-300 text-lg font-light leading-loose">
                 From lot acquisition to turnkey delivery, our fully integrated,
@@ -77,9 +41,7 @@ const About = () => {
 
             {/* Second Paragraph */}
             <div
-              className={`scroll-animate delay-300 ${
-                sectionVisible ? "animate-fade-in-left" : ""
-              }`}
+              className={`delay-300 ${revealClassName("animate-fade-in-left")}`}
             >
               <p className="text-center lg:text-left text-gray-300 text-lg font-light leading-loose">
                 With a legacy rooted in Pinecrest, Miami, and Florida's West
@@ -90,9 +52,7 @@ const About = () => {
 
             {/* Button */}
             <div
-              className={`flex justify-center lg:justify-start scroll-animate delay-400 ${
-                sectionVisible ? "animate-fade-in-up" : ""
-              }`}
+              className={`flex justify-center lg:justify-start delay-400 ${revealClassName("animate-fade-in-up")}`}
             >
               <button
                 onClick={() => navigate("/contact")}
@@ -105,15 +65,13 @@ const About = () => {
 
           {/* Right Image */}
           <div
-            className={`relative scroll-animate delay-500 ${
-              sectionVisible ? "animate-fade-in-right" : ""
-            }`}
+            className={`relative delay-500 ${revealClassName("animate-fade-in-right")}`}
           >
             <div className="frame-gold">
               <div className="card-media shadow-2xl">
-                <img
+                <Image
                   src={livingRoom6290}
-                  alt="Luxury Interior"
+                  alt="Double-height living room with a white sectional sofa, a marble fireplace wall, a crystal chandelier and a curved staircase with glass railings"
                   className="w-full h-96 object-cover"
                 />
               </div>

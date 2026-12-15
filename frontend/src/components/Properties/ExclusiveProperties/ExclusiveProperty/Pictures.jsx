@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "../../../../framerMotion";
+import Image from "../../../Image/Image";
+import MotionImage from "../../../Image/MotionImage";
+import preloadImage from "../../../Image/preloadImage";
+import { getPropertyPhotoAlt } from "../../propertyPhotoAlt";
 
 const Pictures = ({ property }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const hasSlid = direction !== 0;
 
   const slideVariants = {
     enter: (direction) => ({
@@ -29,15 +34,21 @@ const Pictures = ({ property }) => {
     return Math.abs(offset) * velocity;
   };
 
+  const photoCount = property.images.length;
+  const wrapIndex = (index) => (index + photoCount) % photoCount;
+
   const paginate = (newDirection) => {
     setDirection(newDirection);
-    setCurrentIndex((prev) => {
-      if (newDirection === 1) {
-        return (prev + 1) % property.images.length;
-      } else {
-        return (prev - 1 + property.images.length) % property.images.length;
-      }
-    });
+    setCurrentIndex((prev) => wrapIndex(prev + newDirection));
+  };
+
+  // Runs once the shown photo has loaded, so the carousel fetches nothing before it is
+  // seen, and only the next and previous photos beyond it.
+  const preloadNeighbours = () => {
+    const nextPhoto = property.images[wrapIndex(currentIndex + 1)];
+    const previousPhoto = property.images[wrapIndex(currentIndex - 1)];
+    preloadImage(nextPhoto);
+    preloadImage(previousPhoto);
   };
 
   const prevImage = () => paginate(-1);
@@ -60,10 +71,12 @@ const Pictures = ({ property }) => {
             <div className="flex flex-col items-center w-full max-w-5xl bg-transparent rounded-md overflow-hidden">
               <div className="relative group w-full h-[500px] overflow-hidden ring-1 ring-white/10">
                 <AnimatePresence initial={false} custom={direction}>
-                  <motion.img
+                  <MotionImage
                     key={currentIndex}
                     src={property.images[currentIndex]}
-                    alt={`${property.address} - Image ${currentIndex + 1}`}
+                    alt={getPropertyPhotoAlt(property, currentIndex)}
+                    movesIntoView={hasSlid}
+                    onLoad={preloadNeighbours}
                     custom={direction}
                     variants={slideVariants}
                     initial="enter"
@@ -163,9 +176,9 @@ const Pictures = ({ property }) => {
                     transition={{ delay: index * 0.05 }}
                     className="relative group overflow-hidden rounded-lg h-[300px]"
                   >
-                    <img
+                    <Image
                       src={image}
-                      alt={`${property.address} - Image ${index + 1}`}
+                      alt={getPropertyPhotoAlt(property, index)}
                       className="w-full h-full object-cover"
                     />
                     {/* Image Number Overlay */}

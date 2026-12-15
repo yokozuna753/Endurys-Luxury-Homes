@@ -1,6 +1,7 @@
 import main10801 from "../../../assets/Pinecrest/10801-images/main.webp";
 import main6290 from "../../../assets/Pinecrest/6290-images/main-side.webp";
 import {Link} from "react-router-dom";
+import Image from "../../Image/Image";
 
 const Properties = () => {
   return (
@@ -22,10 +23,10 @@ const Properties = () => {
                     to={{ pathname: `/properties/pinecrest/pinecrest/6` }}
                     className="hover:cursor-pointer"
                   >
-                    <img
+                    <Image
                       src={main10801}
                       className="w-full h-full object-cover"
-                      alt=""
+                      alt="10801 SW 67 AVE"
                     />
                   </Link>
                 </div>
@@ -48,9 +49,10 @@ const Properties = () => {
                     to={{ pathname: `/properties/pinecrest/pinecrest/4` }}
                     className="hover:cursor-pointer"
                   >
-                    <img
+                    <Image
                       src={main6290}
                       className="w-full h-full object-cover"
+                      alt="6290 SW 130 TER"
                     />
                   </Link>
                 </div>
