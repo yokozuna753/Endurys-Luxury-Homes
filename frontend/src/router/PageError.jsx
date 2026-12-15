@@ -17,8 +17,8 @@ export default function PageError() {
         </h1>
         <div className="gold-rule"></div>
         <p className="mt-8 text-gray-400 font-light leading-loose">
-          The site may have been updated while you were here. Reload the page,
-          or start again from the home page.
+          Part of this page did not load. Reload the page, or start again
+          from the home page.
         </p>
 
         <div className="mt-12 flex flex-col sm:flex-row justify-center gap-4">
