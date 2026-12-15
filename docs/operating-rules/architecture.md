@@ -159,13 +159,13 @@ With `prefers-reduced-motion` nothing moves by itself:
 - The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling.
 - `framerMotion.js` stops framer-motion (`MotionGlobalConfig.skipAnimations`) as soon as it is first imported, before any component that uses it can animate, and follows a change of the setting. Photos still change, without sliding. It re-exports `motion` and `AnimatePresence`, so framer-motion loads only with the pages that use it.
 - `reducedMotion.js` has no framer-motion. It owns the media query and the hook `usePrefersReducedMotion`.
-- `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, shows one still frame. Each page names the second to show in `stillFrameSeconds`, because a video can start in black.
+- `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, props `src` (the video) and `poster` (a `.webp` frame of it). With reduced motion it shows only the poster, through `Image` as the page hero, and renders no `<video>`, so no video bytes are requested. It does the same when the browser has Save-Data on: `saveData.js` owns `usePrefersSaveData`, which reads `navigator.connection.saveData` (Chromium browsers only; elsewhere it reads as off) and follows its `change` event. The posters are the frames at 3 s (Miami-Dade) and 4 s (Pinecrest), the seconds the earlier still frame used.
 
 All three follow a change of the setting while the page is open.
 
 ## Images
 
-- `components/Image/Image.jsx` renders every image on the site (#26). It is lazy by default. Props: `alt` (required; in development a missing one throws), `isPageHero` (the page's first visible image: eager, high priority; set on the home, custom homes, showcase and both detail page heroes, and on the first card of the lists that open the all-exclusive-listings and Lee pages) and `movesIntoView` (eager, for the home page strip and a carousel photo after the first slide). Every other prop goes to the `<img>`. The caller's `className` fixes the box.
+- `components/Image/Image.jsx` renders every image on the site (#26). It is lazy by default. Props: `alt` (required; in development a missing one throws), `isPageHero` (the page's first visible image: eager, high priority; set on the home, custom homes, showcase and both detail page heroes and on `HeroVideo`'s poster when it replaces the video, and on the first card of the lists that open the all-exclusive-listings and Lee pages) and `movesIntoView` (eager, for the home page strip and a carousel photo after the first slide). Every other prop goes to the `<img>`. The caller's `className` fixes the box.
 - `components/Image/MotionImage.jsx` is `motion.create(Image)`, for the carousels in both `Pictures.jsx` and `Lee/ExclusiveListings.jsx`. It imports framer-motion through `framerMotion.js`.
 - `Properties/propertyPhotoAlt.js` owns the alt text of a property photo: the address and "photo N of M".
 - The unrendered scaffolding (`WestCoast/`, the Miami-Dade and Pinecrest `ExclusiveListings.jsx`) and the commented-out card in `Pinecrest/Properties.jsx` still write `<img>` or `motion.img`.

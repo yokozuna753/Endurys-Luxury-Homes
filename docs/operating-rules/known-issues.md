@@ -2,14 +2,14 @@
 
 This page holds only the numbers to compare a change with. The findings that used to be here are GitHub issues now, listed on the pinned checklist, issue #7 "Pending fixes and improvements". A new finding goes to a new issue, never into this file (`github-workflow.md`, "Issues").
 
-## Baseline (2026-12-15, after #27, Node v26.15.0, npm 11.21.3)
+## Baseline (2026-12-15, after #25, Node v26.15.0, npm 11.21.3)
 
 Run from `frontend/`.
 
 | Command | Exit | Result |
 |---|---|---|
 | `npm ci` | 0 | 190 packages added. 1 warning: `esbuild` has an install script |
-| `npm run build` | 0 | 2901 modules, **no warning**. Entry JS 292.67 kB (94.88 kB gzip). One chunk per page, each under 13 kB. Shared chunks: contact form libraries (EmailJS, libphonenumber-js, validator; Rollup names it `googleMaps-*` after one of its modules) 266.14 kB (77.70 kB gzip); `PlacesAutocomplete`, loaded only on first use of the address field, 150.36 kB (33.25 kB gzip); `framerMotion` with the shared photo helpers (Rollup names it `propertyPhotoAlt-*` after one of its modules), only on the detail pages and `/properties/lee`, 117.02 kB (38.85 kB gzip). CSS 53.37 kB (9.62 kB gzip) |
+| `npm run build` | 0 | 2904 modules, **no warning**. Entry JS 292.67 kB (94.88 kB gzip). One chunk per page, each under 13 kB. Shared chunks: contact form libraries (EmailJS, libphonenumber-js, validator; Rollup names it `googleMaps-*` after one of its modules) 266.14 kB (77.70 kB gzip); `PlacesAutocomplete`, loaded only on first use of the address field, 150.36 kB (33.25 kB gzip); `framerMotion` with the shared photo helpers (Rollup names it `propertyPhotoAlt-*` after one of its modules), only on the detail pages and `/properties/lee`, 117.02 kB (38.85 kB gzip). CSS 53.37 kB (9.62 kB gzip) |
 | `npm run lint` | 0 | **0 errors, 0 warnings** |
 | `npm audit` | 0 | **0 vulnerabilities** |
 

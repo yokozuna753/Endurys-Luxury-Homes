@@ -1,24 +1,30 @@
+import Image from "../Image/Image";
 import { usePrefersReducedMotion } from "../../reducedMotion";
+import { usePrefersSaveData } from "../../saveData";
 
-export default function HeroVideo({ src, stillFrameSeconds }) {
+const coverClassName = "absolute inset-0 w-full h-full object-cover";
+
+export default function HeroVideo({ src, poster }) {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const stillFrameSrc = `${src}#t=${stillFrameSeconds}`;
+  const prefersSaveData = usePrefersSaveData();
+  const showsPosterOnly = prefersReducedMotion || prefersSaveData;
 
-  // A video does not react to a changed autoPlay or <source>, so each mode gets its own element.
+  // Without a <video> element the browser requests no video bytes at all.
+  if (showsPosterOnly) {
+    return <Image src={poster} alt="" isPageHero className={coverClassName} />;
+  }
+
   return (
     <video
-      key={prefersReducedMotion ? "still" : "playing"}
-      className="absolute inset-0 w-full h-full object-cover"
-      autoPlay={!prefersReducedMotion}
+      className={coverClassName}
+      poster={poster}
+      autoPlay
       loop
       muted
       playsInline
       disablePictureInPicture
     >
-      <source
-        src={prefersReducedMotion ? stillFrameSrc : src}
-        type="video/mp4"
-      />
+      <source src={src} type="video/mp4" />
     </video>
   );
 }

@@ -127,14 +127,17 @@ Page content starts below the bar. `router/Layout.jsx` makes that room with `pt-
 - Property photos (`assets/<Area>/<address>-images/`) have one cap: `-resize "1920x1920>"`. The largest place they appear is the detail page hero, the full window width and 90% of its height with `object-cover`, which times 2 is above the 1920 px limit at any desktop width; the same file also fills the carousel, cards and the gallery. The `>` never enlarges a smaller photo. Export each photo from its original with the rest of the command above; keep the file already in the repository if the export comes out larger and the file already fits the cap.
 - Import images as modules. Never write a string path into `assets/`.
 - Load many large photos only when they are about to be seen. The photo carousel loads the photo it shows and, once that has loaded, fetches only the next and the previous one with `components/Image/preloadImage.js`; the "all images" gallery relies on `Image`'s lazy loading.
-- A hero video is short, compressed and muted, and has a `poster` image. Video is not tracked by LFS, so ask the owner before adding one.
+- A hero video plays through `components/HeroVideo/HeroVideo.jsx` with a `poster`: the picture shown until the video plays. With reduced motion, or when the browser has Save-Data on, `HeroVideo` renders only the poster, through `Image` with `isPageHero`, and no `<video>`, so the browser requests no video bytes.
+- A hero video is muted, so it has no sound track. Compress it with `ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf 32 -pix_fmt yuv420p -an -movflags +faststart video.mp4`. Keep its length, frame rate and size; never enlarge it, and scale one wider than 1280 px down with `-vf "scale='min(1280,iw)':-2"`. CRF 32 is the highest value at which frames compared with the original at 1440 px showed no banding or blocks in sky and water (2026-12-15: both hero videos 41.7 MB -> 13.3 MB); CRF 33 began to smear the pool tiles. `+faststart` lets playback start before the whole file arrives.
+- The poster is the video frame at a second that shows a clear picture, because a video can start in black. It sits next to the video as `<video name>-poster.webp`, imported as a module: `ffmpeg -i original.mp4 -ss <second> -frames:v 1 frame.png`, then the image command above with `-resize "1920x1920^>"`. The hero covers the whole window with `object-cover`, so the poster gets the 1920 px cap, and the `>` keeps it at the video's own size when the video is smaller.
+- Replace a video at its path instead of adding a copy. Video is not tracked by LFS, so ask the owner before adding a new one. The uncompressed originals of both hero videos are in the Git history before the #25 commit; export again from them (`git log --follow -- <path>`, then `git show <commit>:<path> > <folder outside the repository>/original.mp4`), never from the compressed file.
 
 ## Motion
 
 - Prefer the CSS classes in `index.css`. They already stop for `prefers-reduced-motion`.
 - framer-motion stops too, through `framerMotion.js`, so its animations need nothing extra. Import `motion` and `AnimatePresence` from that file, not from `framer-motion`. Two exceptions, neither used today: `useSpring` ignores the setting, and a drag without constraints jumps back to its start. Check `usePrefersReducedMotion` there.
 - `requestAnimationFrame` and other JavaScript movement do not stop by themselves. Check `usePrefersReducedMotion` from `reducedMotion.js` before starting a loop. framer-motion's own `useReducedMotion` misses a change made while the page is open.
-- Play a hero video with `HeroVideo`, and choose a `stillFrameSeconds` that shows a clear picture.
+- Play a hero video with `HeroVideo` and give it a `poster` ("Images and video"). With reduced motion it shows only the poster.
 - With reduced motion everything is still visible and usable; only the movement goes. Autoplaying video counts as motion.
 - Motion never delays content the visitor came for.
 
@@ -196,7 +199,6 @@ Known gaps on 2026-12-14. Each belongs in a GitHub issue on the checklist, #7; f
 | Forms | Fields have placeholders but no labels |
 | Bars that stay on screen | The navbar, the mobile menu and the dropdowns are translucent with a backdrop blur |
 | Text | Most files write `text-[#c6a15b]` instead of `text-gold`. Three pages have no `<h1>`. Every page except "Page not found" has the same title |
-| Images | Hero videos have no `poster` |
 | Components | `Lee/ExclusiveListings.jsx` defines components inside a component |
 
 ## Targets not met yet
