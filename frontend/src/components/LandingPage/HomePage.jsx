@@ -45,11 +45,11 @@ const HomePage = () => {
 
         {/* Bottom Hero Content - Description & Button */}
         <div className="relative z-10 text-center pb-20 px-4 bg-gradient-to-t from-black via-black/50 to-transparent pt-32">
-          <p className="scroll-animate animate-fade-in-up delay-500 text-lg text-gray-100 md:text-xl mb-12 font-light tracking-wide max-w-2xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          <p className="animate-fade-in-up delay-500 text-lg text-gray-100 md:text-xl mb-12 font-light tracking-wide max-w-2xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
             For almost 20 years, defining luxury living through architecturally
             significant custom homes and transformative renovations.
           </p>
-          <div className="scroll-animate animate-fade-in-up delay-700">
+          <div className="animate-fade-in-up delay-700">
             <button
               onClick={() => navigate("/our-work/showcase-custom-homes")}
               className="btn-luxury mb-8"

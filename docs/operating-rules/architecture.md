@@ -144,8 +144,8 @@ Usual section heading: `text-4xl md:text-6xl font-light tracking-[...]`, with a 
 There are two systems and one special case. Use the first unless you need dragging or exit animations.
 
 1. **CSS classes** in `index.css`: `animate-fade-in-up`, `-left`, `-right`, `animate-track-in` (hero titles), `animate-rule-grow`, `animate-kenburns` (hero images), `animate-float`.
-   - `scroll-animate` sets opacity 0. Always pair it with an `animate-*` class or the element stays invisible.
-   - `LandingPage/About.jsx` adds the class when the section scrolls into view (`useScrollAnimation`, local to that file). Elsewhere the animation runs on page load.
+   - The `animate-fade-in-*` classes fill `both`: with a `delay-*` class the element stays at the start state, hidden, until its delay ends. The hero texts use them on page load.
+   - Scroll reveals go through `useReveal` in `reveal.js`, used by `LandingPage/About.jsx`. It returns a ref and `revealClassName(animationClass)`. While the reveal waits, the class is `scroll-animate` (opacity 0); once any part of the ref's element is on screen, it is the animation class. It sets `scroll-animate` only while the page is in front, reduced motion is off and the element is still below the screen, and follows a change of either setting. `@media print` in `index.css` stops every animation and shows `scroll-animate` elements.
    - `animate-track-in` ends with `letter-spacing: 0.12em`, which overrides any `tracking-*` class on the same element.
 2. **framer-motion**: only the carousels and the photo modal, in `Pictures.jsx` (two copies) and area `ExclusiveListings.jsx`. They use `AnimatePresence`, `MotionImage` (`components/Image/MotionImage.jsx`, framer-motion's wrapper around `Image`), slide variants, and drag to swipe. Import `motion` and `AnimatePresence` from `framerMotion.js`, never from `framer-motion` directly (see below). The unrendered Miami-Dade and Pinecrest `ExclusiveListings.jsx` still import `framer-motion` directly; they are scaffolding and load nowhere.
 3. **Image strip**: `LandingPage/Slideshow.jsx`, with the `image-strip*` classes and the `stripLoop` keyframes in `index.css`.
@@ -156,12 +156,13 @@ There are two systems and one special case. Use the first unless you need draggi
 
 With `prefers-reduced-motion` nothing moves by itself:
 
-- The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling.
+- The media query at the end of `index.css` stops the CSS animations, the image strip and smooth scrolling, and clears the transition delay that Tailwind's `delay-*` classes add.
+- `useReveal` sets no hidden start state, so scroll reveals show at once.
 - `framerMotion.js` stops framer-motion (`MotionGlobalConfig.skipAnimations`) as soon as it is first imported, before any component that uses it can animate, and follows a change of the setting. Photos still change, without sliding. It re-exports `motion` and `AnimatePresence`, so framer-motion loads only with the pages that use it.
 - `reducedMotion.js` has no framer-motion. It owns the media query and the hook `usePrefersReducedMotion`.
 - `components/HeroVideo/HeroVideo.jsx`, used by the Miami-Dade and Pinecrest heroes, props `src` (the video) and `poster` (a `.webp` frame of it). With reduced motion it shows only the poster, through `Image` as the page hero, and renders no `<video>`, so no video bytes are requested. It does the same when the browser has Save-Data on: `saveData.js` owns `usePrefersSaveData`, which reads `navigator.connection.saveData` (Chromium browsers only; elsewhere it reads as off) and follows its `change` event. The posters are the frames at 3 s (Miami-Dade) and 4 s (Pinecrest), the seconds the earlier still frame used.
 
-All three follow a change of the setting while the page is open.
+All of these follow a change of the setting while the page is open.
 
 ## Images
 

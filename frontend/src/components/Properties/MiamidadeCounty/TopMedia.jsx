@@ -22,7 +22,7 @@ const TopMedia = () => {
             OUR PROPERTIES
           </h1>
           <div className="gold-rule animate-rule-grow mb-8"></div>
-          <h2 className="scroll-animate animate-fade-in-up delay-500 text-4xl md:text-5xl font-light text-[#dfc08a] tracking-[0.2em]">
+          <h2 className="animate-fade-in-up delay-500 text-4xl md:text-5xl font-light text-[#dfc08a] tracking-[0.2em]">
             MIAMI-DADE COUNTY
           </h2>
         </div>

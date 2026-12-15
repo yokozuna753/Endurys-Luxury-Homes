@@ -517,17 +517,18 @@ h3 {
   }
 }
 
-/* Animation utility classes */
+/* Animation utility classes. The fade-ins fill "both", so the start state
+   also holds during an animation-delay and nothing else needs to hide them. */
 .animate-fade-in-up {
-  animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-in-left {
-  animation: fadeInLeft 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInLeft 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-in-right {
-  animation: fadeInRight 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInRight 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-scale-in {
@@ -565,9 +566,22 @@ h3 {
   animation: stripLoop var(--strip-loop-time) linear infinite;
 }
 
-/* Initial hidden state */
+/* Start state while a reveal waits; only useReveal in reveal.js sets it */
 .scroll-animate {
   opacity: 0;
+}
+
+/* Paper shows every element at its final state */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .scroll-animate {
+    opacity: 1;
+  }
 }
 
 /* Staggered delays */
@@ -602,6 +616,8 @@ h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    /* Tailwind's delay-* classes set transition-delay as well */
+    transition-delay: 0s !important;
   }
   html {
     scroll-behavior: auto;
